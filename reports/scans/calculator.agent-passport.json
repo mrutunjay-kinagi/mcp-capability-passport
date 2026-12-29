@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:22:54Z",
+  "server": {
+    "name": "calculator",
+    "version": "1.30.0",
+    "transport": "stdio",
+    "command": [
+      "uvx",
+      "mcp-server-calculator==0.3.0"
+    ]
+  },
+  "summary": {
+    "tool_count": 1,
+    "by_capability": {
+      "read": 1,
+      "write": 0,
+      "destructive": 0,
+      "external": 0,
+      "unknown": 0
+    },
+    "annotated_tools": 0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "5b38f8b574274a02e4d739516846595464a68605feaed77723ece987c8bbb346",
+  "tools": [
+    {
+      "name": "calculate",
+      "description": "Evaluate an expression using arithmetic and Python math names.\n\n    Supports +, -, *, /, //, %, **, unary -, parentheses, and ^, ×, ÷ aliases.\n    Use bare math functions and constants, such as sin(pi/2), sqrt(16), or log(e).\n    Names outside Python's math module, including min and Rational, are not supported.\n    ",
+      "input_schema": {
+        "properties": {
+          "expression": {
+            "title": "Expression",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expression"
+        ],
+        "title": "calculateArguments",
+        "type": "object"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'calculate'"
+      ],
+      "tool_hash": "c01b1a80a2fd49c2f361e697fcc35ff7b03eb9dc5573541ec5511048df902e43"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "calculate",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "calculate",
+      "kind": "broad_free_form_params",
+      "detail": "free-form string parameter 'expression'"
+    }
+  ]
+}

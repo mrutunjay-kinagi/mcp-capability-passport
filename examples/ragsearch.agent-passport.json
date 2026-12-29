@@ -1,0 +1,214 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:21:40Z",
+  "server": {
+    "name": "ragsearch",
+    "version": "0.4.0",
+    "transport": "stdio",
+    "command": [
+      "uvx",
+      "--from",
+      "ragsearch[mcp]==0.4.0",
+      "ragsearch",
+      "~/workspace/mcp-capability-passport/examples/sample-docs"
+    ]
+  },
+  "summary": {
+    "tool_count": 4,
+    "by_capability": {
+      "read": 4,
+      "write": 0,
+      "destructive": 0,
+      "external": 0,
+      "unknown": 0
+    },
+    "annotated_tools": 4,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "7673cd7e29e9c884cbcae866f100b4c3262f6ed8a38759aaa69002df67d5f3eb",
+  "tools": [
+    {
+      "name": "describe_index",
+      "description": "Describe what search covers: the source, how many records it holds and, for tables, the column names and types. Call it once if you are unsure what the data contains.",
+      "input_schema": {
+        "properties": {},
+        "type": "object",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": true,
+        "title": "Describe the index"
+      },
+      "capability": "read",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": null
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "tool_hash": "f687b655409790263d36427ef923a823349cfb01096f6f20747215485b369e18"
+    },
+    {
+      "name": "get_record",
+      "description": "Read one record of the document 'sample-docs' (1 passages) by the record_id from search. For passages it also gives prev_record_id and next_record_id, the neighbouring passages of the same document. If a long value was cut ('truncated'), read the rest by passing its name as 'field' and the returned_chars as 'offset'.",
+      "input_schema": {
+        "properties": {
+          "record_id": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "A record_id from search results."
+          },
+          "field": {
+            "type": "string",
+            "description": "Optional. Read only this long value: 'text', or a field name."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "With 'field': the character position to start reading from."
+          }
+        },
+        "required": [
+          "record_id"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": true,
+        "title": "Read a record"
+      },
+      "capability": "read",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": null
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "tool_hash": "242fc3f9465f3a075c414cf6629d508c90ba79b9bf6484ec0c6531242bd7f43b"
+    },
+    {
+      "name": "grep",
+      "description": "Find every one of the passages of the document 'sample-docs' (1 passages) that contains an exact string. Use it when search is the wrong fit: for part of a word or identifier (such as 'CLM-10'), an exact multi-word phrase, a pattern, a value in one named column, or when you need all occurrences and their count. For a whole identifier, name or topic, search is better: it ranks results, and its keyword mode matches whole words. The pattern is a literal substring, case-insensitive, unless you set 'regex'. Returns matches in record order, each with record_id, the field that matched and a short snippet around the first occurrence, plus total_matches; read a whole record with get_record. Each passage is searched on its own, so a phrase that runs from one passage into the next is not found: on no match, try a shorter part of the phrase before concluding that it is absent.",
+      "input_schema": {
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "The exact text to find, or a regular expression when 'regex' is true. At most 200 characters."
+          },
+          "field": {
+            "type": "string",
+            "description": "Optional. Only 'text', the passage text, can be searched; it is the default."
+          },
+          "source": {
+            "type": "string",
+            "description": "Optional. Search only this file: a source name from describe_index or a result, or a glob such as '*.pdf'. Default: every file."
+          },
+          "ignore_case": {
+            "type": "boolean",
+            "default": true,
+            "description": "Match upper and lower case alike (default true)."
+          },
+          "regex": {
+            "type": "boolean",
+            "default": false,
+            "description": "Treat 'pattern' as a Python regular expression (default false: literal text). Keep it simple: backreferences, quantifiers or alternations inside a repeated group such as (a+)+, and several open-ended quantifiers (*, +) in one pattern are rejected (one is always accepted, two only in a short pattern), and a match longer than 200 characters can be missed."
+          },
+          "max_matches": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "description": "How many matches to return (1-100, default 20)."
+          }
+        },
+        "required": [
+          "pattern"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": true,
+        "title": "Find an exact string"
+      },
+      "capability": "read",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": null
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "tool_hash": "a0a2c6d0acb016fa5d2a63910e4dc9127390c5b277e50bbb949db6882ff196bd"
+    },
+    {
+      "name": "search",
+      "description": "Keyword search over the document 'sample-docs' (1 passages). This index is keyword-only (no embeddings), so write the query with the exact words, name or identifier to find; it returns only passages that contain a query word, best first, each with a record_id and a keyword score. It cannot search by meaning: mode='semantic' and mode='hybrid' return an error explaining how to enable embeddings. If the result has 'weak_results', follow its hint. Results that do not fit the size limit are counted in 'omitted'; use get_record to read a record in full.",
+      "input_schema": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What to look for: a question or description, or the exact words, name or identifier to find."
+          },
+          "top_k": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5,
+            "description": "How many results to return (1-20, default 5)."
+          },
+          "source": {
+            "type": "string",
+            "description": "Optional. Search only this file: a source name from describe_index or a result, or a glob such as '*.pdf' or 'contracts/*.pdf'. Default: every file."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "semantic",
+              "keyword",
+              "hybrid"
+            ],
+            "default": "keyword",
+            "description": "How to match (default 'keyword'). This index is keyword-only: it has no embeddings, so 'semantic' and 'hybrid' return an error explaining how to enable them. Use 'keyword' with the exact words, name or identifier to find."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": true,
+        "title": "Search the index"
+      },
+      "capability": "read",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": null
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "tool_hash": "33f0413d45ec7c262b7ab24239aa1257d4c8f9270301ebadfe923cc50e19a8c8"
+    }
+  ],
+  "findings": []
+}

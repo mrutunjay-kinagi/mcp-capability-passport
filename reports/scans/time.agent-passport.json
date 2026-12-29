@@ -1,0 +1,171 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:22:04Z",
+  "server": {
+    "name": "mcp-time",
+    "version": "2026.12.25",
+    "transport": "stdio",
+    "command": [
+      "uvx",
+      "mcp-server-time==2026.12.25"
+    ]
+  },
+  "summary": {
+    "tool_count": 3,
+    "by_capability": {
+      "read": 3,
+      "write": 0,
+      "destructive": 0,
+      "external": 0,
+      "unknown": 0
+    },
+    "annotated_tools": 3,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "fb8741e70eec1488c923c0196ccba80e978d4b96f672546dfc38f0fab24d3627",
+  "tools": [
+    {
+      "name": "convert_time",
+      "description": "Convert time between timezones",
+      "input_schema": {
+        "properties": {
+          "source_timezone": {
+            "default": "Etc/UTC",
+            "description": "Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Etc/UTC', when omitted.",
+            "type": "string"
+          },
+          "time": {
+            "description": "Time to convert in 24-hour format: HH:MM, HH:MM:SS or HH:MM:SS.ffffff (1 to 6 fractional digits)",
+            "type": "string"
+          },
+          "target_timezone": {
+            "default": "Etc/UTC",
+            "description": "Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Etc/UTC', when omitted.",
+            "type": "string"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Calendar date of the time in the source timezone, as YYYY-MM-DD (e.g., '2027-03-15'). Optional: defaults to the current date in the source timezone when omitted. Set it when the time is on another day, since UTC offsets change with daylight saving."
+          }
+        },
+        "required": [
+          "time"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "capability": "read",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "tool_hash": "25c42497386fa3ca60a29a594545fcf208903b4755790b771df2c6e4def30b8a"
+    },
+    {
+      "name": "get_current_time",
+      "description": "Get current time in a specific timezone",
+      "input_schema": {
+        "properties": {
+          "timezone": {
+            "default": "Etc/UTC",
+            "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Etc/UTC', when omitted.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "capability": "read",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "tool_hash": "f36ec10d29836fb517c0f1ec8b03dfa66c067b04ca4415b15b7d206273407ae1"
+    },
+    {
+      "name": "get_time_ago",
+      "description": "Get the time a given number of days, hours, minutes and seconds ago in a specific timezone",
+      "input_schema": {
+        "properties": {
+          "timezone": {
+            "default": "Etc/UTC",
+            "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Etc/UTC', when omitted.",
+            "type": "string"
+          },
+          "days_ago": {
+            "default": 0,
+            "description": "Whole days before now",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "hours_ago": {
+            "default": 0,
+            "description": "Whole hours before now",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minutes_ago": {
+            "default": 0,
+            "description": "Whole minutes before now",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "seconds_ago": {
+            "default": 0,
+            "description": "Whole seconds before now",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "capability": "read",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "tool_hash": "a8fd0a5ff6cc96cd33522ea4ae10c37da0c87caaa14fc3c2e73e75852b6d7f9d"
+    }
+  ],
+  "findings": []
+}
