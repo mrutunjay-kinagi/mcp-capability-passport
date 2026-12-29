@@ -40,6 +40,8 @@ def cmd_scan(argv: list[str]) -> int:
     parser.add_argument("--output", "-o", help="write passport JSON here instead of stdout")
     parser.add_argument("--timeout", type=float, default=60.0, help="seconds per MCP request (default 60)")
     parser.add_argument("--name", help="server name to record (overrides serverInfo)")
+    parser.add_argument("--env", action="append", default=[], metavar="NAME=VALUE",
+                        help="explicit environment variable for the server (repeatable); nothing else is inherited")
     args = parser.parse_args(opts)
 
     if args.tools_json:
@@ -58,7 +60,8 @@ def cmd_scan(argv: list[str]) -> int:
         if not command:
             parser.error("give a server command after --, or use --tools-json FILE")
         try:
-            server_info, tools = scan_stdio(command, timeout=args.timeout)
+            extra_env = dict(item.split("=", 1) for item in args.env if "=" in item)
+            server_info, tools = scan_stdio(command, timeout=args.timeout, extra_env=extra_env)
         except ScanError as exc:
             print(f"scan failed: {exc}", file=sys.stderr)
             return 2

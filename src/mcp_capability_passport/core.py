@@ -100,7 +100,11 @@ WRITE_WORDS = {
     "run", "eval", "exec", "append", "save", "store", "put", "patch",
     "mkdir", "touch", "chmod", "install", "deploy", "start", "stop",
     "restart", "apply", "send", "post", "submit", "register", "index",
-    "load", "import", "sync", "build", "generate",
+    "load", "import", "sync", "build", "generate", "comment", "format",
+    "focus", "deactivate", "remember", "shutdown", "setup", "accept",
+    "cancel", "claim", "dispute", "fund", "reply", "login", "follow",
+    "like", "uncomment", "consolidate", "retain", "export", "pet",
+    "reroll", "collect",
 }
 READ_WORDS = {
     "get", "list", "read", "search", "query", "view", "show", "describe",
@@ -108,6 +112,13 @@ READ_WORDS = {
     "log", "grep", "lookup", "retrieve", "open", "head", "tail", "exists",
     "validate", "verify", "calculate", "convert", "time", "date", "think",
     "reason", "plan", "analyze", "analyse", "summarize", "summarise",
+    "audit", "benchmark", "compare", "detect", "draft", "explain",
+    "inventory", "map", "measure", "prioritize", "prioritise", "rank",
+    "recommend", "review", "score", "test", "track", "interpret",
+    "scope", "divide", "multiply", "subtract", "assess", "recall",
+    "estimate", "preview", "quote", "filter", "resolve", "reference",
+    "context", "impact", "path", "report", "balances", "value",
+    "usage", "heat", "profile", "safety", "photos", "verdict",
 }
 
 
@@ -169,6 +180,30 @@ def classify(tool: dict) -> tuple[str, str, list[str]]:
     return _heuristic(name, desc)
 
 
+# Name tokens that indicate a third-party service or network surface.
+# Found in the 100-server scan: SaaS-prefixed tools (clickup_*, slack_*)
+# classified as local read/write when they act on a remote workspace.
+EXTERNAL_NAME_TOKENS = {
+    "clickup", "slack", "teams", "web", "online", "wallet", "news",
+    "proxy", "social", "feed", "marketplace", "chat",
+}
+EXTERNAL_DESC_PHRASES = (
+    "https://", "http://", "web search", "public feed", "on-chain",
+    "marketplace", "headlines", "live quotes", "market data",
+)
+
+
+def _external_cue(name_tokens: list[str], desc: str) -> str | None:
+    hit = [t for t in name_tokens if t in EXTERNAL_NAME_TOKENS]
+    if hit:
+        return f"tool name contains '{hit[0]}'"
+    lower = desc.lower()
+    for phrase in EXTERNAL_DESC_PHRASES:
+        if phrase in lower:
+            return f"description mentions '{phrase}'"
+    return None
+
+
 def _heuristic(name: str, desc: str) -> tuple[str, str, list[str]]:
     name_tokens = _tokens(name)
     # The leading verb of the tool name is the strongest signal.
@@ -181,20 +216,40 @@ def _heuristic(name: str, desc: str) -> tuple[str, str, list[str]]:
     ):
         if _in(lead, words):
             return cls, "medium", [f"tool name starts with '{lead}'"]
-    # Any destructive or external word anywhere in the name.
+    # Any destructive or external word anywhere in the name. "uncomment"
+    # is an edit, not a deletion, despite containing a remove-like stem.
+    if "uncomment" in name_tokens:
+        return "write", "low", ["tool name contains 'uncomment'"]
     for words, cls in ((DESTRUCTIVE_WORDS, "destructive"), (EXTERNAL_WORDS, "external")):
         hit = [t for t in name_tokens if _in(t, words)]
         if hit:
             return cls, "low", [f"tool name contains '{hit[0]}'"]
+    # Multiplex tools that enumerate sub-operations including deletes.
+    if re.search(r"\bdelete[_ ]", desc.lower()) and "," in desc:
+        return "destructive", "low", ["description enumerates operations including delete"]
+    first_sentence = re.split(r"[.\n]", desc.strip())[0] if desc.strip() else ""
+    desc_lead = (_tokens(first_sentence) or [""])[0]
+    if _in(desc_lead, EXTERNAL_WORDS):
+        return "external", "low", [f"description starts with '{desc_lead}'"]
     hit_write = [t for t in name_tokens if _in(t, WRITE_WORDS)]
     hit_read = [t for t in name_tokens if _in(t, READ_WORDS)]
+    cue = _external_cue(name_tokens, desc)
+    if cue and (hit_write or hit_read):
+        return "external", "low", [cue]
     if hit_write and not hit_read:
         return "write", "low", [f"tool name contains '{hit_write[0]}'"]
     if hit_read and not hit_write:
         return "read", "low", [f"tool name contains '{hit_read[0]}'"]
+    if hit_write and hit_read:
+        # Verb later in the name usually carries the action
+        # (vynly_post_image, graph_remember, memory_retain).
+        return "write", "low", [f"tool name contains '{hit_write[0]}'"]
     # Fall back to the first sentence of the description.
     first = re.split(r"[.\n]", desc.strip())[0] if desc.strip() else ""
     desc_tokens = _tokens(first)
+    cue = _external_cue(name_tokens, desc)
+    if cue and desc_tokens:
+        return "external", "low", [cue]
     if desc_tokens:
         lead_desc = desc_tokens[0]
         for words, cls in (

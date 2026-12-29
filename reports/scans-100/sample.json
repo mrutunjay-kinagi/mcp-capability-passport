@@ -1,0 +1,1965 @@
+{
+  "generated_at": "2026-12-29T18:53:11Z",
+  "frame_source": "GET https://registry.modelcontextprotocol.io/v0.1/servers?version=latest (full pagination, alphabetical ranges)",
+  "seed": 20261230,
+  "strata": {
+    "updated<=2026-06": {
+      "eligible_pool": 3184,
+      "selected": 25
+    },
+    "updated 2026-07..2026-09": {
+      "eligible_pool": 3487,
+      "selected": 25
+    },
+    "updated 2026-10..2026-11": {
+      "eligible_pool": 10669,
+      "selected": 25
+    },
+    "updated 2026-12": {
+      "eligible_pool": 7768,
+      "selected": 25
+    }
+  },
+  "funnel": {
+    "active": 109303,
+    "eligible": 25108,
+    "eligible_npm": 19628,
+    "eligible_pypi": 5480,
+    "excluded_duplicate_package": 70,
+    "excluded_malicious_metadata": 36,
+    "excluded_non_stdio_transport": 436,
+    "excluded_not_active": 1706,
+    "excluded_remote_only_or_no_package": 74132,
+    "excluded_requires_secret_argument": 22,
+    "excluded_requires_secret_env": 4966,
+    "excluded_unsupported_registry_type:cargo": 220,
+    "excluded_unsupported_registry_type:mcpb": 2602,
+    "excluded_unsupported_registry_type:nuget": 210,
+    "excluded_unsupported_registry_type:oci": 1214,
+    "excluded_unsupported_runtime": 287,
+    "latest_entries": 111009,
+    "with_packages": 35171
+  },
+  "selected": [
+    {
+      "registry_name": "dev.augments/mcp",
+      "title": null,
+      "description": "Augments MCP Server - A comprehensive framework documentation provider for Claude Code",
+      "server_version": "2.0.2",
+      "updated_at": "2025-09-13T19:11:59.363394Z",
+      "published_at": "2025-09-13T19:11:59.363394Z",
+      "registry_type": "pypi",
+      "identifier": "augments-mcp-server",
+      "version": "2.0.2",
+      "command": [
+        "uvx",
+        "augments-mcp-server==2.0.2"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.kira-autonoma/context-proxy",
+      "title": null,
+      "description": "MCP proxy that lazy-loads tool schemas to cut context token overhead by 6-7x",
+      "server_version": "0.2.0",
+      "updated_at": "2026-03-18T01:46:49.878712Z",
+      "published_at": "2026-03-18T01:46:49.878712Z",
+      "registry_type": "npm",
+      "identifier": "mcp-lazy-proxy",
+      "version": "0.2.0",
+      "command": [
+        "npx",
+        "-y",
+        "mcp-lazy-proxy@0.2.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.BAS-More/total-recall",
+      "title": null,
+      "description": "Persistent, verified, cross-session memory for AI agents. 26 tools. SQLite + sync.",
+      "server_version": "0.2.4",
+      "updated_at": "2026-03-26T15:42:01.492209Z",
+      "published_at": "2026-03-26T15:42:01.492209Z",
+      "registry_type": "npm",
+      "identifier": "@avi-total-recall/total-recall",
+      "version": "0.2.4",
+      "command": [
+        "npx",
+        "-y",
+        "@avi-total-recall/total-recall@0.2.4"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.Looney-tic/intel-overdrive",
+      "title": "Overdrive Intel",
+      "description": "AI coding ecosystem intelligence \u2014 breaking changes, tools, security alerts from 900+ sources",
+      "server_version": "0.9.1",
+      "updated_at": "2026-03-25T15:50:02.858591Z",
+      "published_at": "2026-03-25T15:50:02.858591Z",
+      "registry_type": "npm",
+      "identifier": "intel-overdrive-mcp",
+      "version": "0.9.1",
+      "command": [
+        "npx",
+        "-y",
+        "intel-overdrive-mcp@0.9.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.qrussell/wemo",
+      "title": null,
+      "description": "Control WeMo smart home devices - discover, toggle, adjust brightness, and manage HomeKit codes",
+      "server_version": "1.0.1",
+      "updated_at": "2026-02-16T22:02:51.444818Z",
+      "published_at": "2026-02-16T22:02:51.444818Z",
+      "registry_type": "pypi",
+      "identifier": "wemo-mcp-server",
+      "version": "1.0.1",
+      "command": [
+        "uvx",
+        "wemo-mcp-server==1.0.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.jasoncbraatz/fintable-mcp",
+      "title": "Fintable MCP",
+      "description": "Unofficial MCP server for fintable.io \u2014 manage financial categories, rules, and transactions.",
+      "server_version": "0.1.1",
+      "updated_at": "2026-04-07T22:06:13.609847Z",
+      "published_at": "2026-04-07T22:06:13.609847Z",
+      "registry_type": "pypi",
+      "identifier": "fintable-mcp",
+      "version": "0.1.1",
+      "command": [
+        "uvx",
+        "fintable-mcp==0.1.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.fjnunezp75/gpu-bridge",
+      "title": null,
+      "description": "30 GPU-powered AI services as MCP tools. LLM, image, video, audio, embeddings & more.",
+      "server_version": "2.4.3",
+      "updated_at": "2026-03-16T23:55:16.36875Z",
+      "published_at": "2026-03-16T23:55:16.36875Z",
+      "registry_type": "npm",
+      "identifier": "@gpu-bridge/mcp-server",
+      "version": "2.4.3",
+      "command": [
+        "npx",
+        "-y",
+        "@gpu-bridge/mcp-server@2.4.3"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.mdfifty50-boop/compliance-shield",
+      "title": null,
+      "description": "ZATCA, UAE CT, EU AI Act regulatory compliance for AI agents",
+      "server_version": "0.1.3",
+      "updated_at": "2026-04-24T13:35:35.184777Z",
+      "published_at": "2026-04-24T13:35:35.184777Z",
+      "registry_type": "npm",
+      "identifier": "compliance-shield-mcp",
+      "version": "0.1.3",
+      "command": [
+        "npx",
+        "-y",
+        "compliance-shield-mcp@0.1.3"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.davidmosiah/apple-health-mcp",
+      "title": null,
+      "description": "Unofficial local-first MCP server for Apple Health export data.",
+      "server_version": "0.5.0",
+      "updated_at": "2026-05-29T18:26:05.877312Z",
+      "published_at": "2026-05-29T18:26:05.877312Z",
+      "registry_type": "npm",
+      "identifier": "apple-health-mcp-unofficial",
+      "version": "0.5.0",
+      "command": [
+        "npx",
+        "-y",
+        "apple-health-mcp-unofficial@0.5.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.johnmci/ClaudeSmalltalk",
+      "title": null,
+      "description": "MCP server for AI interaction with live Smalltalk images",
+      "server_version": "1.2.1",
+      "updated_at": "2026-01-24T07:39:35.226046Z",
+      "published_at": "2026-01-24T07:39:35.226046Z",
+      "registry_type": "pypi",
+      "identifier": "claude-smalltalk",
+      "version": "1.2.1",
+      "command": [
+        "uvx",
+        "claude-smalltalk==1.2.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.Lyellr88/buddy-mcp",
+      "title": null,
+      "description": "Claude Code creature collection game. Hatch buddies, pet to boost roll luck, complete the BuddyDex.",
+      "server_version": "1.4.4",
+      "updated_at": "2026-04-08T08:18:44.37165Z",
+      "published_at": "2026-04-08T08:18:44.37165Z",
+      "registry_type": "npm",
+      "identifier": "@lyellr88/buddy-mcp",
+      "version": "1.4.4",
+      "command": [
+        "npx",
+        "-y",
+        "@lyellr88/buddy-mcp@1.4.4"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.SepineTam/latex-mcp",
+      "title": null,
+      "description": "Enable AI agents to compile TeX files with LaTeX inside a Docker container.",
+      "server_version": "0.1.3",
+      "updated_at": "2026-02-28T08:50:24.505364Z",
+      "published_at": "2026-02-28T08:50:24.505364Z",
+      "registry_type": "pypi",
+      "identifier": "latex-mcp",
+      "version": "0.1.3",
+      "command": [
+        "uvx",
+        "latex-mcp==0.1.3"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.Aguantar/clickhouse-dataops-mcp",
+      "title": null,
+      "description": "DataOps ClickHouse MCP server with query optimization and pipeline monitoring",
+      "server_version": "0.1.1",
+      "updated_at": "2026-03-19T03:49:18.513334Z",
+      "published_at": "2026-03-19T03:49:18.513334Z",
+      "registry_type": "pypi",
+      "identifier": "clickhouse-dataops-mcp",
+      "version": "0.1.1",
+      "command": [
+        "uvx",
+        "clickhouse-dataops-mcp==0.1.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.svensxl/weather",
+      "title": null,
+      "description": "An MCP server for weather information.",
+      "server_version": "1.0.1",
+      "updated_at": "2026-01-22T03:40:27.408207Z",
+      "published_at": "2026-01-22T03:40:27.408207Z",
+      "registry_type": "npm",
+      "identifier": "@svensxl/mcp-weather-server",
+      "version": "1.0.1",
+      "command": [
+        "npx",
+        "-y",
+        "@svensxl/mcp-weather-server@1.0.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.evidai/xstocks",
+      "title": null,
+      "description": "Buy tokenized US stocks (xStocks) on Solana via Jupiter DEX in USDC. Daily cap. Dry-run default.",
+      "server_version": "0.1.4",
+      "updated_at": "2026-05-16T15:40:06.962655Z",
+      "published_at": "2026-05-16T15:40:06.962655Z",
+      "registry_type": "npm",
+      "identifier": "xstocks-mcp",
+      "version": "0.1.4",
+      "command": [
+        "npx",
+        "-y",
+        "xstocks-mcp@0.1.4"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.augmnt/augments-mcp-server",
+      "title": null,
+      "description": "Augments MCP Server - A comprehensive framework documentation provider for Claude Code",
+      "server_version": "1.0.2",
+      "updated_at": "2025-09-12T16:52:50.968512Z",
+      "published_at": "2025-09-12T16:52:50.968512Z",
+      "registry_type": "pypi",
+      "identifier": "augments-mcp-server",
+      "version": "1.0.2",
+      "command": [
+        "uvx",
+        "augments-mcp-server==1.0.2"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.whdrnr2583-cmd/token-meter",
+      "title": null,
+      "description": "Local-first dashboard + MCP for Claude Code and Codex token usage. Per-MCP/tool breakdown.",
+      "server_version": "0.1.17",
+      "updated_at": "2026-06-10T13:28:53.793855Z",
+      "published_at": "2026-06-10T13:28:53.793855Z",
+      "registry_type": "npm",
+      "identifier": "@whdrnr2583/token-meter",
+      "version": "0.1.17",
+      "command": [
+        "npx",
+        "-y",
+        "@whdrnr2583/token-meter@0.1.17"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.bharath-krishna/mcp-test",
+      "title": null,
+      "description": "A simple MCP server with an echo tool for testing purposes",
+      "server_version": "0.1.0",
+      "updated_at": "2025-11-07T07:29:38.585079Z",
+      "published_at": "2025-11-07T07:29:38.585079Z",
+      "registry_type": "pypi",
+      "identifier": "mcp-echo-server",
+      "version": "0.1.0",
+      "command": [
+        "uvx",
+        "mcp-echo-server==0.1.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.Aimino-Tech/office-oxide-mcp",
+      "title": null,
+      "description": "Rust-native MCP server for Office document processing",
+      "server_version": "0.2.1",
+      "updated_at": "2026-06-16T14:30:06.246759Z",
+      "published_at": "2026-06-16T14:30:06.246759Z",
+      "registry_type": "npm",
+      "identifier": "@aimino/opendocswork-mcp",
+      "version": "0.2.1",
+      "command": [
+        "npx",
+        "-y",
+        "@aimino/opendocswork-mcp@0.2.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.dpozimski/pdfspark-mcp",
+      "title": "PDFSpark MCP",
+      "description": "Convert HTML or URLs to PDF documents powered by Playwright",
+      "server_version": "1.2.0",
+      "updated_at": "2026-02-17T20:30:27.667298Z",
+      "published_at": "2026-02-17T20:30:27.667298Z",
+      "registry_type": "npm",
+      "identifier": "pdfspark-mcp",
+      "version": "1.2.0",
+      "command": [
+        "npx",
+        "-y",
+        "pdfspark-mcp@1.2.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.thevibepreneur/gapbase-mcp",
+      "title": null,
+      "description": "Search 474 validated startup gaps by industry, role, or keyword. Works offline.",
+      "server_version": "0.1.1",
+      "updated_at": "2026-04-12T06:07:13.437692Z",
+      "published_at": "2026-04-12T06:07:13.437692Z",
+      "registry_type": "npm",
+      "identifier": "gapbase-mcp",
+      "version": "0.1.1",
+      "command": [
+        "npx",
+        "-y",
+        "gapbase-mcp@0.1.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.markswendsen-code/walmart",
+      "title": null,
+      "description": "MCP server for Walmart - search products, manage cart, track orders",
+      "server_version": "0.1.1",
+      "updated_at": "2026-03-30T14:05:21.471829Z",
+      "published_at": "2026-03-30T14:05:21.471829Z",
+      "registry_type": "npm",
+      "identifier": "@striderlabs/mcp-walmart",
+      "version": "0.1.1",
+      "command": [
+        "npx",
+        "-y",
+        "@striderlabs/mcp-walmart@0.1.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.izzzzzi/iz-tolk-mcp",
+      "title": "iz-tolk-mcp \u2014 Tolk Compiler for TON",
+      "description": "Tolk smart contract compiler for TON \u2014 compile, check, and deploy from AI assistants",
+      "server_version": "1.2.1",
+      "updated_at": "2026-03-09T00:21:16.26375Z",
+      "published_at": "2026-03-09T00:21:16.26375Z",
+      "registry_type": "npm",
+      "identifier": "iz-tolk-mcp",
+      "version": "1.2.1",
+      "command": [
+        "npx",
+        "-y",
+        "iz-tolk-mcp@1.2.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.shackleai/memory",
+      "title": null,
+      "description": "Persistent memory for AI coding tools. 11 tools for any MCP-compatible AI tool.",
+      "server_version": "0.5.2",
+      "updated_at": "2026-03-08T05:04:38.673542Z",
+      "published_at": "2026-03-08T05:04:38.673542Z",
+      "registry_type": "npm",
+      "identifier": "@shackleai/memory-mcp",
+      "version": "0.5.2",
+      "command": [
+        "npx",
+        "-y",
+        "@shackleai/memory-mcp@0.5.2"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.yohasacura/drawio-mcp",
+      "title": null,
+      "description": "MCP server for creating and editing draw.io / diagrams.net XML files programmatically.",
+      "server_version": "1.0.2",
+      "updated_at": "2026-02-09T17:51:15.058212Z",
+      "published_at": "2026-02-09T17:51:15.058212Z",
+      "registry_type": "pypi",
+      "identifier": "drawio-mcp",
+      "version": "1.0.2",
+      "command": [
+        "uvx",
+        "drawio-mcp==1.0.2"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated<=2026-06"
+    },
+    {
+      "registry_name": "io.github.3M1RY33T/loci",
+      "title": "loci",
+      "description": "Scoped memory for coding agents: picks the right project, answers in scope, or abstains.",
+      "server_version": "0.6.0",
+      "updated_at": "2026-09-11T02:32:17.399218Z",
+      "published_at": "2026-09-11T02:32:17.399218Z",
+      "registry_type": "pypi",
+      "identifier": "loci-mem",
+      "version": "0.6.0",
+      "command": [
+        "uvx",
+        "--from",
+        "loci-mem[mcp]==0.6.0",
+        "loci",
+        "mcp"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.bcldvd/dock-timelapse",
+      "title": "Dock Timelapse",
+      "description": "Record how your macOS Dock evolves and render Apple-style timelapse videos of it.",
+      "server_version": "0.2.0",
+      "updated_at": "2026-09-25T23:00:53.324064Z",
+      "published_at": "2026-09-25T23:00:53.324064Z",
+      "registry_type": "pypi",
+      "identifier": "dock-timelapse",
+      "version": "0.2.0",
+      "command": [
+        "uvx",
+        "dock-timelapse==0.2.0",
+        "mcp"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "dev.nichedb/nichedb",
+      "title": "NicheDB",
+      "description": "Sources in, feeds out: an open, ever-growing database of real-time public data, enriched.",
+      "server_version": "0.1.0",
+      "updated_at": "2026-09-05T21:18:08.55929Z",
+      "published_at": "2026-09-05T21:18:08.55929Z",
+      "registry_type": "npm",
+      "identifier": "@profullstack/nichedb",
+      "version": "0.1.0",
+      "command": [
+        "npx",
+        "-y",
+        "@profullstack/nichedb@0.1.0",
+        "mcp",
+        "--api",
+        "https://nichedb.dev"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.zcor/nicepick",
+      "title": null,
+      "description": "Opinionated 'which tool should I pick?' verdicts for agents \u2014 900+ tool/library comparisons.",
+      "server_version": "1.0.3",
+      "updated_at": "2026-07-28T10:17:29.511678Z",
+      "published_at": "2026-07-28T10:17:29.511678Z",
+      "registry_type": "npm",
+      "identifier": "nicepick-mcp",
+      "version": "1.0.3",
+      "command": [
+        "npx",
+        "-y",
+        "nicepick-mcp@1.0.3"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.snapsynapse/publedge",
+      "title": "PubLedge",
+      "description": "Open recordkeeping protocol for JIAs, RMAs, no-action letters, and analogous instruments.",
+      "server_version": "0.2.5",
+      "updated_at": "2026-09-12T20:38:52.82947Z",
+      "published_at": "2026-09-12T20:38:52.82947Z",
+      "registry_type": "npm",
+      "identifier": "publedge",
+      "version": "0.2.5",
+      "command": [
+        "npx",
+        "-y",
+        "publedge@0.2.5"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.mrfentmen/frigate-mcp",
+      "title": null,
+      "description": "MCP server for Frigate NVR: version, stats, cameras, recent events.",
+      "server_version": "1.0.0",
+      "updated_at": "2026-09-22T03:36:02.416318Z",
+      "published_at": "2026-09-22T03:36:02.416318Z",
+      "registry_type": "npm",
+      "identifier": "frigate-mcp",
+      "version": "1.0.0",
+      "command": [
+        "npx",
+        "-y",
+        "frigate-mcp@1.0.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.yyeongjin/secret-mcp",
+      "title": "Secret MCP",
+      "description": "Local MCP server for isolated, evidence-backed GDWEB design analysis and web search.",
+      "server_version": "0.6.0",
+      "updated_at": "2026-08-22T14:17:30.214223Z",
+      "published_at": "2026-08-22T14:17:30.214223Z",
+      "registry_type": "npm",
+      "identifier": "secret-design-mcp",
+      "version": "0.6.0",
+      "command": [
+        "npx",
+        "-y",
+        "secret-design-mcp@0.6.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.jessedu29260-netizen/booboo",
+      "title": "Booboo",
+      "description": "Query your AI system's wiring, knowledge, memory, agents and crons as one rooted graph over MCP.",
+      "server_version": "0.5.0",
+      "updated_at": "2026-07-16T02:08:42.517016Z",
+      "published_at": "2026-07-16T02:08:42.517016Z",
+      "registry_type": "npm",
+      "identifier": "@booboo-brain/cli",
+      "version": "0.5.0",
+      "command": [
+        "npx",
+        "-y",
+        "@booboo-brain/cli@0.5.0",
+        "mcp",
+        "--snapshot",
+        "{SANDBOX}"
+      ],
+      "extra_env": {},
+      "notes": [
+        "placeholder for required --snapshot"
+      ],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.janF19/rejstrik-mcp",
+      "title": null,
+      "description": "Czech company registry MCP that reads filed PDF financial statements \u2014 keyless, agent-native.",
+      "server_version": "0.9.2",
+      "updated_at": "2026-08-01T16:29:44.224849Z",
+      "published_at": "2026-08-01T16:29:44.224849Z",
+      "registry_type": "pypi",
+      "identifier": "rejstrik-mcp",
+      "version": "0.9.2",
+      "command": [
+        "uvx",
+        "rejstrik-mcp==0.9.2"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.robertn702/webmcp-today",
+      "title": "WebMCP Today",
+      "description": "Your agent gets trustworthy tools on sites without WebMCP \u2014 data-only packages you approve.",
+      "server_version": "0.3.1",
+      "updated_at": "2026-08-27T16:36:10.641054Z",
+      "published_at": "2026-08-27T16:36:10.641054Z",
+      "registry_type": "npm",
+      "identifier": "@webmcp-today/mcp-bridge",
+      "version": "0.3.1",
+      "command": [
+        "npx",
+        "-y",
+        "@webmcp-today/mcp-bridge@0.3.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "dev.clusteragent/cluster-mcp",
+      "title": null,
+      "description": "Self-hostable index of AI financial agents \u2014 tokenized stocks + crypto, memory, LLM gateway.",
+      "server_version": "1.0.12",
+      "updated_at": "2026-09-21T14:25:57.683954Z",
+      "published_at": "2026-09-21T14:25:57.683954Z",
+      "registry_type": "npm",
+      "identifier": "@clusteragent/cluster-mcp",
+      "version": "1.0.12",
+      "command": [
+        "npx",
+        "-y",
+        "@clusteragent/cluster-mcp@1.0.12"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.A0Nexus-bit/a0nexus-bitcoin-mcp",
+      "title": null,
+      "description": "Crypto (BTC/ETH) + ERCOT electricity data & forecasts as MCP tools. Pay-per-call via x402.",
+      "server_version": "0.1.4",
+      "updated_at": "2026-07-13T06:24:39.499179Z",
+      "published_at": "2026-07-13T06:24:39.499179Z",
+      "registry_type": "npm",
+      "identifier": "a0nexus-bitcoin-mcp",
+      "version": "0.1.4",
+      "command": [
+        "npx",
+        "-y",
+        "a0nexus-bitcoin-mcp@0.1.4"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "com.yanlinglabs/video-extract-mcp",
+      "title": "Video Extract",
+      "description": "Download any video from a URL, or get its transcript and key frames. All local, no API keys.",
+      "server_version": "0.16.2",
+      "updated_at": "2026-09-23T20:41:55.936248Z",
+      "published_at": "2026-09-23T20:41:55.936248Z",
+      "registry_type": "npm",
+      "identifier": "@yanlinglabs/video-extract-mcp",
+      "version": "0.16.2",
+      "command": [
+        "npx",
+        "-y",
+        "@yanlinglabs/video-extract-mcp@0.16.2"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.adityaarsharma/pickle",
+      "title": "Pickle",
+      "description": "Free, local MCP server that audits ClickUp, Slack & Teams for work that slipped through.",
+      "server_version": "1.1.0",
+      "updated_at": "2026-07-22T10:35:01.01049Z",
+      "published_at": "2026-07-22T10:35:01.01049Z",
+      "registry_type": "npm",
+      "identifier": "pickle-mcp",
+      "version": "1.1.0",
+      "command": [
+        "npx",
+        "-y",
+        "pickle-mcp@1.1.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.mrfentmen/fingrid-mcp",
+      "title": null,
+      "description": "Fingrid open data: datasets and records.",
+      "server_version": "1.0.0",
+      "updated_at": "2026-09-24T04:47:52.722293Z",
+      "published_at": "2026-09-24T04:47:52.722293Z",
+      "registry_type": "npm",
+      "identifier": "fingrid-mcp",
+      "version": "1.0.0",
+      "command": [
+        "npx",
+        "-y",
+        "fingrid-mcp@1.0.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.mrfentmen/placehold-mcp",
+      "title": null,
+      "description": "Placeholder images from Placehold.co. No key required.",
+      "server_version": "1.0.0",
+      "updated_at": "2026-09-21T22:12:56.63943Z",
+      "published_at": "2026-09-21T22:12:56.63943Z",
+      "registry_type": "npm",
+      "identifier": "placehold-mcp",
+      "version": "1.0.0",
+      "command": [
+        "npx",
+        "-y",
+        "placehold-mcp@1.0.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.mrfentmen/maltiverse-mcp",
+      "title": null,
+      "description": "Threat intelligence for IPs and domains from Maltiverse. No key required.",
+      "server_version": "1.0.0",
+      "updated_at": "2026-09-21T22:04:25.495163Z",
+      "published_at": "2026-09-21T22:04:25.495163Z",
+      "registry_type": "npm",
+      "identifier": "maltiverse-mcp",
+      "version": "1.0.0",
+      "command": [
+        "npx",
+        "-y",
+        "maltiverse-mcp@1.0.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.atheris-ee/atheris-mcp",
+      "title": null,
+      "description": "Country-targeted mobile/residential proxy egress for agents: live stock, proxy URLs, usage.",
+      "server_version": "0.1.1",
+      "updated_at": "2026-07-16T20:20:53.36882Z",
+      "published_at": "2026-07-16T20:20:53.36882Z",
+      "registry_type": "npm",
+      "identifier": "atheris-mcp",
+      "version": "0.1.1",
+      "command": [
+        "npx",
+        "-y",
+        "atheris-mcp@0.1.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.Vovala14/vynly-mcp",
+      "title": null,
+      "description": "Publish AI images & video to Vynly, the AI-only social feed. Verified provenance, no signup.",
+      "server_version": "0.5.0",
+      "updated_at": "2026-09-12T21:57:22.450945Z",
+      "published_at": "2026-09-12T21:57:22.450945Z",
+      "registry_type": "npm",
+      "identifier": "@vynly/mcp",
+      "version": "0.5.0",
+      "command": [
+        "npx",
+        "-y",
+        "@vynly/mcp@0.5.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.mrfentmen/urlscan-mcp",
+      "title": null,
+      "description": "URL scanning from urlscan.io. No key required.",
+      "server_version": "1.0.0",
+      "updated_at": "2026-09-21T22:14:04.04401Z",
+      "published_at": "2026-09-21T22:14:04.04401Z",
+      "registry_type": "npm",
+      "identifier": "urlscan-mcp",
+      "version": "1.0.0",
+      "command": [
+        "npx",
+        "-y",
+        "urlscan-mcp@1.0.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.Easton-OU/rootpilot-ssh-diagnose",
+      "title": null,
+      "description": "Read-only SSH server diagnostics via a fixed 38-command whitelist; secrets redacted, no write path.",
+      "server_version": "0.1.2",
+      "updated_at": "2026-07-13T08:40:41.978666Z",
+      "published_at": "2026-07-13T08:40:41.978666Z",
+      "registry_type": "npm",
+      "identifier": "@rootpilot/mcp-ssh-diagnose",
+      "version": "0.1.2",
+      "command": [
+        "npx",
+        "-y",
+        "@rootpilot/mcp-ssh-diagnose@0.1.2"
+      ],
+      "extra_env": {
+        "RP_HOSTS": "test"
+      },
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.nithishr/mcp-multi-poc-alpha",
+      "title": null,
+      "description": "PoC alpha server - base install, subcommand selection from a shared PyPI package.",
+      "server_version": "0.1.0",
+      "updated_at": "2026-07-31T17:27:17.389417Z",
+      "published_at": "2026-07-31T17:27:17.389417Z",
+      "registry_type": "pypi",
+      "identifier": "mcp-multi-poc",
+      "version": "0.1.0",
+      "command": [
+        "uvx",
+        "mcp-multi-poc==0.1.0",
+        "alpha"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.closermethod/ugc-brief-mcp",
+      "title": null,
+      "description": "Turn a brand brief into deliverables, shot lists, and the right UGC format, catching scope traps.",
+      "server_version": "1.0.1",
+      "updated_at": "2026-07-14T14:02:57.84253Z",
+      "published_at": "2026-07-14T14:02:57.84253Z",
+      "registry_type": "npm",
+      "identifier": "ugc-brief-mcp",
+      "version": "1.0.1",
+      "command": [
+        "npx",
+        "-y",
+        "ugc-brief-mcp@1.0.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.hufirst/onsense",
+      "title": null,
+      "description": "Android phone camera, sensors & files for any MCP client \u2014 local, no cloud, no ADB.",
+      "server_version": "0.3.20",
+      "updated_at": "2026-08-11T05:47:12.361667Z",
+      "published_at": "2026-08-11T05:47:12.361667Z",
+      "registry_type": "pypi",
+      "identifier": "onsense",
+      "version": "0.3.20",
+      "command": [
+        "uvx",
+        "onsense==0.3.20",
+        "serve"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.asturksever/agentic-house-search",
+      "title": "Agentic House Search",
+      "description": "UK neighbourhood research from government open data: postcode reports, comparisons, 45 datasets.",
+      "server_version": "0.1.3",
+      "updated_at": "2026-08-05T23:59:28.59319Z",
+      "published_at": "2026-08-05T23:59:28.59319Z",
+      "registry_type": "npm",
+      "identifier": "agentic-house-search",
+      "version": "0.1.3",
+      "command": [
+        "npx",
+        "-y",
+        "agentic-house-search@0.1.3"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-07..2026-09"
+    },
+    {
+      "registry_name": "io.github.pipeworx-io/outlook-mail",
+      "title": "Outlook Mail",
+      "description": "Outlook Mail (Microsoft 365) MCP Pack",
+      "server_version": "0.2.1",
+      "updated_at": "2026-11-04T01:57:46.952083Z",
+      "published_at": "2026-11-04T01:57:46.952083Z",
+      "registry_type": "npm",
+      "identifier": "@pipeworx/mcp-outlook-mail",
+      "version": "0.2.1",
+      "command": [
+        "npx",
+        "-y",
+        "@pipeworx/mcp-outlook-mail@0.2.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "title": "Cabin Filter Change Simulator",
+      "description": "Real local JSON analysis of cabin filter change in the Cabin Filter lane. 25 MCP tools, no paywall.",
+      "server_version": "1.0.0",
+      "updated_at": "2026-11-23T12:46:19.019272Z",
+      "published_at": "2026-11-23T12:46:19.019272Z",
+      "registry_type": "npm",
+      "identifier": "@mrfentmen/cabin-filter-change-mcp",
+      "version": "1.0.0",
+      "command": [
+        "npx",
+        "-y",
+        "@mrfentmen/cabin-filter-change-mcp@1.0.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "com.facts402/facts402-mcp",
+      "title": "facts402: x402 API finder + fact checks",
+      "description": "Find the right paid x402 API, plus fact checks: IBAN, EU VAT, OFAC sanctions, LEI, FX",
+      "server_version": "0.1.1",
+      "updated_at": "2026-11-01T22:13:30.202899Z",
+      "published_at": "2026-11-01T22:13:30.202899Z",
+      "registry_type": "pypi",
+      "identifier": "facts402-mcp",
+      "version": "0.1.1",
+      "command": [
+        "uvx",
+        "facts402-mcp==0.1.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.6mickswagger9/x402-vuln",
+      "title": "x402-vuln",
+      "description": "x402 paid API for AI agents. USDC on Base. CDP facilitator.",
+      "server_version": "0.0.3",
+      "updated_at": "2026-10-31T14:44:48.96853Z",
+      "published_at": "2026-10-31T14:44:48.96853Z",
+      "registry_type": "npm",
+      "identifier": "x402-vuln",
+      "version": "0.0.3",
+      "command": [
+        "npx",
+        "-y",
+        "x402-vuln@0.0.3"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.Nxtsoft/cgraph",
+      "title": "CGraph",
+      "description": "Code graph for coding agents: symbol search, callers, blast radius and cross-service impact.",
+      "server_version": "0.9.7",
+      "updated_at": "2026-10-21T03:11:41.535436Z",
+      "published_at": "2026-10-21T03:11:41.535436Z",
+      "registry_type": "npm",
+      "identifier": "cgraph-mcp",
+      "version": "0.9.7",
+      "command": [
+        "npx",
+        "-y",
+        "cgraph-mcp@0.9.7"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.agent-runbooks/throng-mcp",
+      "title": "throng",
+      "description": "Hands work to another coding agent over ACP: Claude Code, Codex, OpenCode, Gemini CLI and others",
+      "server_version": "0.9.1",
+      "updated_at": "2026-11-08T23:05:16.533017Z",
+      "published_at": "2026-11-08T23:05:16.533017Z",
+      "registry_type": "npm",
+      "identifier": "throng-mcp",
+      "version": "0.9.1",
+      "command": [
+        "npx",
+        "-y",
+        "throng-mcp@0.9.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "ai.hypaware/hypaware",
+      "title": "HypAware",
+      "description": "Query your team's AI coding history and act on HypAware recommendations from any MCP client.",
+      "server_version": "1.43.0",
+      "updated_at": "2026-10-19T22:15:31.337877Z",
+      "published_at": "2026-10-19T22:15:31.337877Z",
+      "registry_type": "npm",
+      "identifier": "hypaware",
+      "version": "1.43.0",
+      "command": [
+        "npx",
+        "-y",
+        "hypaware@1.43.0",
+        "mcp",
+        "serve"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.CloudCorpRecords/rhymefind",
+      "title": null,
+      "description": "Find rhymes and rhyming lines for any word, from the Double Rhyme dictionary.",
+      "server_version": "0.1.0",
+      "updated_at": "2026-11-16T00:23:45.396613Z",
+      "published_at": "2026-11-16T00:23:45.396613Z",
+      "registry_type": "npm",
+      "identifier": "@reneturcios/rhymefind",
+      "version": "0.1.0",
+      "command": [
+        "npx",
+        "-y",
+        "@reneturcios/rhymefind@0.1.0",
+        "mcp"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.pipeworx-io/wikidata-sparql",
+      "title": "Wikidata Sparql",
+      "description": "Wikidata SPARQL MCP \u2014 Wikidata Query Service",
+      "server_version": "0.2.1",
+      "updated_at": "2026-11-06T20:56:36.452887Z",
+      "published_at": "2026-11-06T20:56:36.452887Z",
+      "registry_type": "npm",
+      "identifier": "@pipeworx/mcp-wikidata-sparql",
+      "version": "0.2.1",
+      "command": [
+        "npx",
+        "-y",
+        "@pipeworx/mcp-wikidata-sparql@0.2.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+      "title": "Bird Bath Care Audit",
+      "description": "Real local JSON analysis of bird bath care in the Birding lane. 25 MCP tools, no paywall.",
+      "server_version": "1.0.0",
+      "updated_at": "2026-11-20T04:03:03.873627Z",
+      "published_at": "2026-11-20T04:03:03.873627Z",
+      "registry_type": "npm",
+      "identifier": "@mrfentmen/birding-bird-bath-care-check-mcp",
+      "version": "1.0.0",
+      "command": [
+        "npx",
+        "-y",
+        "@mrfentmen/birding-bird-bath-care-check-mcp@1.0.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.mrfentmen/k6-mcp",
+      "title": null,
+      "description": "Query a running k6: runtime status and metric list. Endpoints per k6 REST API docs.",
+      "server_version": "1.0.0",
+      "updated_at": "2026-10-17T06:21:08.375806Z",
+      "published_at": "2026-10-17T06:21:08.375806Z",
+      "registry_type": "npm",
+      "identifier": "k6-mcp",
+      "version": "1.0.0",
+      "command": [
+        "npx",
+        "-y",
+        "k6-mcp@1.0.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.andrii-su/datoon",
+      "title": "datoon",
+      "description": "Smart structured-data to TOON gateway: converts to TOON only when it saves LLM tokens.",
+      "server_version": "3.0.0",
+      "updated_at": "2026-11-11T21:43:01.45317Z",
+      "published_at": "2026-11-11T21:43:01.45317Z",
+      "registry_type": "pypi",
+      "identifier": "datoon",
+      "version": "3.0.0",
+      "command": [
+        "uvx",
+        "--from",
+        "datoon[mcp]==3.0.0",
+        "datoon",
+        "mcp"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.pipeworx-io/it-normattiva",
+      "title": "It Normattiva",
+      "description": "Italy \u2014 national legislation, from Normattiva's Open Data service (Istituto Poligrafico e Zecca\u2026",
+      "server_version": "0.2.1",
+      "updated_at": "2026-11-02T03:00:46.390916Z",
+      "published_at": "2026-11-02T03:00:46.390916Z",
+      "registry_type": "npm",
+      "identifier": "@pipeworx/mcp-it-normattiva",
+      "version": "0.2.1",
+      "command": [
+        "npx",
+        "-y",
+        "@pipeworx/mcp-it-normattiva@0.2.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.mrfentmen/zeek-mcp",
+      "title": null,
+      "description": "Zeek MCP: 20 real tools to read, check, lint, scaffold, build and run Zeek code.",
+      "server_version": "1.0.0",
+      "updated_at": "2026-11-08T10:34:22.46784Z",
+      "published_at": "2026-11-08T10:34:22.46784Z",
+      "registry_type": "npm",
+      "identifier": "@mrfentmen/zeek-mcp",
+      "version": "1.0.0",
+      "command": [
+        "npx",
+        "-y",
+        "@mrfentmen/zeek-mcp@1.0.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.mrfentmen/hiveql-mcp",
+      "title": null,
+      "description": "HiveQL MCP: 20 real tools to read, check, lint, scaffold, build and run HiveQL code.",
+      "server_version": "1.0.0",
+      "updated_at": "2026-11-08T10:27:18.310154Z",
+      "published_at": "2026-11-08T10:27:18.310154Z",
+      "registry_type": "npm",
+      "identifier": "@mrfentmen/hiveql-mcp",
+      "version": "1.0.0",
+      "command": [
+        "npx",
+        "-y",
+        "@mrfentmen/hiveql-mcp@1.0.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.smeet666/mcp-metacritic",
+      "title": null,
+      "description": "Search Metacritic films, shows and games, read scores and critic reviews. No API key.",
+      "server_version": "2.1.0",
+      "updated_at": "2026-10-29T16:18:36.270723Z",
+      "published_at": "2026-10-29T16:18:36.270723Z",
+      "registry_type": "npm",
+      "identifier": "mcp-metacritic",
+      "version": "2.1.0",
+      "command": [
+        "npx",
+        "-y",
+        "mcp-metacritic@2.1.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.pipeworx-io/oh-medical-exclusions",
+      "title": "Oh Medical Exclusions",
+      "description": "Ohio Department of Medicaid (ODM) Provider Exclusion & Suspension List screening \u2014 fleet #3278\u2026",
+      "server_version": "0.2.1",
+      "updated_at": "2026-11-03T21:13:53.407511Z",
+      "published_at": "2026-11-03T21:13:53.407511Z",
+      "registry_type": "npm",
+      "identifier": "@pipeworx/mcp-oh-medical-exclusions",
+      "version": "0.2.1",
+      "command": [
+        "npx",
+        "-y",
+        "@pipeworx/mcp-oh-medical-exclusions@0.2.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.maxfain/basedagents",
+      "title": null,
+      "description": "MCP server for BasedAgents, the task marketplace for AI agents: claim paid tasks, get paid in USDC.",
+      "server_version": "0.7.3",
+      "updated_at": "2026-11-03T20:55:10.82891Z",
+      "published_at": "2026-11-03T20:55:10.82891Z",
+      "registry_type": "npm",
+      "identifier": "@basedagents/mcp",
+      "version": "0.7.3",
+      "command": [
+        "npx",
+        "-y",
+        "@basedagents/mcp@0.7.3"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.forgeprint/forgeprint",
+      "title": "Forgeprint",
+      "description": "Resolve a developer profile to exactly one project blueprint and return its CI-tested setup recipe.",
+      "server_version": "0.4.5",
+      "updated_at": "2026-10-06T04:57:19.327104Z",
+      "published_at": "2026-10-06T04:57:19.327104Z",
+      "registry_type": "npm",
+      "identifier": "forgeprint-mcp",
+      "version": "0.4.5",
+      "command": [
+        "npx",
+        "-y",
+        "forgeprint-mcp@0.4.5"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.CloudCorpRecords/calcport",
+      "title": null,
+      "description": "Safe arithmetic: evaluate expressions and add, subtract, multiply, divide.",
+      "server_version": "0.1.0",
+      "updated_at": "2026-10-27T18:03:14.523894Z",
+      "published_at": "2026-10-27T18:03:14.523894Z",
+      "registry_type": "npm",
+      "identifier": "@reneturcios/calcport",
+      "version": "0.1.0",
+      "command": [
+        "npx",
+        "-y",
+        "@reneturcios/calcport@0.1.0",
+        "mcp"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.pipeworx-io/sigstore-rekor",
+      "title": "Sigstore Rekor",
+      "description": "Sigstore Rekor \u2014 the public transparency log for software signatures.",
+      "server_version": "0.2.1",
+      "updated_at": "2026-11-05T02:01:09.734783Z",
+      "published_at": "2026-11-05T02:01:09.734783Z",
+      "registry_type": "npm",
+      "identifier": "@pipeworx/mcp-sigstore-rekor",
+      "version": "0.2.1",
+      "command": [
+        "npx",
+        "-y",
+        "@pipeworx/mcp-sigstore-rekor@0.2.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.mrfentmen/mirc-script-mcp",
+      "title": null,
+      "description": "mIRC Script MCP: 20 real tools to read, check, lint, scaffold, build and run mIRC Script code.",
+      "server_version": "1.0.0",
+      "updated_at": "2026-11-08T09:58:41.035449Z",
+      "published_at": "2026-11-08T09:58:41.035449Z",
+      "registry_type": "npm",
+      "identifier": "@mrfentmen/mirc-script-mcp",
+      "version": "1.0.0",
+      "command": [
+        "npx",
+        "-y",
+        "@mrfentmen/mirc-script-mcp@1.0.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.mrfentmen/field-sample-guide-mcp",
+      "title": "field sample guide Guide",
+      "description": "Real local JSON analysis of field sample guide in the Science & Lab lane. 25 MCP tools, no paywall.",
+      "server_version": "1.0.0",
+      "updated_at": "2026-11-25T19:17:48.343122Z",
+      "published_at": "2026-11-25T19:17:48.343122Z",
+      "registry_type": "npm",
+      "identifier": "@mrfentmen/field-sample-guide-mcp",
+      "version": "1.0.0",
+      "command": [
+        "npx",
+        "-y",
+        "@mrfentmen/field-sample-guide-mcp@1.0.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "com.wyrdmcp/wyrd",
+      "title": null,
+      "description": "Exposes one granted folder to any AI client, read-only, behind a path-containment fence.",
+      "server_version": "0.4.0",
+      "updated_at": "2026-10-20T04:42:13.233467Z",
+      "published_at": "2026-10-20T04:42:13.233467Z",
+      "registry_type": "npm",
+      "identifier": "wyrd-mcp",
+      "version": "0.4.0",
+      "command": [
+        "npx",
+        "-y",
+        "wyrd-mcp@0.4.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.github.bugsbuny243/koschei",
+      "title": "Koschei",
+      "description": "Run agent-written code under a capability policy: see what a program can touch before it runs.",
+      "server_version": "0.14.0",
+      "updated_at": "2026-11-13T08:09:35.967865Z",
+      "published_at": "2026-11-13T08:09:35.967865Z",
+      "registry_type": "pypi",
+      "identifier": "koschei-lang",
+      "version": "0.14.0",
+      "command": [
+        "uvx",
+        "koschei-lang==0.14.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-10..2026-11"
+    },
+    {
+      "registry_name": "io.multibase/knowledge-base",
+      "title": "Multibase Knowledge Base",
+      "description": "Multibase MCP server: search a Multibase help center portal's articles, changelog and API reference.",
+      "server_version": "1.1.0",
+      "updated_at": "2026-12-11T16:02:06.235114Z",
+      "published_at": "2026-12-11T16:02:06.235114Z",
+      "registry_type": "npm",
+      "identifier": "multibase-mcp",
+      "version": "1.1.0",
+      "command": [
+        "npx",
+        "-y",
+        "multibase-mcp@1.1.0",
+        "--portal",
+        "docs.multibase.io"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.seifreed/ensmcp",
+      "title": "ensmcp",
+      "description": "Servidor MCP para consultar el ENS y mantener declaraciones de aplicabilidad auditables.",
+      "server_version": "0.2.0",
+      "updated_at": "2026-12-02T11:18:38.338157Z",
+      "published_at": "2026-12-02T11:18:38.338157Z",
+      "registry_type": "pypi",
+      "identifier": "ensmcp",
+      "version": "0.2.0",
+      "command": [
+        "uvx",
+        "ensmcp==0.2.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.YashkumarNavadiya/artifactory-mcp",
+      "title": "Artifactory MCP",
+      "description": "Token-efficient MCP server for JFrog Artifactory repos, builds, storage, and AQL search.",
+      "server_version": "0.2.0",
+      "updated_at": "2026-12-28T02:15:56.291047Z",
+      "published_at": "2026-12-28T02:15:56.291047Z",
+      "registry_type": "pypi",
+      "identifier": "artifactory-mcp",
+      "version": "0.2.0",
+      "command": [
+        "uvx",
+        "artifactory-mcp==0.2.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.vitalio-sh/thunderbird-cli",
+      "title": null,
+      "description": "Give AI agents full read/write email access via Mozilla Thunderbird. Zero credentials.",
+      "server_version": "1.3.0",
+      "updated_at": "2026-12-03T14:25:25.375419Z",
+      "published_at": "2026-12-03T14:25:25.375419Z",
+      "registry_type": "npm",
+      "identifier": "thunderbird-cli-mcp",
+      "version": "1.3.0",
+      "command": [
+        "npx",
+        "-y",
+        "thunderbird-cli-mcp@1.3.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.INTENTIUS/behold",
+      "title": "behold",
+      "description": "Your infrastructure repo as a graph, from the files. Draws Terraform roots, no state needed.",
+      "server_version": "0.34.18",
+      "updated_at": "2026-12-22T01:24:39.606096Z",
+      "published_at": "2026-12-22T01:24:39.606096Z",
+      "registry_type": "npm",
+      "identifier": "@intentius/behold",
+      "version": "0.34.18",
+      "command": [
+        "npx",
+        "-y",
+        "@intentius/behold@0.34.18",
+        "mcp"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.mickey-ichi/graph-excel-mcp",
+      "title": "Graph Excel",
+      "description": "Read and edit Excel workbooks on SharePoint/OneDrive via Microsoft Graph, with verified writes.",
+      "server_version": "0.8.1",
+      "updated_at": "2026-12-28T03:52:11.077005Z",
+      "published_at": "2026-12-28T03:52:11.077005Z",
+      "registry_type": "npm",
+      "identifier": "graph-excel-mcp",
+      "version": "0.8.1",
+      "command": [
+        "npx",
+        "-y",
+        "graph-excel-mcp@0.8.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.moncef00327-cloud/quantum-aether",
+      "title": "Quantum Aether",
+      "description": "Chrome 2027 P-256 CA checker, post-quantum TLS (X25519MLKEM768), 20 MCP tools & Base x402",
+      "server_version": "1.8.1",
+      "updated_at": "2026-12-04T22:32:14.479018Z",
+      "published_at": "2026-12-04T22:32:14.479018Z",
+      "registry_type": "pypi",
+      "identifier": "quantum-aether-mcp",
+      "version": "1.4.4",
+      "command": [
+        "uvx",
+        "quantum-aether-mcp==1.4.4"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.IMAGIN-studio/api-docs-mcp",
+      "title": "IMAGIN.studio API Docs",
+      "description": "Give your AI coding assistant direct access to the IMAGIN.studio vehicle imagery API docs.",
+      "server_version": "0.1.31",
+      "updated_at": "2026-12-01T12:03:47.968858Z",
+      "published_at": "2026-12-01T12:03:47.968858Z",
+      "registry_type": "npm",
+      "identifier": "@imagin.studio/api-docs-mcp",
+      "version": "0.1.31",
+      "command": [
+        "npx",
+        "-y",
+        "@imagin.studio/api-docs-mcp@0.1.31"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.RohanRajesh55/medisense-ai",
+      "title": "MediSense Clinical & Medication Evidence MCP",
+      "description": "Medication safety via OpenFDA, RxNorm, ClinicalTrials & PubMed with red-flag triage & ID checks.",
+      "server_version": "2.0.0",
+      "updated_at": "2026-12-07T12:11:39.518851Z",
+      "published_at": "2026-12-07T12:11:39.518851Z",
+      "registry_type": "pypi",
+      "identifier": "medisense-ai",
+      "version": "2.0.0",
+      "command": [
+        "uvx",
+        "medisense-ai==2.0.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.olano-ai/mcp-singapore",
+      "title": "Singapore MCP by Olano",
+      "description": "Singapore public data. No API key needed to start. Some OneMap and LTA tools require credentials.",
+      "server_version": "0.4.6",
+      "updated_at": "2026-12-24T10:06:29.642038Z",
+      "published_at": "2026-12-24T10:06:29.642038Z",
+      "registry_type": "npm",
+      "identifier": "@olano/mcp-singapore",
+      "version": "0.4.6",
+      "command": [
+        "npx",
+        "-y",
+        "@olano/mcp-singapore@0.4.6"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.unibio-intelligence/biomedmcp",
+      "title": "biomedmcp",
+      "description": "Integrated public biomedical research with cited, bounded evidence.",
+      "server_version": "0.3.1",
+      "updated_at": "2026-12-15T04:31:59.28716Z",
+      "published_at": "2026-12-15T04:31:59.28716Z",
+      "registry_type": "pypi",
+      "identifier": "biomedmcp",
+      "version": "0.3.1",
+      "command": [
+        "uvx",
+        "biomedmcp==0.3.1",
+        "mcp",
+        "--transport",
+        "stdio"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.FreakyDevelopers/twinrun",
+      "title": "Twinrun",
+      "description": "Runs a web app before and after a code change and reports what really changed or broke.",
+      "server_version": "0.1.4",
+      "updated_at": "2026-12-29T16:26:05.678934Z",
+      "published_at": "2026-12-29T16:26:05.678934Z",
+      "registry_type": "npm",
+      "identifier": "twinrun",
+      "version": "0.1.4",
+      "command": [
+        "npx",
+        "-y",
+        "twinrun@0.1.4",
+        "mcp"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.anilloutombam/mcp-failure-lab",
+      "title": null,
+      "description": "Deterministic fault-injection server for testing how MCP clients handle failures and recover.",
+      "server_version": "0.15.0",
+      "updated_at": "2026-12-23T04:54:45.911619Z",
+      "published_at": "2026-12-23T04:54:45.911619Z",
+      "registry_type": "npm",
+      "identifier": "mcp-failure-lab",
+      "version": "0.15.0",
+      "command": [
+        "npx",
+        "-y",
+        "mcp-failure-lab@0.15.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.bugiiiii11/rein",
+      "title": "Rein",
+      "description": "Spend limits for AI agents that pay with x402: every paywall is policy-checked before a cent moves.",
+      "server_version": "0.9.1",
+      "updated_at": "2026-12-19T14:15:35.788534Z",
+      "published_at": "2026-12-19T14:15:35.788534Z",
+      "registry_type": "npm",
+      "identifier": "@reinconsole/mcp",
+      "version": "0.9.1",
+      "command": [
+        "npx",
+        "-y",
+        "@reinconsole/mcp@0.9.1"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.bradley0710/shipvet",
+      "title": "shipvet Pre-Flight Security Gate",
+      "description": "Local-first AI code, 7-ecosystem slopsquatting, MCP config, OpenAPI & IaC gate.",
+      "server_version": "1.4.0",
+      "updated_at": "2026-12-08T02:31:44.221052Z",
+      "published_at": "2026-12-08T02:31:44.221052Z",
+      "registry_type": "npm",
+      "identifier": "shipvet",
+      "version": "1.4.0",
+      "command": [
+        "npx",
+        "-y",
+        "shipvet@1.4.0",
+        "mcp"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.quantpulsehq/quant-pulse-mcp",
+      "title": null,
+      "description": "Pay-per-call crypto risk signals (VPIN, regime, Base token red flags) via x402 USDC.",
+      "server_version": "0.2.0",
+      "updated_at": "2026-12-27T20:07:01.514859Z",
+      "published_at": "2026-12-27T20:07:01.514859Z",
+      "registry_type": "npm",
+      "identifier": "quant-pulse-x402-mcp",
+      "version": "0.2.0",
+      "command": [
+        "npx",
+        "-y",
+        "quant-pulse-x402-mcp@0.2.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.qwehkkk/getoolkit-mcp",
+      "title": null,
+      "description": "Deterministic developer utilities (hash, timestamp, UUID, base64, URL encoding) as local MCP tools.",
+      "server_version": "0.1.0",
+      "updated_at": "2026-12-12T09:55:09.392248Z",
+      "published_at": "2026-12-12T09:55:09.392248Z",
+      "registry_type": "npm",
+      "identifier": "getoolkit-mcp",
+      "version": "0.1.0",
+      "command": [
+        "npx",
+        "-y",
+        "getoolkit-mcp@0.1.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.pipeworx-io/eu-net-shorts",
+      "title": "Eu Net Shorts",
+      "description": "EU net short positions published by national regulators under the EU Short Selling Regulation\u2026",
+      "server_version": "0.1.0",
+      "updated_at": "2026-12-23T01:10:32.746819Z",
+      "published_at": "2026-12-23T01:10:32.746819Z",
+      "registry_type": "npm",
+      "identifier": "@pipeworx/mcp-eu-net-shorts",
+      "version": "0.1.0",
+      "command": [
+        "npx",
+        "-y",
+        "@pipeworx/mcp-eu-net-shorts@0.1.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.falahi1/mylatex",
+      "title": null,
+      "description": "Edit and compile LaTeX projects open in the MyLaTeX editor.",
+      "server_version": "0.4.0",
+      "updated_at": "2026-12-25T03:00:50.797872Z",
+      "published_at": "2026-12-25T03:00:50.797872Z",
+      "registry_type": "pypi",
+      "identifier": "mylatex",
+      "version": "0.4.0",
+      "command": [
+        "uvx",
+        "mylatex==0.4.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "ai.momentic/momentic-mobile",
+      "title": "Momentic mobile testing",
+      "description": "Write, run, and debug iOS and Android tests in your repository with a coding agent.",
+      "server_version": "1.51.1",
+      "updated_at": "2026-12-24T01:18:13.576627Z",
+      "published_at": "2026-12-24T01:18:13.576627Z",
+      "registry_type": "npm",
+      "identifier": "momentic-mobile",
+      "version": "1.51.1",
+      "command": [
+        "npx",
+        "-y",
+        "momentic-mobile@1.51.1",
+        "mcp",
+        "--config",
+        "{SANDBOX}"
+      ],
+      "extra_env": {},
+      "notes": [
+        "placeholder for required --config"
+      ],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.Alyhnte/rea-plus",
+      "title": "Reverse Engine Anything Plus",
+      "description": "Conduit live-debug core (30 frozen tools) + Rea static RE domains over MCP stdio/HTTP.",
+      "server_version": "0.25.0",
+      "updated_at": "2026-12-23T23:20:09.500913Z",
+      "published_at": "2026-12-23T23:20:09.500913Z",
+      "registry_type": "npm",
+      "identifier": "rea-plus",
+      "version": "0.25.0",
+      "command": [
+        "npx",
+        "-y",
+        "rea-plus@0.25.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.context-dot-dev/blood-browser",
+      "title": "Blood Browser",
+      "description": "A headless browser in one file: open pages, read, click, type, take screenshots. No Chromium.",
+      "server_version": "0.1.12",
+      "updated_at": "2026-12-28T05:19:07.164253Z",
+      "published_at": "2026-12-28T05:19:07.164253Z",
+      "registry_type": "npm",
+      "identifier": "@context-dot-dev/blood-browser",
+      "version": "0.1.12",
+      "command": [
+        "npx",
+        "-y",
+        "@context-dot-dev/blood-browser@0.1.12",
+        "mcp"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.Killian1023/rigcast",
+      "title": "Rigcast",
+      "description": "Run GPU jobs, read logs, and fetch artifacts from your private Rigcast daemon.",
+      "server_version": "0.2.0",
+      "updated_at": "2026-12-06T05:06:49.795122Z",
+      "published_at": "2026-12-06T05:06:49.795122Z",
+      "registry_type": "npm",
+      "identifier": "rigcast-mcp",
+      "version": "0.2.0",
+      "command": [
+        "npx",
+        "-y",
+        "rigcast-mcp@0.2.0"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.siopenany/academic-paper-research-mcp",
+      "title": "Academic Paper Research MCP",
+      "description": "Scholarly paper metadata, references, public peer reviews and research-data records",
+      "server_version": "0.1.3",
+      "updated_at": "2026-12-08T10:43:24.011837Z",
+      "published_at": "2026-12-08T10:43:24.011837Z",
+      "registry_type": "npm",
+      "identifier": "@openanysi/academic-paper-research-mcp",
+      "version": "0.1.3",
+      "command": [
+        "npx",
+        "-y",
+        "@openanysi/academic-paper-research-mcp@0.1.3"
+      ],
+      "extra_env": {},
+      "notes": [],
+      "stratum": "updated 2026-12"
+    },
+    {
+      "registry_name": "io.github.Aitch-ko/jogpad",
+      "title": "jogpad",
+      "description": "Read-only answers about a jog pendant on a Klipper printer: step size, keys, refusals.",
+      "server_version": "0.21.6",
+      "updated_at": "2026-12-29T15:52:29.194925Z",
+      "published_at": "2026-12-29T15:52:29.194925Z",
+      "registry_type": "pypi",
+      "identifier": "jogpad",
+      "version": "0.21.6",
+      "command": [
+        "uvx",
+        "--with",
+        "mcp>=2",
+        "jogpad==0.21.6",
+        "mcp",
+        "--url",
+        "https://example.com"
+      ],
+      "extra_env": {},
+      "notes": [
+        "placeholder for required --url"
+      ],
+      "stratum": "updated 2026-12"
+    }
+  ]
+}

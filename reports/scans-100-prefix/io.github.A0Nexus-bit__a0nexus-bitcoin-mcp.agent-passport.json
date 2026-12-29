@@ -1,0 +1,577 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:57:40Z",
+  "server": {
+    "name": "btcintel-mcp",
+    "version": "0.1.0",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "a0nexus-bitcoin-mcp@0.1.4"
+    ],
+    "registry_name": "io.github.A0Nexus-bit/a0nexus-bitcoin-mcp"
+  },
+  "summary": {
+    "tool_count": 17,
+    "by_capability": {
+      "read": 16,
+      "write": 1,
+      "destructive": 0,
+      "external": 0,
+      "unknown": 0
+    },
+    "annotated_tools": 0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "ad5be65ba6f614e2af5a2f0b7aa87c8c8cca8b4833da6e2f778aa95694ca5550",
+  "tools": [
+    {
+      "name": "get_broadcast_timing",
+      "description": "Best time to broadcast: given live mempool pressure and the fee forecast, whether to send a Bitcoin transaction now or wait, with the expected sat/vB savings (and total sats if you pass the tx vsize). Paid.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "integer",
+            "description": "Desired confirmation window in blocks (1\u2013144, default 6)."
+          },
+          "vsize": {
+            "type": "integer",
+            "description": "Transaction virtual size in vB, to get total sats saved."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "3d8d1d53cf2fa75cbdb6fbb34812f9ef5ccb80e9c7d03fb6076a5a0b8ce40e4c"
+    },
+    {
+      "name": "get_current_fees",
+      "description": "Current recommended Bitcoin fee rates (sat/vB) by confirmation target, from a full node's estimator. FREE \u2014 no wallet needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "735a7adabade99c8f5575280b16f8aadf5498e106bd00acb115451c318ec7a21"
+    },
+    {
+      "name": "get_ercot_cheapest_window",
+      "description": "Cheapest upcoming window to run electricity load on the Texas (ERCOT) grid \u2014 when to charge/compute in the next 24h and how far below the daily average. Paid.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "window_hours": {
+            "type": "integer",
+            "description": "Window length in hours (1\u201312, default 2)."
+          },
+          "horizon_hours": {
+            "type": "integer",
+            "description": "Search horizon in hours (1\u201348, default 24)."
+          },
+          "hub": {
+            "type": "string",
+            "description": "ERCOT hub (default HB_HUBAVG)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "af63e2dae0c0bd57671dde32b1a2531ef5b503f1f5ae5a63b58b9084c4631f71"
+    },
+    {
+      "name": "get_ercot_price_current",
+      "description": "Current Texas (ERCOT) grid electricity price in $/MWh plus a cheap/normal/expensive level. FREE \u2014 no wallet needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "hub": {
+            "type": "string",
+            "description": "ERCOT hub, e.g. HB_HUBAVG (default), HB_HOUSTON, HB_WEST."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "9f60a5b0a43b3383ca33f5c7714dbbc4bef3262169c0483a6e34994cfd5b97fd"
+    },
+    {
+      "name": "get_ercot_price_forecast",
+      "description": "Texas (ERCOT) electricity price forecast ($/MWh) for the next N hours, from hour-of-week seasonality anchored to the recent level. Paid.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "hours": {
+            "type": "integer",
+            "description": "Hours ahead (1\u201348, default 12)."
+          },
+          "hub": {
+            "type": "string",
+            "description": "ERCOT hub (default HB_HUBAVG)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "ce657d7ef2f9b494f49989cecab9c2da3cd2762e3b56e739b371975291557ca9"
+    },
+    {
+      "name": "get_eth_gas_current",
+      "description": "Current Ethereum gas in gwei: next-block base fee plus slow/standard/fast priority-fee tiers and congestion. FREE \u2014 no wallet needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "a56055beb09dc8ea14fcea82b0883ef2fdbc81abb45cafb138c51a6d8c4b2829"
+    },
+    {
+      "name": "get_eth_gas_forecast",
+      "description": "Forward Ethereum base-fee forecast (gwei), projected N blocks ahead via the EIP-1559 rule, with a trend label. Paid.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "blocks": {
+            "type": "integer",
+            "description": "Blocks ahead to project (1\u201330, default 5)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "3e891f997ea404a90303c13a25dedd45696cc45a6328df4282a322a5665a4c6c"
+    },
+    {
+      "name": "get_eth_gas_timing",
+      "description": "Best time to send an Ethereum transaction: send now vs. wait, plus the gwei/ETH you'd save at a given gas limit. Paid.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "blocks": {
+            "type": "integer",
+            "description": "Blocks ahead (1\u201330, default 5)."
+          },
+          "gas_limit": {
+            "type": "integer",
+            "description": "Gas limit for total-savings calc (default 21000)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "7ec5a9c0b61f638a4d6bd9140023d427c0a8e92ffbd1043080ee9fbf52e7126a"
+    },
+    {
+      "name": "get_fee_forecast",
+      "description": "Forecast of Bitcoin transaction fees by confirmation target (paid).",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "449d5fd24f09437d42fe5d2b2a611cf32a5bdc81fe15b7dc07f0345c00ceccc8"
+    },
+    {
+      "name": "get_intelligence",
+      "description": "Aggregated Bitcoin intelligence brief, optionally per timeframe (paid).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "timeframe": {
+            "type": "string",
+            "description": "Optional, e.g. 1d. Omit for default."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "090545a05d3e2b31bbc73014b6a75c44b8caf174cfc1a51cc9f539a2257fd06d"
+    },
+    {
+      "name": "get_latest_forecast",
+      "description": "Latest published price forecast for a symbol + timeframe (paid).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "e.g. BTCUSD"
+          },
+          "timeframe": {
+            "type": "string",
+            "description": "e.g. 1h, 4h, 1d"
+          }
+        },
+        "required": [
+          "symbol",
+          "timeframe"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "a8dbc2a53bd3ded0444814496a31ba2bf4dfe991aad34a93769e1d6fd176cd4d"
+    },
+    {
+      "name": "get_mempool_snapshot",
+      "description": "Current Bitcoin mempool: transaction count, total vsize, min/relay fee, and the fee-rate histogram. FREE \u2014 no wallet needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "5fc1cb70c1c56671e35df3ac0ecc006456c7fc46ea878bb4503932ad99caf04d"
+    },
+    {
+      "name": "get_network_snapshot",
+      "description": "Bitcoin network snapshot: chain height, best block hash, peers, sync state, and a mempool summary. FREE \u2014 no wallet needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "c89d16a610a9121b7a3e17cebb6d046da06f6c2624ae0e19a39bbe30f8980138"
+    },
+    {
+      "name": "get_pricing",
+      "description": "Per-endpoint pricing and payment network (free).",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "353f6113c2e3d3f31ac9c2e0c4536bddfe7ce6be3973537ea8370fbac1eb4499"
+    },
+    {
+      "name": "get_status",
+      "description": "Service status, payment mode, and component health (free).",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "101aac8fcf2531e3664ad6ebf75a4e9e6cef21b5c64477acc13945daf27742bb"
+    },
+    {
+      "name": "get_tx_confirmation",
+      "description": "Confirmation status / ETA for a Bitcoin transaction (paid).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "txid": {
+            "type": "string",
+            "description": "Transaction id (hex)."
+          }
+        },
+        "required": [
+          "txid"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "3b9def20fa4a71c961ff9a0dcfb1081a6f277384714c9d73c06836f29a7e8aa8"
+    },
+    {
+      "name": "run_custom_forecast",
+      "description": "Run a bespoke Kronos forecast (paid POST).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "timeframe": {
+            "type": "string"
+          },
+          "horizon": {
+            "type": "integer",
+            "description": "Steps to forecast ahead."
+          },
+          "sample_count": {
+            "type": "integer",
+            "description": "Monte-Carlo sample paths."
+          },
+          "lookback": {
+            "type": "integer",
+            "description": "Historical candles of context."
+          }
+        },
+        "required": [
+          "symbol",
+          "timeframe",
+          "horizon",
+          "sample_count",
+          "lookback"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'run'"
+      ],
+      "tool_hash": "77f74873b48eb10bda44ea31b6d908b4f35546421584d8abbe2d26c9869aab70"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "get_status",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_pricing",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_current_fees",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_network_snapshot",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_mempool_snapshot",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_broadcast_timing",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_fee_forecast",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_tx_confirmation",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_latest_forecast",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "run_custom_forecast",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_intelligence",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_eth_gas_current",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_eth_gas_forecast",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_eth_gas_timing",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_ercot_price_current",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_ercot_price_forecast",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_ercot_cheapest_window",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    }
+  ]
+}

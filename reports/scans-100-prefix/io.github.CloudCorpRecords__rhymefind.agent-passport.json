@@ -1,0 +1,162 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:58:13Z",
+  "server": {
+    "name": "rhymefind",
+    "version": "0.1.0",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "@reneturcios/rhymefind@0.1.0",
+      "mcp"
+    ],
+    "registry_name": "io.github.CloudCorpRecords/rhymefind"
+  },
+  "summary": {
+    "tool_count": 2,
+    "by_capability": {
+      "read": 2,
+      "write": 0,
+      "destructive": 0,
+      "external": 0,
+      "unknown": 0
+    },
+    "annotated_tools": 0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "471659b901faaffbf9b58043477eae708e88527b27a4b6a9494e3d2fc64a37e1",
+  "tools": [
+    {
+      "name": "find_rhymes",
+      "description": "Find rhymes for a word or short phrase. type \"double\" = multisyllabic rhymes (best for rap and poetry), \"classic\" = perfect end rhymes grouped by matching syllables, \"vowel\" = assonance (same vowel sounds). 50+ languages; strongest results come first.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "word": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Word or short phrase to rhyme on, e.g. \"verloren\" or \"heart\"."
+          },
+          "language": {
+            "default": "en",
+            "description": "Language code. Supported: af, ar, az, bg, bs, ca, cs, cy, da, de, el, en-us, eo, es, es_lat, et, eu, fa, fi, fr, fr_be, fr_ch, hi, hr, hu, hy, hy_arevmda, id, it, ka, kn, ko, la, lt, lv, mk, ml, ms, nl, no, pl, pt, pt_br, ro, ru, sk, sl, sq, sr, sv, ta, te, tr, ur, vi, zh (\"en\" = \"en-us\").",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 12
+          },
+          "type": {
+            "default": "double",
+            "description": "Kind of rhyme.",
+            "type": "string",
+            "enum": [
+              "double",
+              "classic",
+              "vowel"
+            ]
+          },
+          "vocabulary": {
+            "default": "general",
+            "description": "\"rap\" draws from rap lyrics (de and en only), \"general\" from general language.",
+            "type": "string",
+            "enum": [
+              "general",
+              "rap"
+            ]
+          },
+          "limit": {
+            "default": 30,
+            "description": "Maximum results per group.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "word"
+        ]
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'find'"
+      ],
+      "tool_hash": "7953eb6b4627c7de841a37091eefdbe37984306c39ab5ecbf63f2711a4967427"
+    },
+    {
+      "name": "find_rhyming_lines",
+      "description": "Find real lines (lyrics, proverbs, sayings) that end with a rhyme on the given word. Useful as inspiration for the next line of a verse.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "word": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Word the lines should rhyme with."
+          },
+          "language": {
+            "default": "en",
+            "description": "Language code. Supported: af, ar, az, bg, bs, ca, cs, cy, da, de, el, en-us, eo, es, es_lat, et, eu, fa, fi, fr, fr_be, fr_ch, hi, hr, hu, hy, hy_arevmda, id, it, ka, kn, ko, la, lt, lv, mk, ml, ms, nl, no, pl, pt, pt_br, ro, ru, sk, sl, sq, sr, sv, ta, te, tr, ur, vi, zh (\"en\" = \"en-us\").",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 12
+          },
+          "vocabulary": {
+            "default": "general",
+            "description": "\"rap\" uses rap lyrics (de and en only), \"general\" uses proverbs and general texts.",
+            "type": "string",
+            "enum": [
+              "general",
+              "rap"
+            ]
+          },
+          "limit": {
+            "default": 15,
+            "description": "Maximum number of lines.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "word"
+        ]
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'find'"
+      ],
+      "tool_hash": "8770f7d680a154489bf4da12a8b958f99509dbfb11347144f1f2a16681743ce5"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "find_rhymes",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "find_rhyming_lines",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    }
+  ]
+}

@@ -1,0 +1,1622 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:56:48Z",
+  "server": {
+    "name": "webmcp-today",
+    "version": "0.3.1",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "@webmcp-today/mcp-bridge@0.3.1"
+    ],
+    "registry_name": "io.github.robertn702/webmcp-today"
+  },
+  "summary": {
+    "tool_count": 17,
+    "by_capability": {
+      "read": 8,
+      "write": 4,
+      "destructive": 2,
+      "external": 2,
+      "unknown": 1
+    },
+    "annotated_tools": 0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "a3cdf5622bb2f91771b5364d0697fe5d3639fd4264ad0c06a5b6155211baab96",
+  "tools": [
+    {
+      "name": "execute_webmcp_tool",
+      "description": "Execute one live WebMCP tool in the user-selected active visible Chrome/Brave tab. Use the tab and generation values from list_webmcp_tools. If execution fails because the tab is not eligible or available, call focus_webmcp_tab with the target tabId, then retry. Registry-injected package tools retain their existing confirmation behavior. An execution-timeout error means the call may still have run - verify its effect before retrying. A dispatch-failed error confirms that the call did not run and can be retried.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "tabId": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "documentGeneration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "toolsGeneration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "toolName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "toolOrigin": {
+            "type": "string",
+            "format": "uri"
+          },
+          "input": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "JSON object passed to the WebMCP tool"
+          }
+        },
+        "required": [
+          "tabId",
+          "documentGeneration",
+          "toolsGeneration",
+          "toolName",
+          "toolOrigin",
+          "input"
+        ]
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'execute'"
+      ],
+      "tool_hash": "bbc6e4debc9afb9d4f17365b679af91ff7a3921f336d8b8a62b2dda969c5b58b"
+    },
+    {
+      "name": "focus_webmcp_tab",
+      "description": "Focus a connected tab, making it the selected target for list_webmcp_tools and execute_webmcp_tool. Use a tabId from list_connected_webmcp_tabs.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "tabId": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Tab id from list_connected_webmcp_tabs"
+          }
+        },
+        "required": [
+          "tabId"
+        ]
+      },
+      "annotations": {},
+      "capability": "unknown",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "no annotation and no reliable name or description signal"
+      ],
+      "tool_hash": "ed7c6208f29d9203e37beba616fa2d3d7f8b4806a74af50fc62f0c5318abdc95"
+    },
+    {
+      "name": "get_package",
+      "description": "Get a single package by id, at its latest version.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Package id"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "afb2d1a509379e139fcbef5fbcc5a5bd9971e079e7561fe6b05a280a65a2ea8b"
+    },
+    {
+      "name": "get_stats",
+      "description": "Registry stats: total packages, domains covered, top domains.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "45a6db616c06bb246ac83be1d1763baf4111024b842323d590b597a8fc1799ea"
+    },
+    {
+      "name": "get_webmcp_bridge_status",
+      "description": "Inspect the macOS Chrome or Brave WebMCP Today bridge installation without changing files. Reports bridge-owned paths and permissions but never returns the bridge secret.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "browser": {
+            "default": "chrome",
+            "type": "string",
+            "enum": [
+              "chrome",
+              "brave"
+            ]
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "1dbf868faf592049f56803a8b9cb9eb513b330d77775921c77b9cb37e72b147b"
+    },
+    {
+      "name": "install_package",
+      "description": "Pin a package to its latest version, or a given versionId, on your webmcp.today account \u2014 creates the pin if absent, moves it if present (also how rollback works: pass an older versionId). This does not install into your browser; the extension's installs are local to the browser. Returns a link that installs this exact version there. Requires an API key.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Package id"
+          },
+          "versionId": {
+            "description": "Pin to this version instead of latest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'install'"
+      ],
+      "tool_hash": "3e52e0169c98b1fdf375431ea8372d7370b6b033930f412c6d8a1e4188ffc589"
+    },
+    {
+      "name": "list_connected_webmcp_tabs",
+      "description": "List all Chrome/Brave tabs with reachable WebMCP tools: the user's selected tab plus tabs matching installed packages. Use focus_webmcp_tab with a tabId from this list to switch targets.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'list'"
+      ],
+      "tool_hash": "e525e5a91fb9e45cb4000315e6be18b1dc2e87dd4f2ec8693680cc8336e798ca"
+    },
+    {
+      "name": "list_installs",
+      "description": "List the caller's installed packages, each pinned to its installed version. Requires an API key.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'list'"
+      ],
+      "tool_hash": "56b5dff9e867235e549e35faf0caa588df757aff69ee4846e3c16107285d5112"
+    },
+    {
+      "name": "list_packages",
+      "description": "Browse registry packages with pagination and optional domain filter (each at its latest version).",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "domain": {
+            "description": "Filter by domain, e.g. github.com",
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'list'"
+      ],
+      "tool_hash": "511e8deeb175140416426e75a585978005bd125ba46da8774b59b4f1ad8ccd21"
+    },
+    {
+      "name": "list_webmcp_tools",
+      "description": "List live WebMCP tools in the user-selected active visible Chrome/Brave tab. Returns a document and tool-list generation required by execute_webmcp_tool. If the tab is not eligible or available, call focus_webmcp_tab with the target tabId, then retry.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "tabId": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Tab id from list_connected_webmcp_tabs"
+          }
+        },
+        "required": [
+          "tabId"
+        ]
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'list'"
+      ],
+      "tool_hash": "a5b462beeb330ba7b627d000c4f1d3aa6ddde6c914335259ac0794179c25a783"
+    },
+    {
+      "name": "lookup_package",
+      "description": "Look up WebMCP packages for a page URL, at each package's latest version. Returns matches most-specific-pattern first.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Full page URL, e.g. https://news.ycombinator.com/item?id=1"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'lookup'"
+      ],
+      "tool_hash": "9d0935d3e066bf40733c13af168027ff05f07d812c0d89f95c6d96594f25564a"
+    },
+    {
+      "name": "publish_package",
+      "description": "Publish a new WebMCP package to the registry as a fresh package whose version field must declare 1 (validated against @webmcp-today/schema). Requires an API key.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "package": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "domain": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 253
+              },
+              "urlPatterns": {
+                "minItems": 1,
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                }
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5000
+              },
+              "tools": {
+                "minItems": 1,
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 30,
+                      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "inputSchema": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "object"
+                        },
+                        "properties": {
+                          "default": {},
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "string"
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "maxLength": 150
+                                  },
+                                  "enum": {
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "minLength": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "maxLength": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": [
+                                  "type"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "number"
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "maxLength": 150
+                                  },
+                                  "minimum": {
+                                    "type": "number"
+                                  },
+                                  "maximum": {
+                                    "type": "number"
+                                  },
+                                  "enum": {
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "number"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "type"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "integer"
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "maxLength": 150
+                                  },
+                                  "enum": {
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    }
+                                  },
+                                  "minimum": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "maximum": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": [
+                                  "type"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "boolean"
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "maxLength": 150
+                                  },
+                                  "enum": {
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "type"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        },
+                        "required": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": {
+                          "type": "boolean",
+                          "const": false
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "additionalProperties"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "annotations": {
+                      "type": "object",
+                      "properties": {
+                        "readOnlyHint": {
+                          "type": "boolean"
+                        },
+                        "untrustedContentHint": {
+                          "type": "boolean"
+                        },
+                        "destructiveHint": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "execution": {
+                      "type": "object",
+                      "properties": {
+                        "mode": {
+                          "type": "string",
+                          "const": "api"
+                        },
+                        "endpoint": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        }
+                      },
+                      "required": [
+                        "mode",
+                        "endpoint"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "description",
+                    "inputSchema",
+                    "execution"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "api": {
+                "type": "object",
+                "properties": {
+                  "baseUrl": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "auth": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "type": "object",
+                          "properties": {
+                            "endpoint": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64
+                            },
+                            "extract": {
+                              "minItems": 1,
+                              "maxItems": 20,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              }
+                            },
+                            "pattern": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            }
+                          },
+                          "required": [
+                            "endpoint"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "sendAs": {
+                          "type": "object",
+                          "properties": {
+                            "in": {
+                              "type": "string",
+                              "enum": [
+                                "header",
+                                "form",
+                                "query"
+                              ]
+                            },
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 200
+                            }
+                          },
+                          "required": [
+                            "in",
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "ttlSeconds": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 86400
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "sendAs"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "endpoints": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "method": {
+                          "type": "string",
+                          "enum": [
+                            "GET",
+                            "POST",
+                            "PUT",
+                            "PATCH",
+                            "DELETE"
+                          ]
+                        },
+                        "baseUrl": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2048
+                        },
+                        "path": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2048
+                        },
+                        "query": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        },
+                        "body": {},
+                        "form": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        },
+                        "returns": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1000
+                        },
+                        "errorPath": {
+                          "minItems": 1,
+                          "maxItems": 20,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          }
+                        },
+                        "stripPrefix": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 50
+                        },
+                        "graphql": {
+                          "type": "object",
+                          "properties": {
+                            "document": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100000
+                            },
+                            "variables": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {}
+                            }
+                          },
+                          "required": [
+                            "document"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "auth": {
+                          "maxItems": 10,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          }
+                        }
+                      },
+                      "required": [
+                        "method",
+                        "path"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "documents": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100000
+                    }
+                  }
+                },
+                "required": [
+                  "baseUrl",
+                  "endpoints"
+                ],
+                "additionalProperties": false
+              },
+              "minEngine": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "changelog": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "version",
+              "domain",
+              "urlPatterns",
+              "title",
+              "description",
+              "tools",
+              "api",
+              "minEngine"
+            ],
+            "additionalProperties": false,
+            "description": "The package to publish"
+          }
+        },
+        "required": [
+          "package"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'publish'"
+      ],
+      "tool_hash": "5bfab4d14a360c8eb6bd639cb721c19cc2dca062b9b2f79ceef32f8a50d1dc14"
+    },
+    {
+      "name": "publish_package_version",
+      "description": "Publish the next version of a package you contributed (urlPatterns, tools, required api and minEngine, optional changelog) \u2014 owner only, append-only. The version field is author-declared and must equal the current latest version + 1 exactly (query the package first to see it); a 409 response returns the expectedVersion to declare on retry. Installed users stay pinned until they move their install pin. Requires an API key.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Package id"
+          },
+          "version": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "urlPatterns": {
+                "minItems": 1,
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                }
+              },
+              "tools": {
+                "minItems": 1,
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 30,
+                      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "inputSchema": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "object"
+                        },
+                        "properties": {
+                          "default": {},
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "string"
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "maxLength": 150
+                                  },
+                                  "enum": {
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "minLength": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "maxLength": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": [
+                                  "type"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "number"
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "maxLength": 150
+                                  },
+                                  "minimum": {
+                                    "type": "number"
+                                  },
+                                  "maximum": {
+                                    "type": "number"
+                                  },
+                                  "enum": {
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "number"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "type"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "integer"
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "maxLength": 150
+                                  },
+                                  "enum": {
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    }
+                                  },
+                                  "minimum": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "maximum": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": [
+                                  "type"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "boolean"
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "maxLength": 150
+                                  },
+                                  "enum": {
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "type"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        },
+                        "required": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": {
+                          "type": "boolean",
+                          "const": false
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "additionalProperties"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "annotations": {
+                      "type": "object",
+                      "properties": {
+                        "readOnlyHint": {
+                          "type": "boolean"
+                        },
+                        "untrustedContentHint": {
+                          "type": "boolean"
+                        },
+                        "destructiveHint": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "execution": {
+                      "type": "object",
+                      "properties": {
+                        "mode": {
+                          "type": "string",
+                          "const": "api"
+                        },
+                        "endpoint": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        }
+                      },
+                      "required": [
+                        "mode",
+                        "endpoint"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "description",
+                    "inputSchema",
+                    "execution"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "api": {
+                "type": "object",
+                "properties": {
+                  "baseUrl": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "auth": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "type": "object",
+                          "properties": {
+                            "endpoint": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64
+                            },
+                            "extract": {
+                              "minItems": 1,
+                              "maxItems": 20,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              }
+                            },
+                            "pattern": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            }
+                          },
+                          "required": [
+                            "endpoint"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "sendAs": {
+                          "type": "object",
+                          "properties": {
+                            "in": {
+                              "type": "string",
+                              "enum": [
+                                "header",
+                                "form",
+                                "query"
+                              ]
+                            },
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 200
+                            }
+                          },
+                          "required": [
+                            "in",
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "ttlSeconds": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 86400
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "sendAs"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "endpoints": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "method": {
+                          "type": "string",
+                          "enum": [
+                            "GET",
+                            "POST",
+                            "PUT",
+                            "PATCH",
+                            "DELETE"
+                          ]
+                        },
+                        "baseUrl": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2048
+                        },
+                        "path": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2048
+                        },
+                        "query": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        },
+                        "body": {},
+                        "form": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        },
+                        "returns": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1000
+                        },
+                        "errorPath": {
+                          "minItems": 1,
+                          "maxItems": 20,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          }
+                        },
+                        "stripPrefix": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 50
+                        },
+                        "graphql": {
+                          "type": "object",
+                          "properties": {
+                            "document": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100000
+                            },
+                            "variables": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {}
+                            }
+                          },
+                          "required": [
+                            "document"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "auth": {
+                          "maxItems": 10,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          }
+                        }
+                      },
+                      "required": [
+                        "method",
+                        "path"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "documents": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100000
+                    }
+                  }
+                },
+                "required": [
+                  "baseUrl",
+                  "endpoints"
+                ],
+                "additionalProperties": false
+              },
+              "changelog": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "minEngine": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "version",
+              "urlPatterns",
+              "tools",
+              "api",
+              "minEngine"
+            ],
+            "additionalProperties": false,
+            "description": "The new version's declared version number (latest + 1), urlPatterns, tools, api, minEngine, optional changelog"
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'publish'"
+      ],
+      "tool_hash": "d5c58f7e60132f9fa71606c711f8f3f31bee38e25d2a28f15efba7110e20f892"
+    },
+    {
+      "name": "setup_webmcp_bridge",
+      "description": "Install the first-party WebMCP Today native bridge for macOS Chrome or Brave. This copies a fixed bundled host to ~/.config/webmcp-today and writes only this bridge's native-messaging manifest under ~/Library/Application Support. Set confirm to true to approve these writes.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "browser": {
+            "default": "chrome",
+            "type": "string",
+            "enum": [
+              "chrome",
+              "brave"
+            ]
+          },
+          "confirm": {
+            "description": "Must be true to approve the bridge installation.",
+            "type": "boolean"
+          },
+          "extensionId": {
+            "description": "Development-only override. Public setup otherwise uses the official release ID.",
+            "type": "string",
+            "const": "peaiababjjehplphfkhefdlgefaaemkl"
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "description starts with 'install'"
+      ],
+      "tool_hash": "90c52b895d898f4d28818154456f72cb345f335142a715c2be0fab61c0609693"
+    },
+    {
+      "name": "uninstall_package",
+      "description": "Remove the caller's install pin on your webmcp.today account. This does not affect the extension's local install in your browser. Requires an API key.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Package id"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {},
+      "capability": "destructive",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "description starts with 'remove'"
+      ],
+      "tool_hash": "09f761bbab62cd7fec33615af984bc6ebe00c9c85f30fff4a5a29017e00ab9fe"
+    },
+    {
+      "name": "uninstall_webmcp_bridge",
+      "description": "Remove WebMCP Today's macOS native-messaging bridge artifacts for Chrome or Brave. Brave retains Chrome's compatibility manifest because Brave may use it; the result reports that residual and the required follow-up Chrome uninstall. Set confirm to true to approve removal.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "browser": {
+            "default": "chrome",
+            "type": "string",
+            "enum": [
+              "chrome",
+              "brave"
+            ]
+          },
+          "confirm": {
+            "description": "Must be true to approve bridge removal.",
+            "type": "boolean"
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "destructive",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "description starts with 'remove'"
+      ],
+      "tool_hash": "0c1e2cd81e5bf05a4da85001c95a5cadc2b79ef069d9e3b3bda85d9f6dcaabe9"
+    },
+    {
+      "name": "update_package_meta",
+      "description": "Update a package's metadata (title, description) \u2014 owner only. Domain is immutable and never touches urlPatterns/tools/minEngine; use publish_package_version for that. Requires an API key.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Package id"
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5000
+              }
+            },
+            "additionalProperties": false,
+            "description": "Metadata fields to change"
+          }
+        },
+        "required": [
+          "id",
+          "meta"
+        ]
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'update'"
+      ],
+      "tool_hash": "7f3df0a1d1e18f28eb725205744fda9a2b8a7ff38f3c5e8e05e577b4f275263c"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "lookup_package",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "list_packages",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_package",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "list_installs",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_stats",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "publish_package",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "update_package_meta",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "publish_package_version",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "install_package",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "uninstall_package",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "uninstall_package",
+      "kind": "destructive_without_annotation",
+      "detail": "classified destructive but destructiveHint is not set"
+    },
+    {
+      "tool": "list_connected_webmcp_tabs",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "focus_webmcp_tab",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "focus_webmcp_tab",
+      "kind": "unknown_capability",
+      "detail": "could not classify capability from annotations, name or description"
+    },
+    {
+      "tool": "list_webmcp_tools",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "execute_webmcp_tool",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "setup_webmcp_bridge",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_webmcp_bridge_status",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "uninstall_webmcp_bridge",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "uninstall_webmcp_bridge",
+      "kind": "destructive_without_annotation",
+      "detail": "classified destructive but destructiveHint is not set"
+    }
+  ]
+}

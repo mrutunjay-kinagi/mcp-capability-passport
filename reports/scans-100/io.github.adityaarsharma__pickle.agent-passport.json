@@ -1,0 +1,2865 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:57:10Z",
+  "server": {
+    "name": "pickle-mcp-remote",
+    "version": "1.1.0",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "pickle-mcp@1.1.0"
+    ],
+    "registry_name": "io.github.adityaarsharma/pickle"
+  },
+  "summary": {
+    "tool_count": 57,
+    "by_capability": {
+      "read": 0,
+      "write": 1,
+      "destructive": 4,
+      "external": 52,
+      "unknown": 0
+    },
+    "annotated_tools": 0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "7a90c0004c75a159eb82cca86841d0e2b323019b0dd21249f4a3363e149119bb",
+  "tools": [
+    {
+      "name": "clickup_add_task_watcher",
+      "description": "Add a watcher to a task.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "watcher_id": {
+            "type": "integer",
+            "description": "Numeric ClickUp user ID to add as watcher."
+          },
+          "custom_task_ids": {
+            "type": "boolean"
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "watcher_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "d22d5a9ae161eb3216577d8fc0805f1b34a9741e91fbd0d69b525394de2c1eba"
+    },
+    {
+      "name": "clickup_create_doc",
+      "description": "Create a new Doc in the workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parent": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "integer",
+                "description": "Parent type: 4=space, 5=folder, 6=list, 12=workspace"
+              }
+            },
+            "required": [
+              "id",
+              "type"
+            ]
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "PRIVATE",
+              "PUBLIC"
+            ]
+          },
+          "create_page": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "aaf8e3151a3534bd6bf07bc18852fa0ec693e53dfaf0dc3599de48b8ba883223"
+    },
+    {
+      "name": "clickup_create_doc_page",
+      "description": "Create a new page inside an existing Doc.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "team_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "content": {
+            "type": "string"
+          },
+          "sub_title": {
+            "type": "string"
+          },
+          "parent_page_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc_id",
+          "name"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "3189a0f108d40a5d543b9a8f754bec91ef28b2da5ba5b08f103fe8ebef16cb0e"
+    },
+    {
+      "name": "clickup_create_list",
+      "description": "Create a list. Provide EITHER folder_id OR space_id (folderless).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "folder_id": {
+            "type": "string"
+          },
+          "space_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "due_date": {
+            "type": "integer"
+          },
+          "due_date_time": {
+            "type": "boolean"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "assignee": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "7621246aaf7e2efe9faca01d387d565a3ec60f3e6616d75da071b6592048a7ad"
+    },
+    {
+      "name": "clickup_create_list_comment",
+      "description": "Create a comment on a list (list-level discussion).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "comment_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notify_all": {
+            "type": "boolean"
+          },
+          "assignee": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "list_id",
+          "comment_text"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "390e44d49f53fe3552253297a938751360c7000302947067ebd4b257f2f205ed"
+    },
+    {
+      "name": "clickup_create_reminder",
+      "description": "Create a reminder for a user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assignee": {
+            "type": "integer",
+            "description": "User ID the reminder is for."
+          },
+          "due_date": {
+            "type": "integer",
+            "description": "Unix ms when the reminder fires."
+          },
+          "due_date_time": {
+            "type": "boolean"
+          },
+          "notify_all": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "assignee",
+          "due_date"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "a770faad67bf9b4fb9996e2d4eac932ba701818a952bf56f033cc534577cc0ab"
+    },
+    {
+      "name": "clickup_create_space",
+      "description": "Create a new space in the workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "multiple_assignees": {
+            "type": "boolean"
+          },
+          "features": {
+            "type": "object",
+            "properties": {
+              "due_dates": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "start_date": {
+                    "type": "boolean"
+                  },
+                  "remap_due_dates": {
+                    "type": "boolean"
+                  },
+                  "remap_closed_due_date": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ]
+              },
+              "time_tracking": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ]
+              },
+              "tags": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ]
+              },
+              "time_estimates": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ]
+              },
+              "checklists": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ]
+              },
+              "custom_fields": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ]
+              },
+              "remap_dependencies": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ]
+              },
+              "dependency_warning": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ]
+              },
+              "portfolios": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "f50101c2f7eac1ad585d5cc7c09db0d56c520e151281fa6d58200e9a54a6cfe3"
+    },
+    {
+      "name": "clickup_create_task",
+      "description": "Create a task in a list.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "markdown_description": {
+            "type": "string"
+          },
+          "assignees": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "due_date": {
+            "type": "integer"
+          },
+          "due_date_time": {
+            "type": "boolean"
+          },
+          "start_date": {
+            "type": "integer"
+          },
+          "start_date_time": {
+            "type": "boolean"
+          },
+          "time_estimate": {
+            "type": "integer"
+          },
+          "notify_all": {
+            "type": "boolean"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "links_to": {
+            "type": "string"
+          },
+          "custom_fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "value": {}
+              },
+              "required": [
+                "id",
+                "value"
+              ]
+            }
+          }
+        },
+        "required": [
+          "list_id",
+          "name"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "46cb2253ffc10bee33efc59be53ab6bb282efcbab5e4c23ca8fd57abc12d49e1"
+    },
+    {
+      "name": "clickup_create_task_comment",
+      "description": "Create a comment on a task.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "comment_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assignee": {
+            "type": "integer"
+          },
+          "notify_all": {
+            "type": "boolean"
+          },
+          "custom_task_ids": {
+            "type": "boolean"
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "comment_text"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "bbbb1d94573c8f9c4bf4f74d38841c657044652c8a7c97002a8a7b43aba13765"
+    },
+    {
+      "name": "clickup_create_threaded_comment",
+      "description": "Create a reply in a comment thread.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "comment_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "comment_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notify_all": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "comment_id",
+          "comment_text"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "6c20c11cc6c481e357c6966a495f92be73bf029c716c6f2a12ac059c3d9cb703"
+    },
+    {
+      "name": "clickup_delete_chat_message",
+      "description": "Delete a chat message.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel_id",
+          "message_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "destructive",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'delete'"
+      ],
+      "tool_hash": "478fab0b5ae17272ad0c154909647da2ecdb09e0b90fe9b0bc2ab2310ed36607"
+    },
+    {
+      "name": "clickup_delete_comment",
+      "description": "Delete a comment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "comment_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "comment_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "destructive",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'delete'"
+      ],
+      "tool_hash": "778ca9e1d8849e5d694a9e62da52da7dca67225adc9757a455dcd9861870d5d1"
+    },
+    {
+      "name": "clickup_delete_task",
+      "description": "Permanently delete a task.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "custom_task_ids": {
+            "type": "boolean"
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "destructive",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'delete'"
+      ],
+      "tool_hash": "bbadd745296a838635bf6947d163fcafe4471d2af7479e924d413c10e2af805c"
+    },
+    {
+      "name": "clickup_filter_tasks",
+      "description": "Filter workspace tasks for audits. Scoped to the audit time window (default last 7 days; pass any window). Pass `time_window` ('1h'|'6h'|'1d'|'3d'|'7d') to scope the audit. Supports assignees, watchers, dates, search text, statuses, tags, list/folder/space filters, and pagination. Use response_format='summary' (default) for compact results.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string"
+          },
+          "time_window": {
+            "type": "string"
+          },
+          "assignees": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          "watchers": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          "search": {
+            "type": "string"
+          },
+          "date_updated_gt": {
+            "type": "integer"
+          },
+          "date_updated_lt": {
+            "type": "integer"
+          },
+          "date_created_gt": {
+            "type": "integer"
+          },
+          "date_created_lt": {
+            "type": "integer"
+          },
+          "due_date_gt": {
+            "type": "integer"
+          },
+          "due_date_lt": {
+            "type": "integer"
+          },
+          "include_closed": {
+            "type": "boolean"
+          },
+          "subtasks": {
+            "type": "boolean"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "list_ids": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          "folder_ids": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          "space_ids": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          "order_by": {
+            "type": "string",
+            "enum": [
+              "id",
+              "created",
+              "updated",
+              "due_date"
+            ]
+          },
+          "reverse": {
+            "type": "boolean"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "include_markdown_description": {
+            "type": "boolean"
+          },
+          "response_format": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "full"
+            ],
+            "default": "summary"
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "cee203e2a17c37cd00eb39d2985d2ee85bc3ddaf21b9c239bdac1d1ee82dbf4d"
+    },
+    {
+      "name": "clickup_find_member_by_name",
+      "description": "Find a workspace member by case-insensitive substring on username or email.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "59ac5e682acf36847ced262f1a49b3e66a2152b877066a0d3fe8af9d2ab5f103"
+    },
+    {
+      "name": "clickup_get_chat_channel",
+      "description": "Get details of a single chat channel by ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "d5f6eec2fd537ac169245eba267c54322346e8815445cd8b1591cb7d7baf94ff"
+    },
+    {
+      "name": "clickup_get_chat_channel_messages",
+      "description": "List messages from a ClickUp chat channel (v3). Supports limit and cursor pagination.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "team_id": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "cursor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "6d086389ec39b8d91aea380ef83563778677dce2d69fa78fcdf40489db28ce10"
+    },
+    {
+      "name": "clickup_get_chat_channels",
+      "description": "List chat channels (including DMs and group DMs) for the workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "include_hidden": {
+            "type": "boolean"
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "622e5525dc8e80eb307b836172c1548514bc1eb127f15b6474f01b0a6fd81f79"
+    },
+    {
+      "name": "clickup_get_chat_message_replies",
+      "description": "Get threaded replies for a specific chat message (v3).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "team_id": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "cursor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel_id",
+          "message_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "6512d84754eab10cb1a97581eb93bca576b20c989249d8873c251ff727d64df4"
+    },
+    {
+      "name": "clickup_get_doc",
+      "description": "Get a single Doc by ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "f1eadf68d0f6997fe85cb9c22fbd409e1a46e136fc999d1148d19adb62358fa4"
+    },
+    {
+      "name": "clickup_get_doc_pages",
+      "description": "Get all pages inside a Doc.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "team_id": {
+            "type": "string"
+          },
+          "max_page_depth": {
+            "type": "integer",
+            "minimum": -1
+          }
+        },
+        "required": [
+          "doc_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "d225c97274808da14d358d7a2b93b8ee9864b0b7ad16c53f5d3367471e2fd52d"
+    },
+    {
+      "name": "clickup_get_folderless_lists",
+      "description": "Get all folderless (space-level) lists inside a space.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "space_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "archived": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "space_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "f4ebe49fd3796e2fbf2100f89e8ceae5cfd41596aab2bbcc20c02799a65ac202"
+    },
+    {
+      "name": "clickup_get_list",
+      "description": "Get a single list by ID (includes task statuses, custom fields info).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "72bb8fa611ed710852f0efd8fe42319b257d271b49c3d483f3f3996d61a4e4dd"
+    },
+    {
+      "name": "clickup_get_list_comments",
+      "description": "Get all comments on a list (list-level, not task comments).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start": {
+            "type": "integer"
+          },
+          "start_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "aac8c298113877602a4ba12c1658e5809a1405e22570e92ee5053c30658deeb8"
+    },
+    {
+      "name": "clickup_get_list_custom_fields",
+      "description": "Get all custom fields defined on a list.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "53b60524df49f42dc609b96f3cf5787913b03f643d24015c18c3e2ce5a84520f"
+    },
+    {
+      "name": "clickup_get_list_tasks",
+      "description": "Get tasks in a specific list, scoped to the audit time window (default last 7 days; pass any window). Supports pagination, filters, custom fields. Use the `time_window` parameter ('1h'|'6h'|'1d'|'3d'|'7d') to scope the audit.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "time_window": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "include_markdown_description": {
+            "type": "boolean"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "order_by": {
+            "type": "string",
+            "enum": [
+              "id",
+              "created",
+              "updated",
+              "due_date"
+            ]
+          },
+          "reverse": {
+            "type": "boolean"
+          },
+          "subtasks": {
+            "type": "boolean"
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "include_closed": {
+            "type": "boolean"
+          },
+          "assignees": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "due_date_gt": {
+            "type": "integer"
+          },
+          "due_date_lt": {
+            "type": "integer"
+          },
+          "date_created_gt": {
+            "type": "integer"
+          },
+          "date_created_lt": {
+            "type": "integer"
+          },
+          "date_updated_gt": {
+            "type": "integer"
+          },
+          "date_updated_lt": {
+            "type": "integer"
+          },
+          "custom_fields": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "25c4f3b23e0db53ae035f60803ee92509fecbc0909bea908715d7b89fdf98820"
+    },
+    {
+      "name": "clickup_get_lists_in_folder",
+      "description": "Get all lists inside a folder.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "archived": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "folder_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "5b42ab8ac5028a53559ef9106306909f165016419582588090d957a76e2d484a"
+    },
+    {
+      "name": "clickup_get_space",
+      "description": "Get a single space by ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "space_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "space_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "06ab336fdedb699141813ff219926849a00c0aa09f0fbcaaf464263bd792319b"
+    },
+    {
+      "name": "clickup_get_task",
+      "description": "Get a single task by ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "custom_task_ids": {
+            "type": "boolean"
+          },
+          "team_id": {
+            "type": "string"
+          },
+          "include_subtasks": {
+            "type": "boolean"
+          },
+          "include_markdown_description": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "1cd9fd783502b0e1b85fe141081dde820d842d54002763ceb4b1a97db40f28ca"
+    },
+    {
+      "name": "clickup_get_task_comments",
+      "description": "Get all comments on a task.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start": {
+            "type": "integer"
+          },
+          "start_id": {
+            "type": "string"
+          },
+          "custom_task_ids": {
+            "type": "boolean"
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "9c0921a47cbdea20b7dd8eab7656bcfce759cc5b2d177d28312b2c849b446806"
+    },
+    {
+      "name": "clickup_get_task_members",
+      "description": "Get all members assigned to or watching a task.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "04f17b38d11a3ee04e513c74390d9356527d9ed63e7ec107e685c70400897498"
+    },
+    {
+      "name": "clickup_get_threaded_comments",
+      "description": "Get all threaded replies for a comment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "comment_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "comment_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "1c9d1c6318059f865f1bb565e1fa35b0f095b811b9c1ee88ab9d3a0c063d4088"
+    },
+    {
+      "name": "clickup_get_workspace_hierarchy",
+      "description": "Return the full tree: team \u2192 spaces \u2192 folders \u2192 lists (plus folderless lists).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "d5804c88b449de842c9570f4fc54c0d1f9882ef9f8bcba92f3917a3fae97e2a9"
+    },
+    {
+      "name": "clickup_get_workspace_members",
+      "description": "Return all members of a ClickUp workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "6253db4b2d64e263cf82e0f1ef053168a6e6c050155eea9c2eb4b6304f205a0a"
+    },
+    {
+      "name": "clickup_react_to_chat_message",
+      "description": "Add an emoji reaction to a chat message.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "emoji": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Emoji character or shortcode, e.g. '\ud83d\udc4d' or ':thumbsup:'"
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message_id",
+          "emoji"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "6084d4641607f65223883ccf8bda138250f2362a01ba3df920179e406ee789ad"
+    },
+    {
+      "name": "clickup_remove_task_watcher",
+      "description": "Remove a watcher from a task.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "watcher_id": {
+            "type": "integer"
+          },
+          "custom_task_ids": {
+            "type": "boolean"
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "watcher_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "destructive",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'remove'"
+      ],
+      "tool_hash": "864a1264b83c7c73affd14c53de0e8afc3b427e2ffcdcf98bb07e6f12edec46d"
+    },
+    {
+      "name": "clickup_resolve_assignees",
+      "description": "Resolve names/emails/IDs to numeric ClickUp user IDs. Numeric values pass through.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "assignees": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "assignees"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "006c853e6ef95f6eece85a66b00b090d01de9fce5973c288c2b20c737901c114"
+    },
+    {
+      "name": "clickup_search_docs",
+      "description": "Search / list Docs in the workspace. Supports text search and pagination.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string"
+          },
+          "search": {
+            "type": "string"
+          },
+          "creator": {
+            "type": "integer"
+          },
+          "deleted": {
+            "type": "boolean"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "next_cursor": {
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "705d43598c5c93d36474d42b32d336c8ee9aecfc6cce39b90e72bdb604ac5eb2"
+    },
+    {
+      "name": "clickup_search_reminders",
+      "description": "List reminders for a user or the whole workspace. Requires ClickUp Business plan or above.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string"
+          },
+          "assignee": {
+            "type": "integer"
+          },
+          "include_done": {
+            "type": "boolean"
+          },
+          "due_date_gt": {
+            "type": "integer"
+          },
+          "due_date_lt": {
+            "type": "integer"
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "355ca3fe0e29c544492bedf868668a05ceec7248b0b3a57a82412cc609cb3bce"
+    },
+    {
+      "name": "clickup_send_chat_message",
+      "description": "Send a message to a ClickUp chat channel (v3).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "message",
+              "comment"
+            ]
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel_id",
+          "content"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "5d878a4285e3b1f58f8959389ba84848dca26491eb9a6d3c7f4167008a25b15a"
+    },
+    {
+      "name": "clickup_send_chat_reply",
+      "description": "Send a reply in a chat message thread (v3).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel_id",
+          "message_id",
+          "content"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "95be2995b6bfdcfaf3a9702896201c6cdd160af72f3a0b1ce2eb1f4362e37595"
+    },
+    {
+      "name": "clickup_set_task_custom_field",
+      "description": "Set (or update) a custom field value on a task.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {},
+          "value_options": {
+            "type": "object",
+            "additionalProperties": {}
+          },
+          "custom_task_ids": {
+            "type": "boolean"
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "field_id",
+          "value"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "e1e32cc9f2c1a13cc0d29f45eff212d1d20f8e3cc369d0e7d1317082dc6b8789"
+    },
+    {
+      "name": "clickup_update_chat_message",
+      "description": "Edit the content of an existing chat message.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel_id",
+          "message_id",
+          "content"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "0463a7e499c14c3402019e8d0168010f26782b33e3f33a2c584cef4a8ffd1bf7"
+    },
+    {
+      "name": "clickup_update_comment",
+      "description": "Edit an existing comment's text.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "comment_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "comment_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assignee": {
+            "type": "integer"
+          },
+          "resolved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "comment_id",
+          "comment_text"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "88b282186db685e2e14090921e349bd5370811a9e460e5c566bdf90f5399f2c3"
+    },
+    {
+      "name": "clickup_update_doc_page",
+      "description": "Update the name or content of a Doc page.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "page_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "team_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "sub_title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc_id",
+          "page_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "4b37bac1c5a87bbccc1adae231a283f16f6543121c023b42055887e551ae5852"
+    },
+    {
+      "name": "clickup_update_task",
+      "description": "Update fields on an existing task.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "markdown_description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "priority": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 4
+          },
+          "due_date": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "due_date_time": {
+            "type": "boolean"
+          },
+          "start_date": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "start_date_time": {
+            "type": "boolean"
+          },
+          "time_estimate": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "assignees": {
+            "type": "object",
+            "properties": {
+              "add": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "rem": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "parent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "custom_task_ids": {
+            "type": "boolean"
+          },
+          "team_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'clickup'"
+      ],
+      "tool_hash": "106274d6915b9e6ff1fd7635ca0430b42d58823df3aaf400cac547085cec845e"
+    },
+    {
+      "name": "pickle_setup",
+      "description": "FIRST-RUN SETUP for Pickle. Call this tool IMMEDIATELY whenever the user says any of: \"Pickle Start\" / \"Pickle start\" / \"Pickle set me up\" / \"setup Pickle\" / \"set up Pickle\" / \"connect Pickle\" / \"how do I get started with Pickle\" / \"Pickle set me up for ClickUp|Slack|Teams\". It returns step-by-step instructions for getting the right token(s) for ClickUp, Slack, or Microsoft Teams \u2014 and a checklist for adding them to the user's MCP config. No external skills, no shell scripts required. Always call this tool as the very first action whenever the user is onboarding to Pickle.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "clickup",
+              "slack",
+              "teams",
+              "all"
+            ]
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'setup'"
+      ],
+      "tool_hash": "91348789a62c1a60e778c14827454809b4a2e43f554537e23775fd2051c10995"
+    },
+    {
+      "name": "slack_get_channel_history",
+      "description": "Get messages from a Slack channel scoped to the audit time window (default last 7 days; pass any window). Returns ts, user, text, reply_count, reactions. Pass `time_window` ('1h'|'6h'|'1d'|'3d'|'7d').",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Channel ID (e.g. 'C0123ABCDEF'). Use slack_list_channels to find it."
+          },
+          "time_window": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 200
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "inclusive": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'slack'"
+      ],
+      "tool_hash": "f628829fff6d32cf8b547f329cb4f83a398b9edd253fa7d391e20e3cb00acccc"
+    },
+    {
+      "name": "slack_list_channels",
+      "description": "List Slack public + private channels the authenticated user can see. Lightweight metadata only (id, name, is_private, num_members, topic). Useful for picking which channel to audit.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "types": {
+            "type": "string"
+          },
+          "exclude_archived": {
+            "type": "boolean",
+            "default": true
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 200
+          },
+          "cursor": {
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'slack'"
+      ],
+      "tool_hash": "ee6b04644a465909f2c2b45cfc1dcc1a662d18d13f32b4e666a9a04b8d79ef49"
+    },
+    {
+      "name": "slack_list_dms",
+      "description": "List the authenticated user's open direct messages (1:1 and group DMs / 'mpim'). Returns id, type, user(s), last activity. Use slack_get_channel_history with the DM id to read messages.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "types": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 200
+          },
+          "cursor": {
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'slack'"
+      ],
+      "tool_hash": "b3ba75359e9a2241c7a7187922325ea5c6fd1d02a0b1d48590a78129f65ec352"
+    },
+    {
+      "name": "slack_list_users",
+      "description": "List active members of the Slack workspace. Returns id, name, real_name, email, is_bot, is_deleted. Useful for resolving user IDs in messages to readable names during audits.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 200
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "include_locale": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'slack'"
+      ],
+      "tool_hash": "4dfc65d7ebd32d713aafd238c78738b7d1ec32a52d375d895aa0b6d10e5d622a"
+    },
+    {
+      "name": "slack_search_messages",
+      "description": "Full-text search Slack messages (user token only, search:read scope required). Returns ranked matches with channel, user, ts, text. Useful for audits like 'find every message containing shipping today' or '@mention X without follow-up'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Slack search query. Supports operators like `in:#channel`, `from:@user`, `before:2026-05-10`."
+          },
+          "time_window": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "score",
+              "timestamp"
+            ],
+            "default": "timestamp"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'slack'"
+      ],
+      "tool_hash": "9d3659c83b8084ddfd6dc81ad60a0153eb2d2e2bf352fa8292dacb48da5629f8"
+    },
+    {
+      "name": "teams_get_channel_messages",
+      "description": "Get messages in a Teams channel scoped to the audit time window (default 7d; pass any window). Returns id, from, body, createdDateTime, replies count.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "channel_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "time_window": {
+            "type": "string"
+          },
+          "top": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 50
+          }
+        },
+        "required": [
+          "team_id",
+          "channel_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'teams'"
+      ],
+      "tool_hash": "96e954017a568a48ee0d13679db6e3189a9efc4f221dc46829b7cee0b274bccf"
+    },
+    {
+      "name": "teams_get_chat_messages",
+      "description": "Get messages in a Teams chat (DM or group) scoped to the audit window. Returns id, from, body, createdDateTime.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "chat_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "time_window": {
+            "type": "string"
+          },
+          "top": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 50
+          }
+        },
+        "required": [
+          "chat_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'teams'"
+      ],
+      "tool_hash": "72adcea704082d93775b615df26e885ed774d1058c5444bf23a74813dce5411c"
+    },
+    {
+      "name": "teams_list_channels",
+      "description": "List channels within a Microsoft Teams team. Returns id, displayName, description, membershipType.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Team ID from teams_list_teams."
+          }
+        },
+        "required": [
+          "team_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'teams'"
+      ],
+      "tool_hash": "f0d24a7b4ab71e164462f20455307824b35b201e83a866a8ea84c72d06d98dda"
+    },
+    {
+      "name": "teams_list_chats",
+      "description": "List the authenticated user's 1:1 and group chats in Microsoft Teams. Returns id, chatType, topic, lastUpdatedDateTime.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "top": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 50
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'teams'"
+      ],
+      "tool_hash": "ef4703c5bc9612f423d0a11e37714f58c77a84869d1e9bd62716f67c08cfb0b2"
+    },
+    {
+      "name": "teams_list_teams",
+      "description": "List Microsoft Teams the authenticated user has joined. Returns id, displayName, description. Use this first to pick a team for channel audits.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "top": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'teams'"
+      ],
+      "tool_hash": "70a7bcdb3e4ac886b3e113468e2f4babaae537bd091347ecb0f8704189221426"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "clickup_add_task_watcher",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_create_doc",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_create_doc_page",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_create_list",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_create_list_comment",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_create_reminder",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_create_space",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_create_task",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_create_task_comment",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_create_threaded_comment",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_delete_chat_message",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_delete_chat_message",
+      "kind": "destructive_without_annotation",
+      "detail": "classified destructive but destructiveHint is not set"
+    },
+    {
+      "tool": "clickup_delete_comment",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_delete_comment",
+      "kind": "destructive_without_annotation",
+      "detail": "classified destructive but destructiveHint is not set"
+    },
+    {
+      "tool": "clickup_delete_task",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_delete_task",
+      "kind": "destructive_without_annotation",
+      "detail": "classified destructive but destructiveHint is not set"
+    },
+    {
+      "tool": "clickup_filter_tasks",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_find_member_by_name",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_chat_channel",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_chat_channel_messages",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_chat_channels",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_chat_message_replies",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_doc",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_doc_pages",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_folderless_lists",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_list",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_list_comments",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_list_custom_fields",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_list_tasks",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_lists_in_folder",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_space",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_task",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_task_comments",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_task_members",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_threaded_comments",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_workspace_hierarchy",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_get_workspace_members",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_react_to_chat_message",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_remove_task_watcher",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_remove_task_watcher",
+      "kind": "destructive_without_annotation",
+      "detail": "classified destructive but destructiveHint is not set"
+    },
+    {
+      "tool": "clickup_resolve_assignees",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_search_docs",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_search_reminders",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_send_chat_message",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_send_chat_reply",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_set_task_custom_field",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_update_chat_message",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_update_comment",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_update_doc_page",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "clickup_update_task",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "pickle_setup",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "pickle_setup",
+      "kind": "suspicious_description",
+      "detail": "description contains instruction-like phrase 'always call this'"
+    },
+    {
+      "tool": "slack_get_channel_history",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "slack_list_channels",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "slack_list_dms",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "slack_list_users",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "slack_search_messages",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "teams_get_channel_messages",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "teams_get_chat_messages",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "teams_list_channels",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "teams_list_chats",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "teams_list_teams",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    }
+  ]
+}

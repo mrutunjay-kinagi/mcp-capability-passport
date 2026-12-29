@@ -1,0 +1,1508 @@
+{
+  "reviewed_low_confidence": 240,
+  "reviewed_annotated": 60,
+  "reviewed_total": 300,
+  "disagreements": 187,
+  "disagreement_rate": 0.6233,
+  "low_confidence_disagreements": 175,
+  "annotated_disagreements": 12,
+  "standard": "Reviewer class reflects described behaviour under passport definitions: external means reads from or acts on network, SaaS, marketplace or other outside systems; destructive means delete, overwrite or irreversible change.",
+  "rows": [
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "agent_quotes",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "reads or acts on network, market, wallet or third-party data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "basket_vs_wallet",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "reads or acts on network, market, wallet or third-party data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "chat",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "reads or acts on network, market, wallet or third-party data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "compare_tokens",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "reads or acts on network, market, wallet or third-party data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "dca_preview",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "dry-run calculator, no transaction",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "gas_now",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "reads or acts on network, market, wallet or third-party data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "key_usage",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "reads or acts on network, market, wallet or third-party data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "memory_consolidate",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "retains a synthesized memory summary",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "memory_recall",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "recalls stored notes",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "news_for_symbol",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "reads or acts on network, market, wallet or third-party data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "quote_swap",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "reads or acts on network, market, wallet or third-party data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "sector_heat",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "reads or acts on network, market, wallet or third-party data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "social_profile",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "reads or acts on network, market, wallet or third-party data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "token_safety",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "reads or acts on network, market, wallet or third-party data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "tpsl_preview",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "reads or acts on network, market, wallet or third-party data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "wallet_balances",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "reads or acts on network, market, wallet or third-party data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "dev.clusteragent/cluster-mcp",
+      "tool": "wallet_value",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "reads or acts on network, market, wallet or third-party data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.CloudCorpRecords/calcport",
+      "tool": "divide",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "pure arithmetic compute",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.CloudCorpRecords/calcport",
+      "tool": "multiply",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "pure arithmetic compute",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.CloudCorpRecords/calcport",
+      "tool": "subtract",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "pure arithmetic compute",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Easton-OU/rootpilot-ssh-diagnose",
+      "tool": "collect",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "runs commands on a remote host over SSH",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Easton-OU/rootpilot-ssh-diagnose",
+      "tool": "collect_base",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "runs commands on a remote host over SSH",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Easton-OU/rootpilot-ssh-diagnose",
+      "tool": "container_deep_dive",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "runs commands on a remote host over SSH",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Lyellr88/buddy-mcp",
+      "tool": "buddy_talk",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "changes buddy state or writes an export file",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Lyellr88/buddy-mcp",
+      "tool": "chaos_audit",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "returns a verdict or check result",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Lyellr88/buddy-mcp",
+      "tool": "deactivate_buddy_interact",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "changes buddy state or writes an export file",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Lyellr88/buddy-mcp",
+      "tool": "export_buddy_card",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "changes buddy state or writes an export file",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Lyellr88/buddy-mcp",
+      "tool": "export_buddy_sprite",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "changes buddy state or writes an export file",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Lyellr88/buddy-mcp",
+      "tool": "pet_buddy",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "changes buddy state or writes an export file",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Lyellr88/buddy-mcp",
+      "tool": "reroll_buddy",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "changes buddy state or writes an export file",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Lyellr88/buddy-mcp",
+      "tool": "snark_verdict",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "returns a verdict or check result",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Nxtsoft/cgraph",
+      "tool": "graph_context",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "returns code graph context or reports",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Nxtsoft/cgraph",
+      "tool": "graph_explain",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "returns code graph context or reports",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Nxtsoft/cgraph",
+      "tool": "graph_impact",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "returns code graph context or reports",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Nxtsoft/cgraph",
+      "tool": "graph_path",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "returns code graph context or reports",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Nxtsoft/cgraph",
+      "tool": "graph_recall",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "returns code graph context or reports",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Nxtsoft/cgraph",
+      "tool": "graph_remember",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "stores a checkpoint",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Nxtsoft/cgraph",
+      "tool": "graph_report",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "returns code graph context or reports",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Nxtsoft/cgraph",
+      "tool": "graph_shutdown",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "stops a daemon process",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Vovala14/vynly-mcp",
+      "tool": "vynly_comment",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "publishes or interacts on a public social service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Vovala14/vynly-mcp",
+      "tool": "vynly_follow",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "publishes or interacts on a public social service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Vovala14/vynly-mcp",
+      "tool": "vynly_like",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "publishes or interacts on a public social service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Vovala14/vynly-mcp",
+      "tool": "vynly_post_image",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "publishes or interacts on a public social service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Vovala14/vynly-mcp",
+      "tool": "vynly_post_spark",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "publishes or interacts on a public social service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Vovala14/vynly-mcp",
+      "tool": "vynly_post_video",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "publishes or interacts on a public social service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Vovala14/vynly-mcp",
+      "tool": "vynly_read_feed",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads a public network feed",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Vovala14/vynly-mcp",
+      "tool": "vynly_read_flares",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads a public network feed",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.Vovala14/vynly-mcp",
+      "tool": "vynly_search",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads a public network feed",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.YashkumarNavadiya/artifactory-mcp",
+      "tool": "artifactory_batch",
+      "assigned": "write",
+      "reviewer": "destructive",
+      "why": "multiplex tool can reach delete operations",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.YashkumarNavadiya/artifactory-mcp",
+      "tool": "artifactory_repo",
+      "assigned": "unknown",
+      "reviewer": "destructive",
+      "why": "multiplex tool can reach delete operations",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.YashkumarNavadiya/artifactory-mcp",
+      "tool": "artifactory_search",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "queries a remote Artifactory service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.YashkumarNavadiya/artifactory-mcp",
+      "tool": "artifactory_status",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "queries a remote Artifactory service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_add_task_watcher",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "creates or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_create_doc",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "creates or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_create_doc_page",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "creates or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_create_list",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "creates or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_create_list_comment",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "creates or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_create_reminder",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "creates or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_create_space",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "creates or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_create_task",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "creates or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_create_task_comment",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "creates or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_create_threaded_comment",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "creates or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_filter_tasks",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "queries a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_find_member_by_name",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_chat_channel",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_chat_channel_messages",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_chat_channels",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_chat_message_replies",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_doc",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_doc_pages",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_folderless_lists",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_list",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_list_comments",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_list_custom_fields",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_list_tasks",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_lists_in_folder",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_space",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_task",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_task_comments",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_task_members",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_threaded_comments",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_workspace_hierarchy",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_get_workspace_members",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_react_to_chat_message",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "reacts in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_resolve_assignees",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "queries a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_search_docs",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_search_reminders",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_send_chat_message",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "sends or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_send_chat_reply",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "sends or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_set_task_custom_field",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "sends or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_update_chat_message",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "sends or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_update_comment",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "sends or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_update_doc_page",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "sends or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "clickup_update_task",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "sends or modifies data in a remote SaaS workspace",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "pickle_setup",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "first-run setup writes local configuration",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "slack_get_channel_history",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace or proxy service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "slack_list_channels",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace or proxy service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "slack_list_dms",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace or proxy service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "slack_list_users",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace or proxy service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "slack_search_messages",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace or proxy service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "teams_get_channel_messages",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace or proxy service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "teams_get_chat_messages",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace or proxy service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "teams_list_channels",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace or proxy service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "teams_list_chats",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace or proxy service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.adityaarsharma/pickle",
+      "tool": "teams_list_teams",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace or proxy service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.atheris-ee/atheris-mcp",
+      "tool": "atheris_proxy_url",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "reads from a remote SaaS workspace or proxy service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.atheris-ee/atheris-mcp",
+      "tool": "atheris_stock",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "queries a remote proxy service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.atheris-ee/atheris-mcp",
+      "tool": "atheris_usage",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "queries a remote proxy service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.closermethod/ugc-brief-mcp",
+      "tool": "interpret_brief",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "analyses supplied text, no state change",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.closermethod/ugc-brief-mcp",
+      "tool": "scope_deliverables",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "analyses supplied text, no state change",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.dpozimski/pdfspark-mcp",
+      "tool": "url_to_pdf",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "fetches a webpage URL",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.fjnunezp75/gpu-bridge",
+      "tool": "gpu_balance",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "queries a remote GPU service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.fjnunezp75/gpu-bridge",
+      "tool": "gpu_catalog",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "queries a remote GPU service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.fjnunezp75/gpu-bridge",
+      "tool": "gpu_estimate",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "cost estimate only",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.fjnunezp75/gpu-bridge",
+      "tool": "gpu_run",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "runs a remote AI service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.fjnunezp75/gpu-bridge",
+      "tool": "gpu_status",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "queries a remote GPU service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.hufirst/onsense",
+      "tool": "recent_photos",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "lists device photos",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.markswendsen-code/walmart",
+      "tool": "login",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "authenticates to a remote account",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.maxfain/basedagents",
+      "tool": "accept_deliverable",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "acts on a remote marketplace, escrow or messaging service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.maxfain/basedagents",
+      "tool": "cancel_task",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "acts on a remote marketplace, escrow or messaging service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.maxfain/basedagents",
+      "tool": "claim_task",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "acts on a remote marketplace, escrow or messaging service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.maxfain/basedagents",
+      "tool": "dispute_task",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "acts on a remote marketplace, escrow or messaging service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.maxfain/basedagents",
+      "tool": "fund_task",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "acts on a remote marketplace, escrow or messaging service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.maxfain/basedagents",
+      "tool": "reply_message",
+      "assigned": "unknown",
+      "reviewer": "external",
+      "why": "acts on a remote marketplace, escrow or messaging service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.maxfain/basedagents",
+      "tool": "request_revision",
+      "assigned": "write",
+      "reviewer": "external",
+      "why": "acts on a remote marketplace, escrow or messaging service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mdfifty50-boop/compliance-shield",
+      "tool": "assess_risk_level",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "classifies supplied input",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "benchmark_cabin_filter_cabin_filter_change_options",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "compare_cabin_filter_cabin_filter_change_baseline",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "detect_cabin_filter_cabin_filter_change_duplicates",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "draft_cabin_filter_cabin_filter_change_checklist",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "explain_cabin_filter_cabin_filter_change_tradeoffs",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "export_cabin_filter_cabin_filter_change_audit",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "map_cabin_filter_cabin_filter_change_dependencies",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "measure_cabin_filter_cabin_filter_change_variance",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "prioritize_cabin_filter_cabin_filter_change_fixes",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "rank_cabin_filter_cabin_filter_change_risks",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "recommend_cabin_filter_cabin_filter_change_next_steps",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "review_cabin_filter_cabin_filter_change_history",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "score_cabin_filter_cabin_filter_change_confidence",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "score_cabin_filter_cabin_filter_change_readiness",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "test_cabin_filter_cabin_filter_change_edge_cases",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+      "tool": "track_cabin_filter_cabin_filter_change_changes",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "benchmark_sci_field_sample_guide_options",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "compare_sci_field_sample_guide_baseline",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "detect_sci_field_sample_guide_duplicates",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "draft_sci_field_sample_guide_checklist",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "explain_sci_field_sample_guide_tradeoffs",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "export_sci_field_sample_guide_audit",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "map_sci_field_sample_guide_dependencies",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "measure_sci_field_sample_guide_variance",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "prioritize_sci_field_sample_guide_fixes",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "rank_sci_field_sample_guide_risks",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "recommend_sci_field_sample_guide_next_steps",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "review_sci_field_sample_guide_history",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "score_sci_field_sample_guide_confidence",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "score_sci_field_sample_guide_readiness",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "test_sci_field_sample_guide_edge_cases",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/field-sample-guide-mcp",
+      "tool": "track_sci_field_sample_guide_changes",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "audit template compute over supplied collection data",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/hiveql-mcp",
+      "tool": "comment_lines",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "edits code by commenting lines",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/hiveql-mcp",
+      "tool": "format_source",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "rewrites source formatting",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/hiveql-mcp",
+      "tool": "language_reference",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "returns a language reference",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/hiveql-mcp",
+      "tool": "uncomment_lines",
+      "assigned": "destructive",
+      "reviewer": "write",
+      "why": "uncommenting edits code; not destructive",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/mirc-script-mcp",
+      "tool": "comment_lines",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "edits code by commenting lines",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/mirc-script-mcp",
+      "tool": "format_source",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "rewrites source formatting",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/mirc-script-mcp",
+      "tool": "language_reference",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "returns a language reference",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/mirc-script-mcp",
+      "tool": "uncomment_lines",
+      "assigned": "destructive",
+      "reviewer": "write",
+      "why": "uncommenting edits code; not destructive",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/zeek-mcp",
+      "tool": "comment_lines",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "edits code by commenting lines",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/zeek-mcp",
+      "tool": "format_source",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "rewrites source formatting",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/zeek-mcp",
+      "tool": "language_reference",
+      "assigned": "unknown",
+      "reviewer": "read",
+      "why": "returns a language reference",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.mrfentmen/zeek-mcp",
+      "tool": "uncomment_lines",
+      "assigned": "destructive",
+      "reviewer": "write",
+      "why": "uncommenting edits code; not destructive",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.robertn702/webmcp-today",
+      "tool": "focus_webmcp_tab",
+      "assigned": "unknown",
+      "reviewer": "write",
+      "why": "changes browser tab focus state",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.yyeongjin/secret-mcp",
+      "tool": "full-web-search",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "searches the web or queries a remote recommendation service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.zcor/nicepick",
+      "tool": "compare_tools",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "searches the web or queries a remote recommendation service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.zcor/nicepick",
+      "tool": "recommend_for_project",
+      "assigned": "write",
+      "reviewer": "read",
+      "why": "builds a decision plan from supplied input",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.zcor/nicepick",
+      "tool": "recommend_tool",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "searches the web or queries a remote recommendation service",
+      "sample": "low_confidence"
+    },
+    {
+      "server": "io.github.olano-ai/mcp-singapore",
+      "tool": "sg_rainfall",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "rainfall observations from official source",
+      "sample": "annotated"
+    },
+    {
+      "server": "io.github.olano-ai/mcp-singapore",
+      "tool": "sg_list_datasets",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "catalogue listing from remote service",
+      "sample": "annotated"
+    },
+    {
+      "server": "io.github.davidmosiah/apple-health-mcp",
+      "tool": "apple_health_list_records",
+      "assigned": "external",
+      "reviewer": "read",
+      "why": "local export file despite openWorldHint",
+      "sample": "annotated"
+    },
+    {
+      "server": "io.github.olano-ai/mcp-singapore",
+      "tool": "sg_unemployment_history",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "official unemployment history over network",
+      "sample": "annotated"
+    },
+    {
+      "server": "io.github.mickey-ichi/graph-excel-mcp",
+      "tool": "copy_sheet",
+      "assigned": "external",
+      "reviewer": "write",
+      "why": "duplicates a sheet; mutation is the headline",
+      "sample": "annotated"
+    },
+    {
+      "server": "io.github.mickey-ichi/graph-excel-mcp",
+      "tool": "set_format",
+      "assigned": "destructive",
+      "reviewer": "write",
+      "why": "formatting ranges is reversible mutation, not destructive",
+      "sample": "annotated"
+    },
+    {
+      "server": "io.github.davidmosiah/apple-health-mcp",
+      "tool": "apple_health_list_workouts",
+      "assigned": "external",
+      "reviewer": "read",
+      "why": "local export file despite openWorldHint",
+      "sample": "annotated"
+    },
+    {
+      "server": "io.github.olano-ai/mcp-singapore",
+      "tool": "sg_dataset_query",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "retrieves official dataset rows over network",
+      "sample": "annotated"
+    },
+    {
+      "server": "io.github.agent-runbooks/throng-mcp",
+      "tool": "send_message",
+      "assigned": "destructive",
+      "reviewer": "external",
+      "why": "sends a message to another session",
+      "sample": "annotated"
+    },
+    {
+      "server": "io.github.olano-ai/mcp-singapore",
+      "tool": "sg_visitors_latest",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "visitor arrival lookup over network",
+      "sample": "annotated"
+    },
+    {
+      "server": "io.github.mickey-ichi/graph-excel-mcp",
+      "tool": "append_rows",
+      "assigned": "external",
+      "reviewer": "write",
+      "why": "appends rows; mutation is the headline",
+      "sample": "annotated"
+    },
+    {
+      "server": "io.github.olano-ai/mcp-singapore",
+      "tool": "sg_formations_monthly",
+      "assigned": "read",
+      "reviewer": "external",
+      "why": "official formation series over network",
+      "sample": "annotated"
+    }
+  ]
+}

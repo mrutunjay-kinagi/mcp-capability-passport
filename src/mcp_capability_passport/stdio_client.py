@@ -31,7 +31,7 @@ class ScanError(RuntimeError):
     pass
 
 
-def clean_env(temp_dir: str) -> dict:
+def clean_env(temp_dir: str, extra_env: dict | None = None) -> dict:
     env = {k: os.environ[k] for k in _ENV_WHITELIST if k in os.environ}
     env.update({
         "HOME": temp_dir,
@@ -44,13 +44,19 @@ def clean_env(temp_dir: str) -> dict:
         "npm_config_cache": os.environ.get("npm_config_cache") or os.path.join(temp_dir, "npm-cache"),
         "NO_COLOR": "1",
     })
+    if extra_env:
+        # Explicit operator-supplied variables only. Nothing is inherited
+        # beyond the whitelist above, so credentials cannot leak in by
+        # accident; the caller decides exactly what the server sees.
+        env.update({str(k): str(v) for k, v in extra_env.items()})
     return env
 
 
 class StdioMcpClient:
-    def __init__(self, command: list[str], timeout: float = 60.0):
+    def __init__(self, command: list[str], timeout: float = 60.0, extra_env: dict | None = None):
         self.command = command
         self.timeout = timeout
+        self.extra_env = extra_env or {}
         self._id = 0
         self._proc: subprocess.Popen | None = None
         self._temp: tempfile.TemporaryDirectory | None = None
@@ -66,7 +72,7 @@ class StdioMcpClient:
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
-                env=clean_env(self._temp.name),
+                env=clean_env(self._temp.name, self.extra_env),
                 cwd=self._temp.name,
             )
         except OSError as exc:
@@ -188,6 +194,6 @@ class StdioMcpClient:
         return server_info, tools
 
 
-def scan_stdio(command: list[str], timeout: float = 60.0) -> tuple[dict, list[dict]]:
-    with StdioMcpClient(command, timeout=timeout) as client:
+def scan_stdio(command: list[str], timeout: float = 60.0, extra_env: dict | None = None) -> tuple[dict, list[dict]]:
+    with StdioMcpClient(command, timeout=timeout, extra_env=extra_env) as client:
         return client.initialize_and_list_tools()

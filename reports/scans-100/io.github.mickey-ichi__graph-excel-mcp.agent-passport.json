@@ -1,0 +1,1653 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:59:26Z",
+  "server": {
+    "name": "graph-excel",
+    "version": "0.8.1",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "graph-excel-mcp@0.8.1"
+    ],
+    "registry_name": "io.github.mickey-ichi/graph-excel-mcp"
+  },
+  "summary": {
+    "tool_count": 29,
+    "by_capability": {
+      "read": 1,
+      "write": 0,
+      "destructive": 14,
+      "external": 14,
+      "unknown": 0
+    },
+    "annotated_tools": 29,
+    "open_world_tools": 28,
+    "destructive_tools": 14
+  },
+  "capability_hash": "451efbeefc0abce6c12b1718bff8a5e74ed1dee6721cedce5140f6e33e226213",
+  "tools": [
+    {
+      "name": "add_sheet",
+      "description": "Add an empty worksheet (Excel name rules, no duplicate names), optionally at `position` (0 = first). Verified by listing the sheets afterwards.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "name": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "590eae9ea6b85d9c14c780202be7f79fabeaf1735059609114264368e5c7a346"
+    },
+    {
+      "name": "append_rows",
+      "description": "Append rows below the last used row of a sheet, starting at `column` (default A). `values` is a 2D array, one array per row. Base check: the target cells must still be empty; read back and verified like write_values.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "array"
+            }
+          },
+          "column": {
+            "type": "string"
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "values"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "71c6552d0d8d6ad2581ef92978214db58c83fdbd77a9ef1f51786e3a6af037ac"
+    },
+    {
+      "name": "append_update",
+      "description": "Write the \u300c-----update-----\u300d part of cells in one row (e.g. H/I/J) and keep the original part byte-identical. No separator yet: appends blank line + separator + text. Separator present: mode=replace (default) swaps the update part, mode=append adds after it. Pass `expected` per column (sha256 from read_range) as the base check. After writing it verifies the original part is intact, then fills `fillRange` (default the updated columns of that row) with `fill` (default #FFFF00; null = no fill).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "row": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "update": {
+            "type": "object",
+            "description": "Column letter -> update text, e.g. {\"H\": \"1. ...\", \"J\": \"...\"}",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "expected": {
+            "type": "object",
+            "description": "Column letter -> exact current text or sha256:<hash>",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "replace",
+              "append"
+            ]
+          },
+          "fill": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fillRange": {
+            "type": "string"
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "row",
+          "update"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "capability": "destructive",
+      "flags": {
+        "read_only": false,
+        "destructive": true,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "tool_hash": "9659250431f025aee1b4068a4712bc247c066545455f4a372204564d823b4c9b"
+    },
+    {
+      "name": "bridge_status",
+      "description": "Status of the Excel add-in bridge, which the tools below need: whether it's on (GRAPH_EXCEL_BRIDGE=1), paired, and which workbooks have the graph-excel bridge task pane open. If not paired yet (or pair=true) it returns a 6-digit pairing code: give it to the user to type in the task pane. Never pair on their behalf.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pair": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "a5f48babadcfda7c7bde3448bfe2d74371ddb31bdb4112fb2dcc39797ab48174"
+    },
+    {
+      "name": "clear_range",
+      "description": "Clear one or more ranges without shifting cells. applyTo Contents (default: values and formulas), Formats, or All. When clearing contents, the dry run returns a contentHash per block; pass them as `expected` (same order) with send=true. Verified: the cells are empty.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "ranges": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "applyTo": {
+            "type": "string",
+            "enum": [
+              "Contents",
+              "Formats",
+              "All"
+            ]
+          },
+          "expected": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "ranges"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "capability": "destructive",
+      "flags": {
+        "read_only": false,
+        "destructive": true,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "tool_hash": "b200cbebc075ecaab66f20a2da5b151b9ea45c87571f4fc24cc6e06e83a85e0f"
+    },
+    {
+      "name": "copy_sheet",
+      "description": "Duplicate a sheet right after it, with everything (values, formulas, formats, validation, conditional formats, charts), and name the copy. Through the Excel add-in.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "newName": {
+            "type": "string"
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "newName"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "441e57a52dc0c3e520ce88cb1e613d90cba241bcdff4b920f8d81e0bf80ead99"
+    },
+    {
+      "name": "delete_columns",
+      "description": "Delete whole columns (\"C\" or \"C:E\"); columns to the right shift left. The dry run shows what holds data there and a contentHash; deleting needs send=true AND expected = that contentHash. Verified: the next column moved left intact.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "columns": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "columns"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "capability": "destructive",
+      "flags": {
+        "read_only": false,
+        "destructive": true,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "tool_hash": "021f49f42b010f30a9833289246d397c9164d47eb444aea65eab6ce9e8eed414"
+    },
+    {
+      "name": "delete_rows",
+      "description": "Delete whole rows (\"7\" or \"7:9\"); rows below shift up. The dry run shows what holds data there and a contentHash; deleting needs send=true AND expected = that contentHash, so a change made in between is caught. Verified: the next row moved up intact.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "rows": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "rows"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "capability": "destructive",
+      "flags": {
+        "read_only": false,
+        "destructive": true,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "tool_hash": "2d00b76da945050bdf62e5d6238fd7269cab9f6d0331d0516d379f6a662e08f0"
+    },
+    {
+      "name": "delete_sheet",
+      "description": "Delete a worksheet. The dry run shows how much data it holds; deleting needs send=true AND confirmName equal to the sheet name. Formulas elsewhere that refer to it turn into #REF!. The last sheet can't be deleted. Only when the user asked to delete that exact sheet.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "confirmName": {
+            "type": "string"
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "capability": "destructive",
+      "flags": {
+        "read_only": false,
+        "destructive": true,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "tool_hash": "fd5d80b033a94963d983bd3c3e733844c55d022be35098e285938c97a6c67231"
+    },
+    {
+      "name": "find",
+      "description": "Search cell text across every sheet (or one `sheet`): case-insensitive substring by default, regex=true for a JavaScript regular expression. Returns sheet, address, a preview and the sha256 hash per hit (\u2264 limit, default 50, max 500).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "text": {
+            "type": "string"
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "regex": {
+            "type": "boolean"
+          },
+          "matchCase": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "file",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "cf0a1fcb798ecf3ee7ce73864742169bff80c464b6b7d21edbdc1fd750424f3b"
+    },
+    {
+      "name": "get_merged_areas",
+      "description": "List the merged areas inside a range (e.g. to check merge_cells). Through the Excel add-in (needs ExcelApi 1.13).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "range": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "range"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "6818e2945e974ffed145f486405d310154486f02685646e634de0bbe69237c53"
+    },
+    {
+      "name": "get_validation",
+      "description": "Read the data validation (dropdown list, number/date/length limits, custom formula) of a range. Needs the add-in task pane open on that workbook.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "range": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "range"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "c0f19e0d4f9914627a603fee81f83d0dd0e10c1a20ff9583ef90deddc8e14f92"
+    },
+    {
+      "name": "insert_columns",
+      "description": "Insert `count` empty columns left of `column`; everything from `column` rightwards shifts right. Verified: the shifted column is intact and the new columns are empty.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "column": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "column"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "9cc1e8a71ef950e611310af15dce63a7dbd30f4677c05abf83fd574e2f3d4294"
+    },
+    {
+      "name": "insert_rows",
+      "description": "Insert `count` empty rows above `row`; everything from `row` down shifts down. The dry run shows the row that will move. Verified afterwards: that row is found at row+count and the new rows are empty.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "row": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "row"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "36549f95c69f2c1c33356f1bdc6fa39f0a9c85b758e70e7246c6b51d3d7e7a0f"
+    },
+    {
+      "name": "list_conditional_formats",
+      "description": "List the conditional formats that apply to a range (id, type, priority, applies-to range). Needs the add-in task pane open.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "range": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "range"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "04cc975c0848f3f36ebd3fc88ed7d8f789d980607cab9a702fdff860e415b5dc"
+    },
+    {
+      "name": "login_status",
+      "description": "Check the Microsoft Graph sign-in. If not signed in, starts a device code login and returns the URL + code: give them to the user (never sign in for them), then call login_status again once they say they're done.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "capability": "read",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "tool_hash": "9515e20915b4c808dea68b90c84c30486285495a9bef698c72ff5b173f14d6c1"
+    },
+    {
+      "name": "merge_cells",
+      "description": "Merge or unmerge cells. Either `ranges` (each merged into one cell; across=true merges each row separately) or `groupBy`: one column (B3:B18) or row range split into groups \u2014 a value starts a group, equal values and blanks below extend it \u2014 and every group longer than one cell is merged (e.g. a category column). Refuses when a merge would drop data (Excel keeps only the top-left value; equal copies are fine). Graph can't read merges back: the result reports the request status and that the kept value is intact.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "ranges": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "groupBy": {
+            "type": "string"
+          },
+          "across": {
+            "type": "boolean"
+          },
+          "unmerge": {
+            "type": "boolean"
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "capability": "destructive",
+      "flags": {
+        "read_only": false,
+        "destructive": true,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "tool_hash": "4d9bbcb2b536c7e3ccd785b974d2a54d8705dfea3022d2dd46e93ba787396a28"
+    },
+    {
+      "name": "read_range",
+      "description": "Read one contiguous range (e.g. H60:J60). Each cell comes with sha256:<hash> to pass back as `expected` when writing. fills=true adds each cell's fill color (\u2264400 cells). hashOnly=true omits the text (just hash + length).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "range": {
+            "type": "string"
+          },
+          "fills": {
+            "type": "boolean"
+          },
+          "hashOnly": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "range"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "a07d322842e00d6e8e3e6f8c4380bfd1a0eb05f61cf6aba00689c2d041a58c22"
+    },
+    {
+      "name": "rename_sheet",
+      "description": "Rename a worksheet (Excel name rules, no duplicate names). Formulas that refer to it follow the new name. Verified by listing the sheets afterwards.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "newName": {
+            "type": "string"
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "newName"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "capability": "destructive",
+      "flags": {
+        "read_only": false,
+        "destructive": true,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "tool_hash": "978ebf723771c480e2abc61dd8fa4e45a4e35d5a52e560857006bff1243eb86d"
+    },
+    {
+      "name": "resolve",
+      "description": "Workbook info: driveId/itemId, last modified (when/by whom), and every sheet with its used range.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "bf5f685e7d4a33a48f76933fa5835209030b3b08e1732840f7b826fa6ecb330f"
+    },
+    {
+      "name": "set_borders",
+      "description": "Draw or clear borders on one or more ranges. sides default to the outline plus inside lines (EdgeTop, EdgeBottom, EdgeLeft, EdgeRight, InsideVertical, InsideHorizontal; DiagonalDown/DiagonalUp also allowed). style Continuous (default), Dash, DashDot, DashDotDot, Dot, Double, SlantDashDot or None to clear; weight Hairline, Thin (default), Medium, Thick; color #RRGGBB (default #000000). Read back and verified.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "ranges": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sides": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "EdgeTop",
+                "EdgeBottom",
+                "EdgeLeft",
+                "EdgeRight",
+                "InsideVertical",
+                "InsideHorizontal",
+                "DiagonalDown",
+                "DiagonalUp"
+              ]
+            }
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "Continuous",
+              "Dash",
+              "DashDot",
+              "DashDotDot",
+              "Dot",
+              "Double",
+              "SlantDashDot",
+              "None"
+            ]
+          },
+          "weight": {
+            "type": "string",
+            "enum": [
+              "Hairline",
+              "Thin",
+              "Medium",
+              "Thick"
+            ]
+          },
+          "color": {
+            "type": "string"
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "ranges"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "capability": "destructive",
+      "flags": {
+        "read_only": false,
+        "destructive": true,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "tool_hash": "0ec47d3635bf2e5329fbee4223a3c0da4894aee4fc026726ebb37b6fba2097f4"
+    },
+    {
+      "name": "set_conditional_format",
+      "description": "Add, delete (deleteIds from list_conditional_formats) or clear all conditional formats on a range \u2014 through the Excel add-in. Each `add` item: {kind, rule, format {fill, fontColor, bold}}. kinds: cellValue {operator, formula1, formula2?} (text in quotes, e.g. formula1 \"\\\"NG\\\"\"), containsText {text, operator?}, custom {formula \"=$H5=\\\"NG\\\"\"}, colorScale {criteria {minimum, midpoint?, maximum: {type: \"LowestValue\"|\"HighestValue\"|\"Number\"|\"Percent\"|\"Percentile\", formula?, color}}}, dataBar {color?}, topBottom {rank, type?}, duplicates {unique?}. Verified by listing again.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "range": {
+            "type": "string"
+          },
+          "add": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "deleteIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "clearAll": {
+            "type": "boolean"
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "range"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "capability": "destructive",
+      "flags": {
+        "read_only": false,
+        "destructive": true,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "tool_hash": "909e87760dc4927e66b5c201aa016709ee03732a63fd57faabf604b3afb0be02"
+    },
+    {
+      "name": "set_fill",
+      "description": "Set or clear the fill color of one or more contiguous ranges (non-contiguous rows = several ranges; sent in one batch). color \"#FFFF00\" etc., or null to clear. Verified by reading the fill back.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "ranges": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "ranges"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "capability": "destructive",
+      "flags": {
+        "read_only": false,
+        "destructive": true,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "tool_hash": "ecdff77715e40007ed0d18e453d6acf90eb304b0624fb25dbd58a07ddd910c5b"
+    },
+    {
+      "name": "set_format",
+      "description": "Format one or more contiguous ranges: bold, italic, fontColor (#RRGGBB), fontSize, wrapText, horizontalAlignment (General/Left/Center/Right/Justify), verticalAlignment (Top/Center/Bottom/Justify/Distributed), numberFormat (e.g. \"yyyy-mm-dd\", \"0.00\", \"@\" for text). Font changes are read back and verified. Fill colors: use set_fill.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "ranges": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bold": {
+            "type": "boolean"
+          },
+          "italic": {
+            "type": "boolean"
+          },
+          "fontColor": {
+            "type": "string"
+          },
+          "fontSize": {
+            "type": "number"
+          },
+          "wrapText": {
+            "type": "boolean"
+          },
+          "horizontalAlignment": {
+            "type": "string",
+            "enum": [
+              "General",
+              "Left",
+              "Center",
+              "Right",
+              "Justify"
+            ]
+          },
+          "verticalAlignment": {
+            "type": "string",
+            "enum": [
+              "Top",
+              "Center",
+              "Bottom",
+              "Justify",
+              "Distributed"
+            ]
+          },
+          "numberFormat": {
+            "type": "string"
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "ranges"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "capability": "destructive",
+      "flags": {
+        "read_only": false,
+        "destructive": true,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "tool_hash": "a7d2e5fce850bbc2f36f7427074c5592bfb8a8e988292ec886ecdebd7815d8a2"
+    },
+    {
+      "name": "set_layout",
+      "description": "Column widths, row heights, autofit and hiding. columns: [{columns: \"B\" or \"C:E\", width (characters, as in Excel's Column Width dialog) | widthPt | autofit | hidden}]. rows: [{rows: \"5\" or \"1:18\", height (points) | autofit | hidden}]. Applied in order: widths/hidden, heights, then autofit (row autofit depends on column widths and wrapText \u2014 set wrap with set_format first). Excel does not autofit rows for merged cells. Widths, heights and hidden are read back and verified.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "columns": {
+                  "type": "string"
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "widthPt": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "autofit": {
+                  "type": "boolean"
+                },
+                "hidden": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "columns"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rows": {
+                  "type": "string"
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "autofit": {
+                  "type": "boolean"
+                },
+                "hidden": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "rows"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "capability": "destructive",
+      "flags": {
+        "read_only": false,
+        "destructive": true,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "tool_hash": "ad8d47b560d79394e2724073a4c7cacb88dfc6f1f823b81f299a15cb8d51f162"
+    },
+    {
+      "name": "set_sheet_visibility",
+      "description": "Hide (visible=false) or show (visible=true) a worksheet. At least one sheet must stay visible.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "visible"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "fccd24570b1fe51e456846ebfd0cf2172c89d011d637b53a5ef7fc7722c4d6da"
+    },
+    {
+      "name": "set_validation",
+      "description": "Set or clear data validation on a range \u2014 through the Excel add-in (Graph has no API for it). Exactly one of: list {values: [\"OK\",\"NG\"]} or {source: \"=Lists!$A$2:$A$20\"} (a dropdown), wholeNumber / decimal / date / time / textLength {operator, formula1, formula2?}, custom {formula: \"=...\"}; or clear=true. Optional prompt {title, message}, errorAlert {style Stop|Warning|Information, title, message}, ignoreBlanks. The dry run shows the current rule and, for a list, cells whose value isn't in it. A range that already has a rule needs replace=true. Read back after writing.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "range": {
+            "type": "string"
+          },
+          "list": {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "wholeNumber": {
+            "type": "object"
+          },
+          "decimal": {
+            "type": "object"
+          },
+          "date": {
+            "type": "object"
+          },
+          "time": {
+            "type": "object"
+          },
+          "textLength": {
+            "type": "object"
+          },
+          "custom": {
+            "type": "object",
+            "properties": {
+              "formula": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "formula"
+            ],
+            "additionalProperties": false
+          },
+          "prompt": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "errorAlert": {
+            "type": "object",
+            "properties": {
+              "style": {
+                "type": "string",
+                "enum": [
+                  "Stop",
+                  "Warning",
+                  "Information"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "ignoreBlanks": {
+            "type": "boolean"
+          },
+          "clear": {
+            "type": "boolean"
+          },
+          "replace": {
+            "type": "boolean"
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "range"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "capability": "destructive",
+      "flags": {
+        "read_only": false,
+        "destructive": true,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "tool_hash": "50647719df9e1721654e9f47594a7343ccb21ee7f216f5b9aab8b026e055a52a"
+    },
+    {
+      "name": "set_view",
+      "description": "Freeze panes and the sheet's filter buttons \u2014 through the Excel add-in. freeze {rows, columns} (e.g. {rows: 1} keeps the header visible) or null to unfreeze; autoFilter a range with headers (e.g. A4:L500) or null to remove. Changes everyone's view of the sheet.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "freeze": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "autoFilter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "16182a78960838872b941e275bbcab6c049806ad7f7f47c08e1d077b209a52ae"
+    },
+    {
+      "name": "write_values",
+      "description": "Write blocks of cell values. Each block is one contiguous range with a 2D `values` array (a scalar for one cell). `expected` (same shape; exact text, sha256:<hash>, or null to skip a cell) is the base check: a block whose current content differs is skipped as a conflict, never half-written. After writing, every block is read back and compared (status written-verified / written-mismatch). Values are interpreted like typed input: text that looks like a number/date may be converted \u2014 mismatches report it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Workbook: SharePoint URL, an alias from ~/.graph-excel/workbooks.json, or \"driveId:itemId\""
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Worksheet name exactly as listed by resolve"
+          },
+          "writes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "range": {
+                  "type": "string"
+                },
+                "values": {},
+                "expected": {}
+              },
+              "required": [
+                "range",
+                "values"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "send": {
+            "type": "boolean",
+            "description": "false (default) = dry run: shows what would change. true = write \u2014 only after the user approved (or a standing rule allows it)"
+          }
+        },
+        "required": [
+          "file",
+          "sheet",
+          "writes"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "capability": "destructive",
+      "flags": {
+        "read_only": false,
+        "destructive": true,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "tool_hash": "e97368419a65a0ffae16e1b216367e6d20171fc9db641f8335c28e067225d7b3"
+    }
+  ],
+  "findings": []
+}

@@ -195,3 +195,32 @@ def test_stdio_scan_with_pagination_and_no_tool_calls():
     passport = build_passport(tools, SERVER)
     by_name = {t["name"]: t["capability"] for t in passport["tools"]}
     assert by_name == {"search_docs": "read", "delete_file": "destructive"}
+
+
+def test_clean_env_extra_env_is_explicit_only(monkeypatch):
+    from mcp_capability_passport.stdio_client import clean_env
+    monkeypatch.setenv("SOME_API_KEY", "should-not-leak")
+    env = clean_env("/tmp/x", {"HARMLESS_FLAG": "1"})
+    assert env["HARMLESS_FLAG"] == "1"
+    assert "SOME_API_KEY" not in env
+    assert env["HOME"] == "/tmp/x"
+
+
+@pytest.mark.parametrize("name,description,expected", [
+    # Cases from the 100-server scan manual review.
+    ("clickup_create_task", "Create a task in a list.", "external"),
+    ("slack_list_channels", "List Slack channels.", "external"),
+    ("vynly_post_image", "Publish an image as a permanent post.", "external"),
+    ("benchmark_options", "Benchmark collection sizes.", "read"),
+    ("score_readiness", "Score readiness from 0 to 100.", "read"),
+    ("divide", "Divide the first number by the second.", "read"),
+    ("uncomment_lines", "Remove the comment marker from a line range.", "write"),
+    ("comment_lines", "Comment a line range in code.", "write"),
+    ("graph_remember", "Checkpoint task state.", "write"),
+    ("wallet_balances", "On-chain balances for any address. Read-only, no auth.", "external"),
+    ("artifactory_repo", "Repos: list_repos, promote_build, delete_artifact", "destructive"),
+])
+def test_heuristic_scan100_cases(name, description, expected):
+    cls, confidence, reasons = classify(tool(name, description))
+    assert cls == expected
+    assert reasons

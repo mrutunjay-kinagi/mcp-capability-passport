@@ -1,0 +1,596 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T19:01:23Z",
+  "server": {
+    "name": "@openanysi/academic-paper-research-mcp",
+    "version": "0.1.3",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "@openanysi/academic-paper-research-mcp@0.1.3"
+    ],
+    "registry_name": "io.github.siopenany/academic-paper-research-mcp"
+  },
+  "summary": {
+    "tool_count": 12,
+    "by_capability": {
+      "read": 0,
+      "write": 0,
+      "destructive": 0,
+      "external": 12,
+      "unknown": 0
+    },
+    "annotated_tools": 12,
+    "open_world_tools": 12,
+    "destructive_tools": 0
+  },
+  "capability_hash": "103c63c079fb0bb08a6f9f9267917af8c28a14dfe3fa40e35654557ef3640d4c",
+  "tools": [
+    {
+      "name": "get_citation",
+      "description": "Read citation data for a research record. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request. Inspect get_tool_info for this tool before executing. Business requests may incur charges.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id."
+          },
+          "format": {
+            "enum": [
+              "bibtex",
+              "csl-json",
+              "datacite-json",
+              "datacite-xml",
+              "schema-org",
+              "dublin-core",
+              "marcxml",
+              "dcat",
+              "geojson"
+            ],
+            "type": "string",
+            "description": "Format."
+          },
+          "style": {
+            "type": "string",
+            "description": "Style."
+          },
+          "locale": {
+            "type": "string",
+            "description": "Locale."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "522005c277b82543739818f22f9d707d6749ce6e8546f5b09802da149f8df1ad"
+    },
+    {
+      "name": "get_peer_review_paper",
+      "description": "Read a paper from its public review record. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request. Inspect get_tool_info for this tool before executing. Business requests may incur charges.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "7819dc4cd967961cee52922e1f53f1f78a8e386e2c3de9a4c0fa8aa31808920b"
+    },
+    {
+      "name": "get_public_reviews",
+      "description": "Read public reviews for a known paper. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request. Inspect get_tool_info for this tool before executing. Business requests may incur charges.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id."
+          },
+          "type": {
+            "type": "string",
+            "description": "Type."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "e1e548f2d946c2aa268d2ce77b8dcd8e6aa5bc3803cbd579b50145573001cca3"
+    },
+    {
+      "name": "get_references",
+      "description": "Read references for a known scholarly paper. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request. Inspect get_tool_info for this tool before executing. Business requests may incur charges.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page."
+          },
+          "intent": {
+            "enum": [
+              "all",
+              "background",
+              "methodology",
+              "result"
+            ],
+            "type": "string",
+            "description": "Intent."
+          },
+          "sort": {
+            "enum": [
+              "relevance",
+              "influential",
+              "newest"
+            ],
+            "type": "string",
+            "description": "Sort."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "da96bdb3f3d834f01bbae21932c15560b55ae04681688898c666ca4d01bc07b6"
+    },
+    {
+      "name": "get_research_record",
+      "description": "Read a research-data record. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request. Inspect get_tool_info for this tool before executing. Business requests may incur charges.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "257278e817f633d2195015c193df092b43e209c142decf32e008ab5de1d47d10"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read a data tool\u2019s current parameters, usage pricing and known limits before executing it. This is a free catalog read.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tool_name": {
+            "type": "string",
+            "enum": [
+              "search_arxiv_papers",
+              "search_papers",
+              "get_references",
+              "search_research_data",
+              "get_research_record",
+              "get_citation",
+              "search_peer_review_papers",
+              "get_public_reviews",
+              "get_peer_review_paper"
+            ]
+          }
+        },
+        "required": [
+          "tool_name"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "4ef6c1f0d26a9cf20a92055212519c253ec3c3f8f34b59621d145ced26fbcb74"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Use when planning topic research, comment insights or content drafting. Read task instructions and output templates for the client Agent to follow. No network or model call.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workflow": {
+            "type": "string",
+            "enum": [
+              "research",
+              "evidence_brief"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "zh",
+              "en"
+            ]
+          }
+        },
+        "required": [
+          "workflow"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "177ed4d6e58fa1927f1fc23c49276cec72a6faeaeac4684c3423ff4147ff7e98"
+    },
+    {
+      "name": "search_arxiv_papers",
+      "description": "Search arXiv paper metadata. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request. Inspect get_tool_info for this tool before executing. Business requests may incur charges.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "category": {
+                "type": "string"
+              },
+              "limit": {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "query": {
+                "type": "string"
+              },
+              "sort": {
+                "enum": [
+                  "relevance",
+                  "date"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object",
+            "description": "Request fields for this operation; use the object or array structure shown in the example."
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "fc1835bd09c01e7ecdafb619fcd478c5c8cd72056aadde87eba564d22a1553bd"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Find related APIs and models in OpenAny\u2019s catalog when the task needs capabilities beyond this package. Returns candidates without executing them.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "e48e9527d0a3711b4ef850e02f565f5047c76cdeb2b1deb7111c194936b4618e"
+    },
+    {
+      "name": "search_papers",
+      "description": "Search scholarly paper metadata. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request. Inspect get_tool_info for this tool before executing. Business requests may incur charges.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page."
+          },
+          "sort": {
+            "enum": [
+              "relevance",
+              "citations",
+              "influence",
+              "newest"
+            ],
+            "type": "string",
+            "description": "Sort."
+          },
+          "year_from": {
+            "type": "integer",
+            "description": "Year from."
+          },
+          "year_to": {
+            "type": "integer",
+            "description": "Year to."
+          },
+          "has_pdf": {
+            "type": "boolean",
+            "description": "Has pdf."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "5012bdf015f764366ccba6f0a55210b375c921827be90f71f3cfa3f53e3157da"
+    },
+    {
+      "name": "search_peer_review_papers",
+      "description": "Search papers with public peer-review records. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request. Inspect get_tool_info for this tool before executing. Business requests may incur charges.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "field": {
+            "enum": [
+              "all",
+              "title",
+              "abstract",
+              "authors",
+              "authorids",
+              "keywords",
+              "review",
+              "comment"
+            ],
+            "type": "string",
+            "description": "Field."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Limit."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Offset."
+          },
+          "venue": {
+            "type": "string",
+            "description": "Venue."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "45ed14e51ef30c9feff44ba22f57df8b8710f0cd9cc1e8605c767f95cfa5cf04"
+    },
+    {
+      "name": "search_research_data",
+      "description": "Search research-data records. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request. Inspect get_tool_info for this tool before executing. Business requests may incur charges.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Limit."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page."
+          },
+          "type": {
+            "type": "string",
+            "description": "Type."
+          },
+          "all_versions": {
+            "type": "boolean",
+            "description": "All versions."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "d23b08c3584d85bfc858037d499dcbba5bb7c46bd707bf03660e114c666e9a75"
+    }
+  ],
+  "findings": []
+}

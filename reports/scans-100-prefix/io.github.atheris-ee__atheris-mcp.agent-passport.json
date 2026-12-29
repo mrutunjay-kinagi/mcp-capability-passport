@@ -1,0 +1,148 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:57:17Z",
+  "server": {
+    "name": "atheris-mcp",
+    "version": "0.1.1",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "atheris-mcp@0.1.1"
+    ],
+    "registry_name": "io.github.atheris-ee/atheris-mcp"
+  },
+  "summary": {
+    "tool_count": 3,
+    "by_capability": {
+      "read": 3,
+      "write": 0,
+      "destructive": 0,
+      "external": 0,
+      "unknown": 0
+    },
+    "annotated_tools": 0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "0e653674664c4cccd2e470b570c5e018b992f392c396228bfcb4ac69910235c2",
+  "tools": [
+    {
+      "name": "atheris_proxy_url",
+      "description": "Get a ready-to-use Atheris proxy URL for a country. Returns an http:// or socks5:// URL you can hand to any HTTP client. Requires ATHERIS_PROXY_KEY. NOTE: the returned proxy_url and password embed your pak_ key \u2014 treat the result as a secret; do not log it or echo it into transcripts.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "lowercase ISO code, e.g. us, gb, nl, br"
+          },
+          "pool": {
+            "type": "string",
+            "enum": [
+              "mbl",
+              "peer"
+            ],
+            "description": "mbl=mobile, peer=residential (default mbl)"
+          },
+          "session": {
+            "type": "string",
+            "description": "session id [a-z0-9_]{1,64}; SAME id = SAME exit IP. Use a distinct id per identity."
+          },
+          "rotation": {
+            "type": "string",
+            "description": "sticky | sticky-strict | auto5 | auto10 | auto20 | auto30 | auto60 | hard | ondemand (default sticky)"
+          },
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "http",
+              "socks5"
+            ],
+            "description": "default http"
+          },
+          "carrier": {
+            "type": "string",
+            "description": "optional mobile carrier, e.g. tmobile, orange"
+          },
+          "city": {
+            "type": "string",
+            "description": "optional city, lowercase (availability varies by country/pool)"
+          }
+        },
+        "required": [
+          "country"
+        ]
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "description starts with 'get'"
+      ],
+      "tool_hash": "483a85dfbfbdee66456d2d53403c95e9d6bc40cc2aba2735684e4f337f9e9580"
+    },
+    {
+      "name": "atheris_stock",
+      "description": "List live Atheris proxy stock by country and pool (mbl = mobile 4G/5G, peer = residential). No key required. Call this before atheris_proxy_url to pick a country that has capacity.",
+      "input_schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "description starts with 'list'"
+      ],
+      "tool_hash": "866abc43ba6ec65ac14994c50ef85cfa9b600be3227104583175a618c6ef2528"
+    },
+    {
+      "name": "atheris_usage",
+      "description": "Check the access key's remaining GB and expiry. Requires ATHERIS_PROXY_KEY.",
+      "input_schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "description starts with 'check'"
+      ],
+      "tool_hash": "35f07e6ae093aed36077f548a928ef4365648185d508b3e5eab77adf8f001f89"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "atheris_stock",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "atheris_proxy_url",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "atheris_usage",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    }
+  ]
+}

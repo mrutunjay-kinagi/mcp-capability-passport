@@ -42,6 +42,9 @@ mcp-passport scan -o agent-passport.json -- \
   npx -y @modelcontextprotocol/server-filesystem /absolute/path/to/allowed/dir
 ```
 
+Pass explicit environment variables a server needs with repeatable
+`--env NAME=VALUE`. Nothing else is inherited from your shell.
+
 Build a passport from a saved `tools/list` payload, for offline or CI use:
 
 ```bash
@@ -146,9 +149,12 @@ descriptions, unannotated tools, destructive tools without a
 `command`, `code` or `sql` strings, duplicate tool names, and
 instruction-like phrases inside descriptions.
 
-See `examples/ragsearch.agent-passport.json` for a real passport and
-`reports/scan-10-2026-12-29.md` for the first validation run against
-public servers.
+See `examples/ragsearch.agent-passport.json` for a real passport,
+`reports/scan-10-2026-12-29.md` for the first validation run, and
+`reports/scan-100-2026-12-30.md` for a seeded stratified scan of 100
+registry servers: 51 scanned, 49 failed to start keyless, 899 tools,
+annotation coverage bimodal per server, and a published manual-review
+disagreement rate.
 
 ## Roadmap
 

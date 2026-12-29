@@ -1,0 +1,313 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:55:00Z",
+  "server": {
+    "name": "compliance-shield-mcp",
+    "version": "0.1.0",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "compliance-shield-mcp@0.1.3"
+    ],
+    "registry_name": "io.github.mdfifty50-boop/compliance-shield"
+  },
+  "summary": {
+    "tool_count": 6,
+    "by_capability": {
+      "read": 4,
+      "write": 2,
+      "destructive": 0,
+      "external": 0,
+      "unknown": 0
+    },
+    "annotated_tools": 0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "071110484c15618f07c716d493caa9aed6a5b6e222680f3d12217df3a8a97c44",
+  "tools": [
+    {
+      "name": "assess_risk_level",
+      "description": "Classify an AI system under the EU AI Act risk framework (Unacceptable, High, Limited, Minimal). Returns required obligations and article references.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "system_description": {
+            "type": "string",
+            "description": "Description of the AI system and its intended purpose"
+          },
+          "uses_biometrics": {
+            "type": "boolean",
+            "description": "Does the system use biometric identification or categorization?"
+          },
+          "uses_critical_infrastructure": {
+            "type": "boolean",
+            "description": "Does the system manage or operate critical infrastructure (energy, transport, water, etc.)?"
+          },
+          "uses_law_enforcement": {
+            "type": "boolean",
+            "description": "Is the system used in law enforcement, border control, justice, or democratic processes?"
+          },
+          "interacts_with_public": {
+            "type": "boolean",
+            "description": "Does the system interact directly with natural persons (chatbots, content generation, etc.)?"
+          }
+        },
+        "required": [
+          "system_description",
+          "uses_biometrics",
+          "uses_critical_infrastructure",
+          "uses_law_enforcement",
+          "interacts_with_public"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'assess'"
+      ],
+      "tool_hash": "b6792a14ecf19ffeeff3eee57a33d12f8de2a6adf54edab0b2c54dfb6c7001b9"
+    },
+    {
+      "name": "check_compliance_gaps",
+      "description": "Identify missing EU AI Act compliance requirements for an audit trail. Checks human oversight, decision logging, reasoning documentation, model identification, and responsible person assignment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "trail_id": {
+            "type": "string",
+            "description": "Audit trail identifier to check"
+          }
+        },
+        "required": [
+          "trail_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'check'"
+      ],
+      "tool_hash": "41e857993d4ab51ce0d6f6f7ee3e080f6b4ebd2520099cdb44a1586bd4fbe91c"
+    },
+    {
+      "name": "create_audit_trail",
+      "description": "Start a new compliance audit trail for an AI system. Returns a trail_id used for all subsequent logging and compliance checks.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "system_id": {
+            "type": "string",
+            "description": "Unique identifier for the AI system"
+          },
+          "system_name": {
+            "type": "string",
+            "description": "Human-readable name of the AI system"
+          },
+          "risk_classification": {
+            "type": "string",
+            "enum": [
+              "unacceptable",
+              "high",
+              "limited",
+              "minimal"
+            ],
+            "description": "EU AI Act risk classification for this system"
+          },
+          "responsible_person": {
+            "type": "string",
+            "description": "Name and role of the person responsible for this AI system (Article 26 deployer obligation)"
+          }
+        },
+        "required": [
+          "system_id",
+          "system_name",
+          "risk_classification",
+          "responsible_person"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'create'"
+      ],
+      "tool_hash": "532f254d6bfcebe11dc7834c761615d1d5529d8e44508cc99f0521ae5f930f09"
+    },
+    {
+      "name": "generate_evidence_package",
+      "description": "Generate an auditor-ready evidence package with system info, decision log summary, human oversight statistics, model usage breakdown, and compliance status. Suitable for regulatory submission.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "trail_id": {
+            "type": "string",
+            "description": "Audit trail identifier"
+          },
+          "time_range_days": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 30,
+            "description": "Number of days to include in the evidence package (default 30)"
+          }
+        },
+        "required": [
+          "trail_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'generate'"
+      ],
+      "tool_hash": "338a24437fae11907c7bfce895a09239fbf8d285355aaeabe9b625b00777a148"
+    },
+    {
+      "name": "get_enforcement_timeline",
+      "description": "Show upcoming EU AI Act enforcement deadlines with days remaining. Includes penalty structure for violations (up to 35M EUR / 7% global turnover).",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "63be3989279e3346acf64a51fba0d30100d2a85d250f1ac02ca221d054149715"
+    },
+    {
+      "name": "log_decision",
+      "description": "Log an AI decision with full traceability \u2014 input, output, reasoning, human oversight status, model used, and confidence. Each entry is timestamped and auto-numbered.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "trail_id": {
+            "type": "string",
+            "description": "Audit trail identifier from create_audit_trail"
+          },
+          "input_summary": {
+            "type": "string",
+            "description": "Summary of the input that triggered this AI decision"
+          },
+          "output_summary": {
+            "type": "string",
+            "description": "Summary of the output or action taken by the AI system"
+          },
+          "reasoning": {
+            "type": "string",
+            "description": "Explanation of why this decision was made \u2014 critical for Article 13 transparency"
+          },
+          "human_oversight": {
+            "type": "boolean",
+            "description": "Was this decision reviewed or approved by a human? (Article 14 requirement for high-risk systems)"
+          },
+          "model_used": {
+            "type": "string",
+            "description": "Identifier of the AI model used (e.g., \"gpt-4o\", \"claude-sonnet-4-20250514\") \u2014 required for Article 11 technical documentation"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Confidence score from 0.0 to 1.0 \u2014 used for Article 15 accuracy assessment"
+          }
+        },
+        "required": [
+          "trail_id",
+          "input_summary",
+          "output_summary",
+          "reasoning",
+          "human_oversight",
+          "model_used",
+          "confidence"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'log'"
+      ],
+      "tool_hash": "96230d1aaa740aca3532856e3d9a8a26a45a792bce91f1cbf57ee2b202686401"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "assess_risk_level",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "check_compliance_gaps",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "create_audit_trail",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "generate_evidence_package",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_enforcement_timeline",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "log_decision",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    }
+  ]
+}

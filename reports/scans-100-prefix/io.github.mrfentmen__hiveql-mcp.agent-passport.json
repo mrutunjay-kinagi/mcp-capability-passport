@@ -1,0 +1,965 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:58:42Z",
+  "server": {
+    "name": "hiveql-mcp",
+    "version": "1.0.0",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "@mrfentmen/hiveql-mcp@1.0.0"
+    ],
+    "registry_name": "io.github.mrfentmen/hiveql-mcp"
+  },
+  "summary": {
+    "tool_count": 20,
+    "by_capability": {
+      "read": 9,
+      "write": 7,
+      "destructive": 1,
+      "external": 0,
+      "unknown": 3
+    },
+    "annotated_tools": 0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "3f5808d6af47be45ed5ba839a94056c7e16a14aade541fe8b9d94c1f6318f3ac",
+  "tools": [
+    {
+      "name": "build_project",
+      "description": "Build a HiveQL project with the configured compiler command.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "default": "."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "timeoutMs": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 120000,
+            "default": 30000
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'build'"
+      ],
+      "tool_hash": "d2e02db9700a5e8c415594a61b64530fa6db20da1ceb27388edabdd06e89ebec"
+    },
+    {
+      "name": "comment_lines",
+      "description": "Comment a line range in HiveQL code using the language comment marker.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "startLine": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "endLine": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "write": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "unknown",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "no annotation and no reliable name or description signal"
+      ],
+      "tool_hash": "0e3abd1b7e85b8cfadcd227c26cbeb79ee3f721bdf1403411a0b7cae63f11438"
+    },
+    {
+      "name": "detect_project",
+      "description": "Find HiveQL files, project markers and the toolchain layout in a directory.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "default": "."
+          },
+          "maxDepth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8,
+            "default": 3
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "description starts with 'find'"
+      ],
+      "tool_hash": "6a6ec09ade385bd6adba8890498201f94127fa74236b04fb7b148f186eb667a6"
+    },
+    {
+      "name": "extract_symbols",
+      "description": "List functions, classes, types and other HiveQL definitions with line numbers.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "description starts with 'list'"
+      ],
+      "tool_hash": "7f229d2fb2f46d00c0ce6eb44f6fcd082abde96527feef45132de4b37bc08b4f"
+    },
+    {
+      "name": "find_references",
+      "description": "Find every mention of a symbol in one HiveQL source file.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "symbol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "path",
+          "symbol"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'find'"
+      ],
+      "tool_hash": "ad9c93de097509b5b1ed03705c828acdbe137c102489b768d4da5672c55fdfe2"
+    },
+    {
+      "name": "format_source",
+      "description": "Trim trailing whitespace, normalize line endings and ensure a final newline in HiveQL code.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "expandTabs": {
+            "type": "boolean",
+            "default": false
+          },
+          "indentWidth": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 8,
+            "default": 2
+          },
+          "write": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "unknown",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "no annotation and no reliable name or description signal"
+      ],
+      "tool_hash": "6638c1f8efab80933046d0d9907dbce78c3c902b0bdcd435a9daa82f5f9c8e68"
+    },
+    {
+      "name": "insert_snippet",
+      "description": "Insert a real HiveQL starter snippet into a file. Defaults to a dry run.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "snippet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "path",
+          "snippet"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'insert'"
+      ],
+      "tool_hash": "d19188abc67458d752b2a65460bae7f1294b0b6adb7eef7c6bf5dbdd80ce0f29"
+    },
+    {
+      "name": "language_reference",
+      "description": "Return a compact HiveQL syntax and toolchain reference for agents.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {},
+      "capability": "unknown",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "no annotation and no reliable name or description signal"
+      ],
+      "tool_hash": "c7e4880c4a75310b06d26a8e837dca07ded2e0849bb4426929e9ed8b84dc3a69"
+    },
+    {
+      "name": "lint_source",
+      "description": "Check HiveQL code for trailing whitespace, tabs, long lines, missing final newline and unbalanced structure.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "maxLineLength": {
+            "type": "integer",
+            "minimum": 40,
+            "maximum": 400,
+            "default": 120
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "description starts with 'check'"
+      ],
+      "tool_hash": "f0c5e442fa3dc53172a9b3b5eed34d76aaa5d8f2e4ec79bb60bb68c339abc3dd"
+    },
+    {
+      "name": "list_imports",
+      "description": "List imports, includes and dependencies in a HiveQL source file.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'list'"
+      ],
+      "tool_hash": "a792b971fd21d4387d89a159cb67b3561df100644163b3c1bfdaa6e84ae21c0e"
+    },
+    {
+      "name": "list_todos",
+      "description": "Find TODO, FIXME, HACK and XXX comments in HiveQL code.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'list'"
+      ],
+      "tool_hash": "5013f6b7b072160da2368e2706e05c8be667dbf2f62d98b1459d98da081bae37"
+    },
+    {
+      "name": "read_source",
+      "description": "Read a HiveQL source file, optionally a line range.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "startLine": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "endLine": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'read'"
+      ],
+      "tool_hash": "833809d4121cc1fb83ec9c48a91355ee384480f116e41b9cf8e4911f6bcc15ff"
+    },
+    {
+      "name": "rename_symbol",
+      "description": "Rename one symbol in a HiveQL file. Defaults to a dry run.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "oldName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "newName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "path",
+          "oldName",
+          "newName"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'rename'"
+      ],
+      "tool_hash": "84987c53b7210df3bb85ca09f6908981ddbc6d476068a72b0cccf504130a91a0"
+    },
+    {
+      "name": "run_source",
+      "description": "Run a HiveQL file with the installed interpreter or compiler.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "timeoutMs": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 120000,
+            "default": 30000
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'run'"
+      ],
+      "tool_hash": "8dbd22d7f057d40ca1a62bd0579dfedce584a059b1816e4230496821acb8ed05"
+    },
+    {
+      "name": "run_tests",
+      "description": "Run the configured HiveQL test command in a project directory.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "default": "."
+          },
+          "timeoutMs": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 120000,
+            "default": 30000
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'run'"
+      ],
+      "tool_hash": "99d1ac8df42cf85b5e588873924d6904ed47b01ccbf083ad6509afc196b86eb9"
+    },
+    {
+      "name": "scaffold_project",
+      "description": "Create a small runnable HiveQL project with a starter file and test directory.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "default": "."
+          },
+          "projectName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "overwrite": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "description starts with 'create'"
+      ],
+      "tool_hash": "945e364389ee749bd07508e0fcb046b8e57e6b1e811f7d70ff4b5a91a54ad9b8"
+    },
+    {
+      "name": "syntax_check",
+      "description": "Check HiveQL structure and, when configured, run the real parser without executing the program.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'check'"
+      ],
+      "tool_hash": "343321af5459c0c377a2c219ef5eb26d6ef830c943734c453995635343f80d0d"
+    },
+    {
+      "name": "toolchain_status",
+      "description": "Show which HiveQL compilers, interpreters, build tools and test commands are installed.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'status'"
+      ],
+      "tool_hash": "59ebac24ad07cebda76cab5e1605bc67197f80ad824dd85e17cd69a87cd22f1e"
+    },
+    {
+      "name": "uncomment_lines",
+      "description": "Remove the HiveQL comment marker from a line range.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "startLine": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "endLine": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "write": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "destructive",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "description starts with 'remove'"
+      ],
+      "tool_hash": "5aada5183443efe3260b3a3f0099c524fdf63426ac4611a1b5181b39efea069e"
+    },
+    {
+      "name": "write_source",
+      "description": "Write a HiveQL source file. Refuses to overwrite unless overwrite is true.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000
+          },
+          "overwrite": {
+            "type": "boolean",
+            "default": false
+          },
+          "createDirs": {
+            "type": "boolean",
+            "default": true
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'write'"
+      ],
+      "tool_hash": "4a835583a012b2248f6f88deeb007f3133b898aaa71a280cbcce5b363e3b70a5"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "detect_project",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "read_source",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "write_source",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "syntax_check",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "format_source",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "format_source",
+      "kind": "unknown_capability",
+      "detail": "could not classify capability from annotations, name or description"
+    },
+    {
+      "tool": "lint_source",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "extract_symbols",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "list_imports",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "list_todos",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "find_references",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "rename_symbol",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "insert_snippet",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "comment_lines",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "comment_lines",
+      "kind": "unknown_capability",
+      "detail": "could not classify capability from annotations, name or description"
+    },
+    {
+      "tool": "uncomment_lines",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "uncomment_lines",
+      "kind": "destructive_without_annotation",
+      "detail": "classified destructive but destructiveHint is not set"
+    },
+    {
+      "tool": "scaffold_project",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "run_source",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "run_tests",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "build_project",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "toolchain_status",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "language_reference",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "language_reference",
+      "kind": "unknown_capability",
+      "detail": "could not classify capability from annotations, name or description"
+    }
+  ]
+}

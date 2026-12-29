@@ -1,0 +1,239 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:58:57Z",
+  "server": {
+    "name": "calcport",
+    "version": "0.1.0",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "@reneturcios/calcport@0.1.0",
+      "mcp"
+    ],
+    "registry_name": "io.github.CloudCorpRecords/calcport"
+  },
+  "summary": {
+    "tool_count": 5,
+    "by_capability": {
+      "read": 1,
+      "write": 1,
+      "destructive": 0,
+      "external": 0,
+      "unknown": 3
+    },
+    "annotated_tools": 0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "5cb3fa61a2d7c449c0707f10e5156c0aa57993c066639e861d6128e4d440e288",
+  "tools": [
+    {
+      "name": "add",
+      "description": "Add two numbers and return their sum.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "number",
+            "description": "First addend"
+          },
+          "b": {
+            "type": "number",
+            "description": "Second addend"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ]
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'add'"
+      ],
+      "tool_hash": "43af482a9a5b108e08218f5a8fd22d08f2125a246b78d9f18ef21a2c66cc3b82"
+    },
+    {
+      "name": "calculate",
+      "description": "Evaluate an arithmetic expression and return its numeric result.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "expression": {
+            "type": "string",
+            "description": "Arithmetic expression to evaluate"
+          }
+        },
+        "required": [
+          "expression"
+        ]
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'calculate'"
+      ],
+      "tool_hash": "fd9c3157419d59b8e4ce1968912f5e2defa8de24e7d19cda857a45e9b987154e"
+    },
+    {
+      "name": "divide",
+      "description": "Divide the first number by the second and return the quotient.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "number",
+            "description": "Dividend"
+          },
+          "b": {
+            "type": "number",
+            "description": "Divisor"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ]
+      },
+      "annotations": {},
+      "capability": "unknown",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "no annotation and no reliable name or description signal"
+      ],
+      "tool_hash": "b083058b6405a36ff95cc03f23771c520917ad4b3a2fffd93cd558cd1a9e2d14"
+    },
+    {
+      "name": "multiply",
+      "description": "Multiply two numbers and return their product.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "number",
+            "description": "First factor"
+          },
+          "b": {
+            "type": "number",
+            "description": "Second factor"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ]
+      },
+      "annotations": {},
+      "capability": "unknown",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "no annotation and no reliable name or description signal"
+      ],
+      "tool_hash": "63f493b0b30683767c4eb13d66d1e50c25a717a6a9337082916bd304b832f5e0"
+    },
+    {
+      "name": "subtract",
+      "description": "Subtract the second number from the first and return the difference.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "number",
+            "description": "Number to subtract from"
+          },
+          "b": {
+            "type": "number",
+            "description": "Number to subtract"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ]
+      },
+      "annotations": {},
+      "capability": "unknown",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "no annotation and no reliable name or description signal"
+      ],
+      "tool_hash": "17611447fc33e4bae092885078f65362ded55e0da5a7d6c2b5bd1b3a5e5e5215"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "calculate",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "calculate",
+      "kind": "broad_free_form_params",
+      "detail": "free-form string parameter 'expression'"
+    },
+    {
+      "tool": "add",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "subtract",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "subtract",
+      "kind": "unknown_capability",
+      "detail": "could not classify capability from annotations, name or description"
+    },
+    {
+      "tool": "multiply",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "multiply",
+      "kind": "unknown_capability",
+      "detail": "could not classify capability from annotations, name or description"
+    },
+    {
+      "tool": "divide",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "divide",
+      "kind": "unknown_capability",
+      "detail": "could not classify capability from annotations, name or description"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:58:07Z",
+  "server": {
+    "name": "rootpilot-ssh-diagnose",
+    "version": "0.1.2",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "@rootpilot/mcp-ssh-diagnose@0.1.2"
+    ],
+    "registry_name": "io.github.Easton-OU/rootpilot-ssh-diagnose"
+  },
+  "summary": {
+    "tool_count": 5,
+    "by_capability": {
+      "read": 2,
+      "write": 1,
+      "destructive": 0,
+      "external": 0,
+      "unknown": 2
+    },
+    "annotated_tools": 0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "523872c7eea9c39bec8ab0893bb5ddfcc0bc973c5b97832d00a53a43d91ba673",
+  "tools": [
+    {
+      "name": "collect",
+      "description": "Run up to 8 whitelisted commands on a host and return their (redacted, truncated) output. Use get_whitelist to see valid keys. Keys outside the whitelist are rejected.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "host name from list_hosts"
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "whitelisted command keys"
+          },
+          "container": {
+            "type": "string",
+            "description": "container name, required by container-scoped keys"
+          }
+        },
+        "required": [
+          "host",
+          "keys"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "description starts with 'run'"
+      ],
+      "tool_hash": "8d4bfa968515a3f9e5c56d1b0a21fa27f4cb21b3457295326f05b261f17b4853"
+    },
+    {
+      "name": "collect_base",
+      "description": "Shortcut: run the base group (docker_ps, df, df_inode, free, uptime, dmesg_oom, docker_daemon) \u2014 a cheap first look at a host.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "host name from list_hosts"
+          }
+        },
+        "required": [
+          "host"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "unknown",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "no annotation and no reliable name or description signal"
+      ],
+      "tool_hash": "3858a7bf864c2bc88169c92c5129be8dd41296f5b1ce7f46b75106c62a6c13d5"
+    },
+    {
+      "name": "container_deep_dive",
+      "description": "Shortcut: for one container, run docker_logs, docker_inspect (redacted), container_state and docker_stats.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "host name from list_hosts"
+          },
+          "container": {
+            "type": "string",
+            "description": "container name"
+          }
+        },
+        "required": [
+          "host",
+          "container"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "unknown",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "no annotation and no reliable name or description signal"
+      ],
+      "tool_hash": "f305e6f56332b0ba4ebf54d896a16ae13ff52605f80bcfdd3eec901930aa2859"
+    },
+    {
+      "name": "get_whitelist",
+      "description": "Return every command this server can run: key, purpose, shell template, and whether it needs a container argument. This is the complete set \u2014 nothing outside it can be executed.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "tool_hash": "a9231ebb4cc9040ee5f028f93ad1980a34eb9e131389e1f18a0862c4431fcf9e"
+    },
+    {
+      "name": "list_hosts",
+      "description": "List the hosts defined in your hosts.json, with an optional reachability probe (TCP + SSH banner). Returns names to use with the other tools.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "probe": {
+            "type": "boolean",
+            "description": "also test SSH reachability"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'list'"
+      ],
+      "tool_hash": "fe2712d345c334e78cc21fb589efa00fff5a6c2cf2f0993766550f9ed274a0b8"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "list_hosts",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_whitelist",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "collect",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "collect_base",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "collect_base",
+      "kind": "unknown_capability",
+      "detail": "could not classify capability from annotations, name or description"
+    },
+    {
+      "tool": "container_deep_dive",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "container_deep_dive",
+      "kind": "unknown_capability",
+      "detail": "could not classify capability from annotations, name or description"
+    }
+  ]
+}

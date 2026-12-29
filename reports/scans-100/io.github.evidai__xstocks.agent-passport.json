@@ -1,0 +1,265 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:55:32Z",
+  "server": {
+    "name": "xstocks-mcp",
+    "version": "0.1.4",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "xstocks-mcp@0.1.4"
+    ],
+    "registry_name": "io.github.evidai/xstocks"
+  },
+  "summary": {
+    "tool_count": 7,
+    "by_capability": {
+      "read": 2,
+      "write": 1,
+      "destructive": 0,
+      "external": 4,
+      "unknown": 0
+    },
+    "annotated_tools": 7,
+    "open_world_tools": 4,
+    "destructive_tools": 0
+  },
+  "capability_hash": "6e8e10e9a610ea7b6dacb918aa9035f9b825742e36d6f4bf7bce3bd0d75f21ab",
+  "tools": [
+    {
+      "name": "find_xstock",
+      "description": "Look up a tokenized US stock by ticker (e.g. AAPL or AAPLx \u2192 returns the verified Backed-issued mint with current price + holder count). Read-only.",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "symbol"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Ticker (case-insensitive); 'x' suffix optional"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Find xStock",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "82f3d2fa569e9698c8a763954b7b69967af33f5147e7a34ebee74605ef216644"
+    },
+    {
+      "name": "get_quote",
+      "description": "Get a Jupiter swap quote for USDC \u2192 xStock at a given USD amount. Returns expected output token amount + price impact %. Does not execute.",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "symbol",
+          "amountUsd"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "amountUsd": {
+            "type": "number",
+            "description": "USD amount to swap"
+          },
+          "slippageBps": {
+            "type": "number",
+            "description": "Slippage tolerance in basis points (50 = 0.5%, default)"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Quote",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "9b5879efe81544d8d21420349616527fbd6c98d37cfed7101efe2fddcb18aefa"
+    },
+    {
+      "name": "guard_set_limit",
+      "description": "Set the daily USD cap. The agent cannot raise its own cap silently \u2014 calling this is logged.",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "dailyLimitUsd"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "dailyLimitUsd": {
+            "type": "number",
+            "description": "Non-negative USD. 0 disables trading."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Set daily cap",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "capability": "write",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "tool_hash": "63417ef039dbe379f9ba57fb1ef714f63e1b467b1e54944869a23a911b800cd5"
+    },
+    {
+      "name": "guard_status",
+      "description": "Daily cap ledger: limit / used / remaining / lifetime swaps / last 10 trades. Read-only.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Guard status",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "capability": "read",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "tool_hash": "e62ae4c1082e1bdab1a2c2f8a028369ca7185bbcddb4a158c7460fa71d89bbd1"
+    },
+    {
+      "name": "guarded_buy_stock",
+      "description": "Buy a tokenized US stock by swapping USDC \u2192 xStock on Jupiter, with a daily-cap preflight.\nRefuses with BUDGET_EXCEEDED if over today's cap. The agent has no override path.\nIn DRY-RUN mode (default) returns the simulated quote + decision without sending the tx.\nIn LIVE mode (SOLANA_WALLET_PRIVATE_KEY + XSTOCKS_ALLOW_LIVE=yes-i-understand) signs + sends.\n\nReturns: { allowed, status, notionalUsd, expectedOutAmount, priceImpactPct, txSig?, x402Receipt? }",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "symbol",
+          "amountUsd"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Ticker e.g. AAPL or AAPLx"
+          },
+          "amountUsd": {
+            "type": "number",
+            "description": "USD amount to spend"
+          },
+          "slippageBps": {
+            "type": "number",
+            "description": "Slippage tolerance in basis points (50 = 0.5%, default)"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Buy xStock (guarded)",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "19bb481e6a00c7ccbb46acea8e4e6e8357e05ca1b6627265e967727d50a3a4cb"
+    },
+    {
+      "name": "setup",
+      "description": "Show xstocks-mcp setup state: mode, env vars, daily cap, ledger file, LemonCake fee. Read-only.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Setup",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "capability": "read",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "tool_hash": "78e214401125503c804d2b5518046e2db11e4dba7ea3c15780e7adb219e3fa9b"
+    },
+    {
+      "name": "wallet_status",
+      "description": "Return the configured Solana wallet's public key, SOL balance (for gas), and USDC balance. Read-only.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Wallet status",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "1586092043bd0e32d42fc29abdb21f7c5e21597244b9eed9ae51f791b945af2f"
+    }
+  ],
+  "findings": []
+}
