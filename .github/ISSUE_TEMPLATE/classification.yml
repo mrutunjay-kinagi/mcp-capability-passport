@@ -1,0 +1,38 @@
+name: Classification disagreement
+description: A tool was classified with the wrong effect or reach
+labels: [classification]
+body:
+  - type: input
+    id: server
+    attributes:
+      label: Server
+      description: Registry name or repository of the MCP server
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool name
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Tool description and annotations
+      description: Paste the description and annotations exactly as tools/list returned them. No secrets.
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Expected effect and reach
+      description: "For example: read + external"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What the tool actually does, and how you know
+    validations:
+      required: true

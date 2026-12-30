@@ -1,0 +1,379 @@
+{
+  "schema_version": "0.2",
+  "generated_at": "2026-12-29T20:28:58Z",
+  "server": {
+    "name": "academy.jasonlau/classes",
+    "version": "1.0.0",
+    "transport": "streamable-http",
+    "url": "https://jasonlau.academy/mcp"
+  },
+  "summary": {
+    "tool_count": 6,
+    "by_effect": {
+      "read": 5,
+      "write": 1,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 0,
+      "external": 6,
+      "unknown": 0
+    },
+    "by_capability": {
+      "read": 0,
+      "write": 0,
+      "destructive": 0,
+      "external": 6,
+      "unknown": 0
+    },
+    "annotated_tools": 6,
+    "annotation_coverage": 1.0,
+    "open_world_tools": 1,
+    "destructive_tools": 0
+  },
+  "capability_hash": "d7b364c16bf7066c694ed0375a99a859619aeca4147f310c7bbfd9adc2458981",
+  "tools": [
+    {
+      "name": "fetch",
+      "description": "Returns the full text of one search result from jasonlau.academy, with its title, URL and metadata. Pass an id exactly as search returned it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "An id from search, for example \"class-info\" or \"writing:python-or-vibe-coding\"."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Read a page from the site",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "46139eaf70f6965c16db2b2b9ac236baf1c432b8846ebf9483a919f4cda791cd"
+    },
+    {
+      "name": "get_ai_tool_age_limits",
+      "description": "Minimum ages, rules for under 18s and Hong Kong availability for 12 AI tools (ChatGPT, Claude, Gemini, Copilot, Replit, Cursor and more), from Jason Lau's guide checked against each provider's terms in November 2026. Optionally filter by tool name. Terms change, so tell parents to check the provider's page.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Part of a tool name, for example \"chatgpt\" or \"copilot\". Leave out for every tool."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "AI tool age limits in Hong Kong",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "f795f29b3a32fa1d3a88da965205a0f42223355276925e87625de13728f20245"
+    },
+    {
+      "name": "get_class_info",
+      "description": "Facts about Jason Lau's vibe coding (AI app building) classes for teens in Hong Kong: who they are for, what teens build, the tools used, the teaching language, the published fees and start month, the trial workshop and how to enquire. Quotes only what jasonlau.academy publishes. Never guess a fee, date or venue it does not give: say it is not confirmed and suggest enquiring.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Class information",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "0a13b6c37b5b90e9886a2bea27f28711f856de6daf5d2d94d496886fcf487d1d"
+    },
+    {
+      "name": "list_guides",
+      "description": "Lists Jason Lau's guides and writing for parents of teens learning to build with AI, with URLs and one line summaries, in English and Traditional Chinese.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-HK",
+              "all"
+            ],
+            "default": "all",
+            "description": "Guides in English (en), Traditional Chinese (zh-HK) or both (all)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Guides for parents",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "9affa5d59c381114dffd10e3e319ebf419055a0e97f4f1cf361e8ba709ca111f"
+    },
+    {
+      "name": "search",
+      "description": "Searches jasonlau.academy (class information, the AI tool age limits guide, site facts, and guides and writing for parents, in English and Traditional Chinese) by keywords. Returns ids, titles and URLs; use fetch with an id to read the full text.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Keywords in English or Chinese, for example \"age limits chatgpt\" or \"\u5b89\u5168\"."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search the site",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "a2aa114f3d49c64b5815fb4883bc9f94fdd0942498763c3ad83cb6712750ef7e"
+    },
+    {
+      "name": "send_enquiry",
+      "description": "Passes a class enquiry to Jason Lau by email, the same way as the enquiry form on jasonlau.academy. Use only when a parent (or a student aged 16 or over) asks you to, after they have given every field and explicitly agreed that you send their details to Jason. Never send for a student under 16 contacting Jason themselves; ask them to have a parent get in touch. Jason replies with the next steps. Set consent_to_email to true only when the person has said yes to sending.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "submitted_by": {
+            "type": "string",
+            "enum": [
+              "parent",
+              "student_16_plus"
+            ],
+            "description": "Who is sending the enquiry."
+          },
+          "contact_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Name of the person Jason should reply to."
+          },
+          "contact_method": {
+            "type": "string",
+            "enum": [
+              "email",
+              "whatsapp",
+              "phone"
+            ],
+            "description": "How Jason should reply."
+          },
+          "contact": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 254,
+            "description": "Email address, or a phone number with country code (like +852) for WhatsApp or a call."
+          },
+          "teen_age": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 19,
+            "description": "The student's age in years."
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "What the teen is interested in or wants to build, and any questions, in the person's own words. To book the trial workshop, start with exactly: [Trial workshop booking, HK$200]"
+          },
+          "reply_language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-HK"
+            ],
+            "default": "en",
+            "description": "Language for Jason's reply."
+          },
+          "consent_to_email": {
+            "type": "boolean",
+            "const": true,
+            "description": "Must be true: the person agreed to send these details to Jason by email."
+          }
+        },
+        "required": [
+          "submitted_by",
+          "contact_name",
+          "contact_method",
+          "contact",
+          "teen_age",
+          "message",
+          "consent_to_email"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Send a class enquiry to Jason",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=false",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "e85a16c7834913a1617c02cdfa8880c7e7a5aedd5daa1bed860fc6c2a6fedc08"
+    }
+  ],
+  "findings": [],
+  "scan": {
+    "transport": "streamable-http",
+    "runner": null,
+    "download_time_separated": true,
+    "timings_ms": {
+      "initialize": 7894,
+      "tools_list": 7164,
+      "total": 15059
+    },
+    "timing_note": "remote server; no package download involved"
+  }
+}

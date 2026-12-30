@@ -1,0 +1,33 @@
+# Example: fail CI when an MCP server's capabilities drift from the
+# approved passport, and enforce a policy profile on every scan.
+#
+# Setup once:
+#   mcp-passport scan -o agent-passport.json -- <your server command>
+#   mcp-passport approve agent-passport.json --approver your-team \
+#     --scope "internal agents" -o approved-passport.json
+#   git add approved-passport.json && git commit
+name: MCP passport
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # Weekly re-scan catches upstream rug-pulls even without code changes.
+    - cron: "17 6 * * 1"
+
+jobs:
+  passport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check MCP capability passport
+        uses: mrutunjay-kinagi/mcp-capability-passport@v0.2.0
+        with:
+          # Stdio example. For a remote server use url instead:
+          # url: https://example.com/mcp
+          # auth-env: MCP_TOKEN   # and set MCP_TOKEN from secrets in env
+          command: npx -y @modelcontextprotocol/server-filesystem ${{ github.workspace }}
+          approved-passport: approved-passport.json
+          policy: no-destructive
+          fail-on-drift: "true"

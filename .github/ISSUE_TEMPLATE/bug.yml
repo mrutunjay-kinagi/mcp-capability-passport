@@ -1,0 +1,31 @@
+name: Bug report
+description: The scanner, diff, check, badge or Action misbehaved
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of mcp-passport --version
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: Exact command, with secrets replaced by env var names
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include error output. Redact tokens and personal paths.
+    validations:
+      required: true

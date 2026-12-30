@@ -1,15 +1,47 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-capability-passport"
-version = "0.1.0"
+version = "0.2.0"
 description = "Know Your Agent for MCP: scan servers, hash tool capabilities, and detect rug-pull changes."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 requires-python = ">=3.10"
 dependencies = []
+authors = [
+  { name = "Mrutunjay Kinagi" },
+]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "ai-agents",
+  "agent-security",
+  "know-your-agent",
+  "capability-passport",
+  "rug-pull",
+  "ci",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/mrutunjay-kinagi/mcp-capability-passport"
+Repository = "https://github.com/mrutunjay-kinagi/mcp-capability-passport"
+Issues = "https://github.com/mrutunjay-kinagi/mcp-capability-passport/issues"
+Changelog = "https://github.com/mrutunjay-kinagi/mcp-capability-passport/blob/main/CHANGELOG.md"
 
 [project.scripts]
 mcp-passport = "mcp_capability_passport.cli:main"

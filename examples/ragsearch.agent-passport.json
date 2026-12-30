@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:21:40Z",
   "server": {
     "name": "ragsearch",
@@ -15,6 +15,17 @@
   },
   "summary": {
     "tool_count": 4,
+    "by_effect": {
+      "read": 4,
+      "write": 0,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 4,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 4,
       "write": 0,
@@ -23,10 +34,11 @@
       "unknown": 0
     },
     "annotated_tools": 4,
+    "annotation_coverage": 1.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "7673cd7e29e9c884cbcae866f100b4c3262f6ed8a38759aaa69002df67d5f3eb",
+  "capability_hash": "514c30745206d43a392406d322116ff6146a009433804ed60c046af494c4010c",
   "tools": [
     {
       "name": "describe_index",
@@ -41,6 +53,16 @@
         "readOnlyHint": true,
         "title": "Describe the index"
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -49,7 +71,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "f687b655409790263d36427ef923a823349cfb01096f6f20747215485b369e18"
     },
@@ -85,6 +108,16 @@
         "readOnlyHint": true,
         "title": "Read a record"
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -93,7 +126,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "242fc3f9465f3a075c414cf6629d508c90ba79b9bf6484ec0c6531242bd7f43b"
     },
@@ -143,6 +177,16 @@
         "readOnlyHint": true,
         "title": "Find an exact string"
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -151,7 +195,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "a0a2c6d0acb016fa5d2a63910e4dc9127390c5b277e50bbb949db6882ff196bd"
     },
@@ -197,6 +242,16 @@
         "readOnlyHint": true,
         "title": "Search the index"
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -205,10 +260,12 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "33f0413d45ec7c262b7ab24239aa1257d4c8f9270301ebadfe923cc50e19a8c8"
     }
   ],
-  "findings": []
+  "findings": [],
+  "reclassified_from_schema": "0.1"
 }

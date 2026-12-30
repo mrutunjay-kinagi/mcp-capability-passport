@@ -1,0 +1,159 @@
+name: MCP Capability Passport
+description: >-
+  Scan an MCP server, diff its capability passport against the approved
+  passport, enforce a policy profile, and fail CI on unapproved drift.
+author: mrutunjay-kinagi
+branding:
+  icon: shield
+  color: gray-dark
+
+inputs:
+  command:
+    description: >-
+      Stdio server command to scan, as a shell string, for example
+      "npx -y @modelcontextprotocol/server-filesystem /data".
+      Mutually exclusive with url and tools-json.
+    required: false
+    default: ""
+  url:
+    description: Streamable HTTP MCP server URL to scan.
+    required: false
+    default: ""
+  tools-json:
+    description: Path to a saved tools/list JSON payload to build a passport from.
+    required: false
+    default: ""
+  approved-passport:
+    description: >-
+      Path to the committed approved passport (or approved-passport.json
+      with an approval block). The fresh scan is diffed against it.
+    required: false
+    default: approved-passport.json
+  output:
+    description: Where to write the fresh passport.
+    required: false
+    default: fresh-passport.json
+  policy:
+    description: >-
+      Optional policy profile to enforce on the fresh passport:
+      read-only-local, no-destructive, no-external-write, annotated-only,
+      or a path to a custom policy JSON file.
+    required: false
+    default: ""
+  timeout:
+    description: Seconds per MCP request.
+    required: false
+    default: "60"
+  fail-on-drift:
+    description: Fail the job when the passport diff shows changes.
+    required: false
+    default: "true"
+  auth-env:
+    description: >-
+      Name of an environment variable holding a bearer token for url
+      scans. Set the variable itself from a secret in your workflow env.
+    required: false
+    default: ""
+  python-version:
+    description: Python version used to run the CLI.
+    required: false
+    default: "3.12"
+
+outputs:
+  passport:
+    description: Path to the fresh passport JSON.
+    value: ${{ inputs.output }}
+  drift:
+    description: '"true" when the fresh passport differs from the approved one.'
+    value: ${{ steps.diff.outputs.drift }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install mcp-capability-passport from this action
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+
+    - name: Scan MCP server
+      shell: bash
+      env:
+        MCP_COMMAND: ${{ inputs.command }}
+        MCP_URL: ${{ inputs.url }}
+        MCP_TOOLS_JSON: ${{ inputs.tools-json }}
+        MCP_OUTPUT: ${{ inputs.output }}
+        MCP_TIMEOUT: ${{ inputs.timeout }}
+        MCP_AUTH_ENV: ${{ inputs.auth-env }}
+      run: |
+        set -euo pipefail
+        if [ -n "$MCP_URL" ]; then
+          args=(scan --url "$MCP_URL" --timeout "$MCP_TIMEOUT" -o "$MCP_OUTPUT")
+          if [ -n "$MCP_AUTH_ENV" ]; then
+            args+=(--auth-env "$MCP_AUTH_ENV")
+          fi
+          mcp-passport "${args[@]}"
+        elif [ -n "$MCP_TOOLS_JSON" ]; then
+          mcp-passport scan --tools-json "$MCP_TOOLS_JSON" -o "$MCP_OUTPUT"
+        elif [ -n "$MCP_COMMAND" ]; then
+          # The command is operator-configured in the workflow file, the
+          # same trust level as any other run step.
+          eval "mcp-passport scan --timeout \"$MCP_TIMEOUT\" -o \"$MCP_OUTPUT\" -- $MCP_COMMAND"
+        else
+          echo "::error::Set one of command, url or tools-json."
+          exit 2
+        fi
+
+    - name: Policy check
+      if: inputs.policy != ''
+      shell: bash
+      run: mcp-passport check "${{ inputs.output }}" --policy "${{ inputs.policy }}"
+
+    - name: Diff against approved passport
+      id: diff
+      shell: bash
+      env:
+        APPROVED: ${{ inputs.approved-passport }}
+        FRESH: ${{ inputs.output }}
+        FAIL_ON_DRIFT: ${{ inputs.fail-on-drift }}
+      run: |
+        set -uo pipefail
+        {
+          mcp-passport summary "$FRESH"
+          echo ""
+          echo '```text'
+        } >> "$GITHUB_STEP_SUMMARY"
+        if [ -f "$APPROVED" ]; then
+          set +e
+          mcp-passport diff "$APPROVED" "$FRESH" | tee diff.txt
+          code=${PIPESTATUS[0]}
+          set -e
+          cat diff.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 0 ]; then
+            echo "drift=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "drift=true" >> "$GITHUB_OUTPUT"
+            if [ "$FAIL_ON_DRIFT" = "true" ]; then
+              echo "::error::MCP capability drift detected. Review diff.txt, then re-approve with mcp-passport approve."
+              exit 1
+            fi
+          fi
+        else
+          echo "No approved passport at $APPROVED; skipping diff. Create one with mcp-passport approve and commit it." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo "drift=false" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Upload fresh passport
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: mcp-capability-passport
+        path: |
+          ${{ inputs.output }}
+          diff.txt
+        if-no-files-found: ignore

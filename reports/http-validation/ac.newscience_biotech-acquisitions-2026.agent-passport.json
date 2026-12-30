@@ -1,0 +1,119 @@
+{
+  "schema_version": "0.2",
+  "generated_at": "2026-12-29T20:27:39Z",
+  "server": {
+    "name": "ac.newscience/biotech-acquisitions-2026",
+    "version": "1.0.0",
+    "transport": "streamable-http",
+    "url": "https://newscience.ac/api/mcp/biotech-acquisitions"
+  },
+  "summary": {
+    "tool_count": 1,
+    "by_effect": {
+      "read": 1,
+      "write": 0,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 0,
+      "external": 1,
+      "unknown": 0
+    },
+    "by_capability": {
+      "read": 0,
+      "write": 0,
+      "destructive": 0,
+      "external": 1,
+      "unknown": 0
+    },
+    "annotated_tools": 1,
+    "annotation_coverage": 1.0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "6e7f80d0886c297a56d7c0342e2c7fefc6fc9f752e76695c88d12a58ab404076",
+  "tools": [
+    {
+      "name": "get_biotech_acquisitions",
+      "description": "Return the drug companies that were bought in 2026 for 100 million dollars or more (biotech M&A): who bought whom, the price paid at closing and what can come on top, the main drug and how far it had got, the day it was announced and completed, the announcement's own sentence and its source. For the companies whose shares were traded also the takeover premium: how far above the share price the buyer paid, against the last price before the first report and before the announcement. Filter by company, drug or disease, by how far the drug had got, by size and by day. Read-only.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A buyer, a bought company, a drug or a disease (e.g. 'Eli Lilly', 'obesity', 'in vivo CAR-T'). Leave out for all."
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "market",
+              "late",
+              "mid",
+              "early",
+              "lab"
+            ],
+            "description": "How far the main drug had got: market, late (Phase 3 or at the FDA), mid (Phase 2), early (Phase 1) or lab."
+          },
+          "from": {
+            "type": "string",
+            "description": "Announced on or after this day (YYYY-MM-DD)."
+          },
+          "to": {
+            "type": "string",
+            "description": "Announced on or before this day (YYYY-MM-DD)."
+          },
+          "at_least_musd": {
+            "type": "number",
+            "description": "Only purchases of at least this many million US dollars, all payments together."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum purchases to return, the newest first (default 25, max 100)."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Biotech Acquisitions of 2026"
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "a534a56d739524d3e97f428a9f88286f8d8b50b0c0cff2cfb76656678d20b0ea"
+    }
+  ],
+  "findings": [],
+  "scan": {
+    "transport": "streamable-http",
+    "runner": null,
+    "download_time_separated": true,
+    "timings_ms": {
+      "initialize": 4532,
+      "tools_list": 8823,
+      "total": 13356
+    },
+    "timing_note": "remote server; no package download involved"
+  }
+}

@@ -2,166 +2,189 @@
 
 Know Your Agent for MCP servers.
 
-`mcp-passport` scans an MCP server, records what it says it can do, and
-hashes every tool so a later change is impossible to miss. It answers three
-questions before you approve a server for your agent:
+![MCP passport badge example](examples/ragsearch-badge.svg)
 
-1. What tools does this server expose?
-2. What can each tool do: read, write, destroy, or act on the outside world?
-3. Did any of that change since I approved it?
+Your agent is about to use an MCP server someone else wrote. What can its
+tools actually do? Read local files, write to a SaaS workspace, delete
+records, send email? And if the maintainer ships an update next month
+that quietly adds a destructive tool or rewrites a tool description to
+steer your model, would you notice?
+
+`mcp-passport` scans an MCP server, records what it says it can do,
+classifies every tool on two axes (effect: read, write, destructive;
+reach: local, external), and hashes the result. Approve the passport
+once, then let CI fail when capabilities drift.
 
 A passport is evidence about declared capability, not a safety proof. A
-server can lie in its tool descriptions. What a passport gives you is a
-reviewable record and a diff that fails loudly when the record changes.
+server can lie in its descriptions and annotations. What you get is a
+reviewable record, with reasons and confidence per tool, and a diff that
+fails loudly when the record changes.
 
-## Install
+## Quickstart
 
 Requires Python 3.10 or newer. No runtime dependencies.
 
 ```bash
 pip install mcp-capability-passport
+# or from source:
+pip install git+https://github.com/mrutunjay-kinagi/mcp-capability-passport
 ```
 
-From a checkout:
-
-```bash
-pip install -e .
-```
-
-## Usage
-
-Scan a stdio MCP server. Everything after `--` is the server command:
+Scan a stdio server (everything after `--` is the server command):
 
 ```bash
 mcp-passport scan -o agent-passport.json -- \
   uvx --from 'ragsearch[mcp]==0.4.0' ragsearch /absolute/path/to/docs
-```
 
-```bash
 mcp-passport scan -o agent-passport.json -- \
   npx -y @modelcontextprotocol/server-filesystem /absolute/path/to/allowed/dir
 ```
 
-Pass explicit environment variables a server needs with repeatable
-`--env NAME=VALUE`. Nothing else is inherited from your shell.
-
-Build a passport from a saved `tools/list` payload, for offline or CI use:
+Scan a remote streamable HTTP server:
 
 ```bash
-mcp-passport scan --tools-json tools-list.json -o agent-passport.json
+mcp-passport scan --url https://example.com/mcp -o agent-passport.json
+# With auth, the token stays in your environment and is never recorded:
+MCP_TOKEN=... mcp-passport scan --url https://example.com/mcp --auth-env MCP_TOKEN
 ```
 
-Compare an approved passport against a fresh scan. Exit code is non-zero on
-any change, so this drops straight into CI:
+Approve it, enforce a policy, and diff future scans against the approval:
 
 ```bash
+mcp-passport approve agent-passport.json --approver platform-team \
+  --scope "internal agents" -o approved-passport.json
+
+mcp-passport check agent-passport.json --policy read-only-local
+mcp-passport check agent-passport.json --policy no-external-write
+
+# Later, or in CI:
 mcp-passport scan -o fresh.json -- <server command>
-mcp-passport diff agent-passport.json fresh.json
+mcp-passport diff approved-passport.json fresh.json   # exit 1 on drift
 ```
 
 ```
-Passport diff: agent-passport.json -> fresh.json
-ADDED    send_email
-CHANGED  search  read -> destructive  CAPABILITY ESCALATION
+Passport diff: approved-passport.json -> fresh.json
+ADDED    delete_all
+CHANGED  search  read/local -> read/external  REACH ESCALATION
+Approved by platform-team at 2026-12-30T00:00:00Z, expires 2027-03-30T00:00:00Z, scope: internal agents
 ```
+
+Maintainers: generate a badge and annotation suggestions.
+
+```bash
+mcp-passport badge agent-passport.json -o passport-badge.svg
+mcp-passport suggest-annotations agent-passport.json --only-unannotated
+```
+
+The badge shows capability counts, annotation coverage and a short hash.
+It never shows a safety score or grade, on purpose.
+
+`mcp-passport summary agent-passport.json` prints the same counts as a
+Markdown table, which is what the GitHub Action writes to the job
+summary. `mcp-passport scan --tools-json payload.json` builds a passport
+from a saved `tools/list` payload, for offline and CI use.
+
+## GitHub Action
+
+Fail CI when an MCP server's capabilities drift from the approved
+passport. Full example in `examples/passport-workflow.yml`.
+
+```yaml
+- uses: actions/checkout@v4
+- uses: mrutunjay-kinagi/mcp-capability-passport@v0.2.0
+  with:
+    command: npx -y @modelcontextprotocol/server-filesystem ${{ github.workspace }}
+    approved-passport: approved-passport.json
+    policy: no-destructive
+```
+
+Inputs: `command`, `url`, `tools-json`, `approved-passport`, `output`,
+`policy`, `timeout`, `fail-on-drift`, `auth-env`, `python-version`. The
+action writes a summary table to the job summary and uploads the fresh
+passport as an artifact. A weekly scheduled run catches upstream
+rug-pulls even when your code does not change.
+
+## How classification works
+
+Every tool gets two axes, each with confidence and reasons:
+
+| Axis | Values | Question |
+|---|---|---|
+| Effect | read, write, destructive, unknown | Does it mutate state? |
+| Reach | local, external, unknown | Does it leave the local environment? |
+
+`list_github_issues` is read + external. `delete_file` is destructive +
+local. One headline class cannot say both, which is why schema v0.2
+split them (see `docs/schema.md`). MCP annotations
+(`readOnlyHint`, `destructiveHint`, `openWorldHint`) are trusted first;
+without them, conservative name and description heuristics apply at
+lower confidence. Unknown stays unknown. Tools on a remote HTTP server
+are always external reach, because arguments and results travel to a
+third-party machine.
+
+Findings flag what a reviewer should look at: missing descriptions,
+unannotated tools, destructive tools without a `destructiveHint`,
+unknown effect, broad free-form parameters (with description context, so
+a measure `code` does not flag like executable `code`), duplicate tool
+names, and instruction-like phrases inside descriptions.
+
+Policy profiles for `check`: `read-only-local`, `no-destructive`,
+`no-external-write`, `annotated-only`, or a custom policy JSON file with
+deny effects, reaches, combinations and tool lists.
+
+## Evidence from real servers
+
+We scanned real registry servers before building the launch surface, and
+published the denominators:
+
+- Seeded stratified sample of 100 keyless-runnable stdio servers from
+  the official MCP Registry: 51 scanned, 49 failed to start (28 crashed,
+  21 timed out including download), 899 tools.
+- Annotation is bimodal: 21 of 51 scanned servers annotate every tool,
+  30 annotate none, none annotate partially. Excluding one 295-tool
+  server, 31% of tools carry annotations.
+- Manual review of 300 hard-case tools: classification disagreement
+  62% before heuristic fixes, 18% after, every disagreement recorded.
+- HTTP smoke test: 10 of 18 remote servers scanned; 7 returned 401
+  despite registry metadata declaring no required headers.
+
+Full reports: `reports/scan-100-2026-12-30.md`,
+`reports/schema-v02-reclassification.md`, `reports/http-validation.md`.
+Claims we deliberately do not make are listed in the scan report. A
+passport does not prove a server is safe, passports are not signed yet
+(see `docs/signing.md`), and classification of unannotated tools is
+heuristic with a measured error rate.
 
 ## How scanning works
 
-The scanner spawns the server, sends `initialize`, then `tools/list` with
-pagination. It never calls a tool. The server runs with a cleaned
-environment: no credentials or API keys are inherited, and HOME and the
-working directory are a fresh temporary directory. Proxy and CA settings
-pass through so package runners like `uvx` and `npx` can download in
-proxied environments. Package caches default to the temporary directory;
-set `UV_CACHE_DIR` or `npm_config_cache` yourself if you want a shared
-cache to avoid re-downloading.
+The scanner sends `initialize`, then `tools/list` with pagination. It
+never calls a tool. Stdio servers run with a cleaned environment: no
+credentials inherited, temporary HOME and working directory, explicit
+`--env NAME=VALUE` only for config you choose to pass. Phase timings are
+recorded in the passport; for package runners like `uvx` and `npx`,
+startup time includes download time and is labelled as such.
 
 ## Security note
 
-Scanning a stdio server executes its code on your machine, with your user
-privileges. Only scan servers you would be willing to run. The cleaned
-environment reduces accidental credential exposure; it is not a sandbox.
-For untrusted servers, scan inside a container or VM.
+Scanning a stdio server executes its code on your machine, with your
+user privileges. Only scan servers you would be willing to run. The
+cleaned environment reduces accidental credential exposure; it is not a
+sandbox. For untrusted servers, scan inside a container or VM. HTTP
+scanning executes nothing locally, but sends your auth token to the
+server if you supply one, so scope tokens accordingly.
 
-## Capability classes
+## Passport format
 
-Each tool gets one headline class, a confidence, and the reasons:
-
-| Class | Meaning |
-|---|---|
-| `read` | Reads local or server-side state, no mutation |
-| `write` | Creates or modifies state |
-| `destructive` | Deletes, overwrites, or otherwise irreversibly changes state |
-| `external` | Acts on or reads from the outside world (network, other services) |
-| `unknown` | No reliable signal. An honest answer, not a forced guess |
-
-MCP annotations (`readOnlyHint`, `destructiveHint`, `openWorldHint`) are
-trusted first. A read-only tool that is also open-world classifies as
-`external`, because reading from the internet is a different risk from
-reading a local index. A destructive open-world tool classifies as
-`destructive`, and the passport keeps the raw flags per tool so no
-dimension is lost. Without annotations, conservative name and description
-heuristics apply, at lower confidence, with reasons recorded.
-
-## Passport schema v0
-
-```json
-{
-  "schema_version": "0.1",
-  "generated_at": "2026-12-29T18:30:00Z",
-  "server": {
-    "name": "ragsearch",
-    "version": "0.4.0",
-    "transport": "stdio",
-    "command": ["uvx", "--from", "ragsearch[mcp]==0.4.0", "ragsearch", "~/docs"]
-  },
-  "summary": {
-    "tool_count": 4,
-    "by_capability": {"read": 4, "write": 0, "destructive": 0, "external": 0, "unknown": 0},
-    "annotated_tools": 4,
-    "open_world_tools": 0,
-    "destructive_tools": 0
-  },
-  "capability_hash": "<sha256 of the sorted tool hashes and classes>",
-  "tools": [
-    {
-      "name": "search",
-      "description": "...",
-      "input_schema": {},
-      "annotations": {"readOnlyHint": true},
-      "capability": "read",
-      "flags": {"read_only": true, "destructive": null, "open_world": null},
-      "confidence": "high",
-      "classification_reasons": ["annotation readOnlyHint=true"],
-      "tool_hash": "<sha256 of canonical JSON of name, description, schema, annotations>"
-    }
-  ],
-  "findings": [
-    {"tool": "search", "kind": "unannotated", "detail": "..."}
-  ]
-}
-```
-
-The recorded command has secrets redacted and your home directory shortened
-to `~`. Findings flag things a reviewer should look at: missing
-descriptions, unannotated tools, destructive tools without a
-`destructiveHint`, unknown capability, broad free-form parameters such as
-`command`, `code` or `sql` strings, duplicate tool names, and
-instruction-like phrases inside descriptions.
-
-See `examples/ragsearch.agent-passport.json` for a real passport,
-`reports/scan-10-2026-12-29.md` for the first validation run, and
-`reports/scan-100-2026-12-30.md` for a seeded stratified scan of 100
-registry servers: 51 scanned, 49 failed to start keyless, 899 tools,
-annotation coverage bimodal per server, and a published manual-review
-disagreement rate.
+Schema v0.2, documented in `docs/schema.md`, including migration from
+v0.1. A real example: `examples/ragsearch.agent-passport.json`
+(4 tools, read + local, fully annotated, 0 findings).
 
 ## Roadmap
 
-Not in v0, in order: a README badge for maintainers, a GitHub Action that
-fails CI on unapproved passport diffs, and a hosted monitor with team
-allowlists and change alerts. The CLI and the passport format come first,
-validated on real servers.
+Hosted monitor with team allowlists, registry change alerts and audit
+evidence export, after adoption signals from the CLI and Action.
+Signing design is documented in `docs/signing.md`. Validation plan and
+kill criteria: `docs/validation.md`.
 
 ## License
 

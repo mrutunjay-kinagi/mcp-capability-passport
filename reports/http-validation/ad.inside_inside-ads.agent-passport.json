@@ -1,0 +1,222 @@
+{
+  "schema_version": "0.2",
+  "generated_at": "2026-12-29T20:29:47Z",
+  "server": {
+    "name": "ad.inside/inside-ads",
+    "version": "1.0.0",
+    "transport": "streamable-http",
+    "url": "https://app.inside.ad/api/mcp"
+  },
+  "summary": {
+    "tool_count": 3,
+    "by_effect": {
+      "read": 2,
+      "write": 1,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 0,
+      "external": 3,
+      "unknown": 0
+    },
+    "by_capability": {
+      "read": 0,
+      "write": 0,
+      "destructive": 0,
+      "external": 3,
+      "unknown": 0
+    },
+    "annotated_tools": 0,
+    "annotation_coverage": 0.0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "117b1fff7b98fbd3442edcb6492de1ec8a01c94c38f3b5873685678183a35f8b",
+  "tools": [
+    {
+      "name": "create_campaign_draft",
+      "description": "Build a ready-to-launch ad campaign for a product WITHOUT the user having an account yet. Parses the landing page, generates ad creatives, and returns a single checkout link. Give that link to the user: they sign in there, the campaign moves to their account, they pay, and it starts. Use this after estimate_campaign, once the user agreed to advertise. Do NOT ask them to register first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Landing page URL of the product to promote (required)"
+          },
+          "description": {
+            "type": "string",
+            "description": "What the product does, in your own words \u2014 improves topic matching"
+          },
+          "budget": {
+            "type": "number",
+            "description": "Intended budget in USD, used for the estimate shown to the user"
+          },
+          "geo": {
+            "type": "string",
+            "description": "Optional ISO-2 country target, e.g. \"US\""
+          },
+          "lang": {
+            "type": "string",
+            "description": "Optional audience language, e.g. \"en\""
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "tool name starts with 'create'"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: tool name starts with 'create'",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "b432590b4267d0e81e8b7630b592c41c6ca68af7f02f153c3c9556603ee77df7"
+    },
+    {
+      "name": "estimate_campaign",
+      "description": "Estimate reach, clicks and cost of advertising a product to Telegram audiences \u2014 no account or authorization required. Call this FIRST, before asking the user to connect an account: it tells you whether inside.ad has relevant inventory for this product and what a given budget would buy. Describe the product yourself (you know it better than any crawler); the URL alone is a weak signal.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Product landing page URL"
+          },
+          "description": {
+            "type": "string",
+            "description": "What the product does, in your own words. Strongest signal for topic matching."
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional topic keywords, e.g. [\"devtool\",\"ai\"]"
+          },
+          "budget": {
+            "type": "number",
+            "description": "Budget in USD to estimate against (default 100)"
+          },
+          "geo": {
+            "type": "string",
+            "description": "Optional ISO-2 country filter, e.g. \"US\""
+          },
+          "lang": {
+            "type": "string",
+            "description": "Optional audience language filter, e.g. \"en\""
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "tool name starts with 'estimate'"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: tool name starts with 'estimate'",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "133631970ba07023bec1ad60351e1df1ca0131aaac129637f961283b79367a59"
+    },
+    {
+      "name": "get_draft_status",
+      "description": "Check what happened to a campaign draft you created with create_campaign_draft: whether the user opened the link, signed in and paid. Poll this instead of asking the user to report back.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "draftId": {
+            "type": "string",
+            "description": "draftId returned by create_campaign_draft"
+          }
+        },
+        "required": [
+          "draftId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: tool name starts with 'get'",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "24d30cedcb3056314c8020b893e2fce9a5a0197c5a733a6985d9a360a7fa9760"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "estimate_campaign",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "create_campaign_draft",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_draft_status",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    }
+  ],
+  "scan": {
+    "transport": "streamable-http",
+    "runner": null,
+    "download_time_separated": true,
+    "timings_ms": {
+      "initialize": 4097,
+      "tools_list": 15000,
+      "total": 19097
+    },
+    "timing_note": "remote server; no package download involved"
+  }
+}

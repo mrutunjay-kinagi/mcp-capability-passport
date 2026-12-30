@@ -1,0 +1,247 @@
+{
+  "schema_version": "0.2",
+  "generated_at": "2026-12-29T20:28:38Z",
+  "server": {
+    "name": "academy.ase/periodic-system",
+    "version": "2026.4.1",
+    "transport": "streamable-http",
+    "url": "https://ase.academy/mcp"
+  },
+  "summary": {
+    "tool_count": 4,
+    "by_effect": {
+      "read": 2,
+      "write": 0,
+      "destructive": 0,
+      "unknown": 2
+    },
+    "by_reach": {
+      "local": 0,
+      "external": 4,
+      "unknown": 0
+    },
+    "by_capability": {
+      "read": 0,
+      "write": 0,
+      "destructive": 0,
+      "external": 4,
+      "unknown": 0
+    },
+    "annotated_tools": 0,
+    "annotation_coverage": 0.0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "8e510d3e89912d1128a5d70193f2f671ff17763610aaf9145035e4b308eb85ca",
+  "tools": [
+    {
+      "name": "find_elements",
+      "description": "Find elements of the table by words in their name, problem or test, by role (dev, lead, plat, qa, ...), by group (security, verification, ...) or by row (task, change, system, organisation). Returns one line per element.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "group": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "row": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "tool name starts with 'find'"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: tool name starts with 'find'",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "718826893c8fd4a5bfce5e67be50a83d8da6cf48ce2a6dcf47374ccf05e62b5d"
+    },
+    {
+      "name": "get_element",
+      "description": "One element in full: problem, observable test with its clauses and evidence kinds, when it applies, when it adds work without helping, activities, relations, page link. By ID (ae-006), symbol (Sx) or name.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "ref"
+        ]
+      },
+      "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: tool name starts with 'get'",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "52b69e7ccd5e71cc9ce6cba5cad8032db0ac906d693221146b6e029072484bf5"
+    },
+    {
+      "name": "overview",
+      "description": "The Agentic Engineering Periodic System: what it is, how to read it (rows, columns, judging and reading rules), the roles. Call this first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {},
+      "effect": "unknown",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "no annotation and no reliable name or description signal"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: no annotation and no reliable name or description signal",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "33dd2124ba8c3f553f54b87bc632e977bee2bce5d3ebb4e5e518fd10b8eddb85"
+    },
+    {
+      "name": "repository_checklist",
+      "description": "What a repository can show for each test, clause by clause, what it cannot, and the judging rules. Use it to check the current project; read the files yourself. Optional: element IDs, a role or a group to narrow it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "maxItems": 60
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "group": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "annotations": {},
+      "effect": "unknown",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "no annotation and no reliable name or description signal"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: no annotation and no reliable name or description signal",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "9456e7c590908cf8163858dde98f0a71dbb15d7b056be75a59bde8f029546ebb"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "overview",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "overview",
+      "kind": "unknown_capability",
+      "detail": "could not classify effect from annotations, name or description"
+    },
+    {
+      "tool": "find_elements",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "get_element",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "repository_checklist",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "repository_checklist",
+      "kind": "unknown_capability",
+      "detail": "could not classify effect from annotations, name or description"
+    }
+  ],
+  "scan": {
+    "transport": "streamable-http",
+    "runner": null,
+    "download_time_separated": true,
+    "timings_ms": {
+      "initialize": 3860,
+      "tools_list": 18111,
+      "total": 21971
+    },
+    "timing_note": "remote server; no package download involved"
+  }
+}

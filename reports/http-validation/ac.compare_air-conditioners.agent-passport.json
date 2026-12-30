@@ -1,0 +1,3549 @@
+{
+  "schema_version": "0.2",
+  "generated_at": "2026-12-29T20:27:11Z",
+  "server": {
+    "name": "ac.compare/air-conditioners",
+    "version": "1.14.0",
+    "transport": "streamable-http",
+    "url": "https://compare.ac/api/mcp"
+  },
+  "summary": {
+    "tool_count": 43,
+    "by_effect": {
+      "read": 43,
+      "write": 0,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 0,
+      "external": 43,
+      "unknown": 0
+    },
+    "by_capability": {
+      "read": 0,
+      "write": 0,
+      "destructive": 0,
+      "external": 43,
+      "unknown": 0
+    },
+    "annotated_tools": 43,
+    "annotation_coverage": 1.0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "1148bde70fd2fffb11242a10443cc5dc756fbbbc330df9eaf00f25f2824f2bab",
+  "tools": [
+    {
+      "name": "btu_mini_split_sizing_calculator",
+      "description": "Estimates US cooling capacity, tonnage and layout from floor area, ceiling height, climate, room count and insulation. Returns up to three in-stock models. A mini-split covers the stated zone count. Window and portable ACs are examples for one equal-sized room only.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sqft": {
+            "type": "number",
+            "minimum": 100,
+            "maximum": 4000,
+            "description": "Total floor area in square feet."
+          },
+          "ceiling_ft": {
+            "type": "number",
+            "minimum": 7,
+            "maximum": 16,
+            "description": "Ceiling height in feet. Defaults to 8."
+          },
+          "climate": {
+            "type": "string",
+            "enum": [
+              "cold_north",
+              "mixed",
+              "hot_south"
+            ],
+            "description": "US climate zone. Defaults to mixed."
+          },
+          "room_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "description": "Number of rooms or zones to condition (1 to 4). Defaults to 1."
+          },
+          "insulation": {
+            "type": "string",
+            "enum": [
+              "poor",
+              "average",
+              "tight"
+            ],
+            "description": "Insulation grade. Defaults to average."
+          }
+        },
+        "required": [
+          "sqft"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Interactive BTU & Mini-Split Sizing Calculator",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "d6ac180ccf019bf4f8aa5fddfff73dad93d98ef8e4ccd71779201ffa916987c7"
+    },
+    {
+      "name": "calculate_btu_size",
+      "description": "Estimates mini-split capacity for one room from floor area, ceiling height, US climate and insulation. Returns in-stock single-zone systems in the target class, with a minimum operating temperature of -15\u00b0F or lower required for cold-climate heating.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "room_sq_ft": {
+            "type": "number",
+            "minimum": 100,
+            "maximum": 3500,
+            "description": "Room or zone floor area in square feet."
+          },
+          "ceiling_ft": {
+            "type": "number",
+            "minimum": 7,
+            "maximum": 16,
+            "description": "Ceiling height in feet (defaults to 8)."
+          },
+          "climate": {
+            "type": "string",
+            "enum": [
+              "cold_north",
+              "mixed",
+              "hot_south"
+            ],
+            "description": "US climate zone. Defaults to mixed."
+          },
+          "insulation": {
+            "type": "string",
+            "enum": [
+              "poor",
+              "average",
+              "tight"
+            ],
+            "description": "Insulation quality. Defaults to average."
+          },
+          "cold_climate_heat": {
+            "type": "boolean",
+            "description": "Require a minimum heating temperature of -15\u00b0F or lower. Always applied for the cold northern climate."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many matching mini-splits to return. Defaults to 6."
+          }
+        },
+        "required": [
+          "room_sq_ft"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Calculate mini-split BTU and cold-climate heat pump size",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "fee73a606cb7c17ecaa86493704d05073866653733e96b6fe38f99db3162f592"
+    },
+    {
+      "name": "calculate_central_ac_running_cost",
+      "description": "Calculates average running watts, kWh per hour, hourly cost, daily cost, peak 30-day monthly electricity bill, and 4-month cooling-season cost for a 1.5 to 5 ton central air conditioner by SEER2 rating and EIA 2026-27 US regional electricity rates. Use it for 'how much does it cost to run a 3 ton central AC?', 'how many watts does central air use?'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tons": {
+            "type": "number",
+            "minimum": 1.5,
+            "maximum": 5,
+            "description": "Central AC cooling capacity in tons (1.5 to 5, defaults to 3)."
+          },
+          "seer2": {
+            "type": "number",
+            "minimum": 8,
+            "maximum": 26,
+            "description": "Unit SEER2 efficiency rating (10 for old 20-year unit, 14.3 current standard, 16-18 high efficiency; defaults to 14.3)."
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "us",
+              "northeast",
+              "midwest",
+              "south",
+              "west"
+            ],
+            "description": "US Census region for EIA default electricity rate (defaults to 'us')."
+          },
+          "electricity_cents_kwh": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Optional custom electricity price in cents per kWh."
+          },
+          "hours_per_day": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 24,
+            "description": "Average compressor runtime hours per hot summer day (defaults to 8)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Calculate central AC electricity cost per hour and month",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "ca003b1f483850bacc4f9f1a0127ceafbee6e2823f2361ad3ef1a2d02da9f1d1"
+    },
+    {
+      "name": "calculate_dual_fuel_balance_point",
+      "description": "Calculates the exact economic switchover (balance point) outdoor temperature in degrees F and break-even COP for a dual-fuel hybrid heat pump paired with a natural gas, propane, or heating oil furnace using EIA 2026-27 regional fuel rates. Use it for 'what temperature should my dual-fuel heat pump switch to propane or gas?', 'hybrid heat pump balance point in the Northeast'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "backup_fuel": {
+            "type": "string",
+            "enum": [
+              "gas",
+              "propane",
+              "oil"
+            ],
+            "description": "Backup furnace fuel: gas, propane, or oil (defaults to propane)."
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "us",
+              "northeast",
+              "midwest",
+              "south",
+              "west"
+            ],
+            "description": "US Census region for EIA 2026-27 default rates (defaults to 'us')."
+          },
+          "electricity_cents_kwh": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Optional custom electricity rate in cents per kWh."
+          },
+          "fuel_dollars_per_unit": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 15,
+            "description": "Optional custom backup fuel price ($/therm for gas, $/gallon for propane or oil)."
+          },
+          "furnace_afue_pct": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 99,
+            "description": "Backup furnace AFUE efficiency percentage (defaults to 95 for gas/propane, 83 for oil)."
+          },
+          "cold_climate_heat_pump": {
+            "type": "boolean",
+            "description": "True for a cold-climate inverter heat pump (3.8 COP at 47F / 2.1 at 5F); false for a standard split heat pump (3.5 / 1.75). Defaults to true."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Calculate dual-fuel heat pump switchover temperature",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "b2920988c480fa20df262388cc753709fcbbe1d547a782c9776c9d29b97f472e"
+    },
+    {
+      "name": "calculate_hvac_duct_cfm_size",
+      "description": "Calculates recommended round and rectangular HVAC duct size, air velocity (FPM), and minimum return air filter grille area for 1.5 to 5 ton systems or custom CFM in rigid sheet metal or flex duct.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tons": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "Central AC or heat pump tonnage (400 CFM per ton; ignored when custom_cfm is provided)."
+          },
+          "custom_cfm": {
+            "type": "number",
+            "minimum": 25,
+            "maximum": 2600,
+            "description": "Target room branch or trunk airflow in CFM."
+          },
+          "material": {
+            "type": "string",
+            "enum": [
+              "sheet_metal",
+              "flex"
+            ],
+            "description": "Duct material: 'sheet_metal' (smooth galvanized steel, default) or 'flex' (stretched insulated flex duct)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Calculate HVAC duct size, CFM airflow, and return grille area",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "f8c40cb1d4b168d7a8be3149778beee99ee9b0120b40eb089bd27496e894cbff"
+    },
+    {
+      "name": "calculate_seer2_payback",
+      "description": "Calculates annual cooling kWh saved, annual electric bill savings, simple payback years, and 15-year net return when comparing a base SEER2 central AC or heat pump (such as 14.3 SEER2) against a higher-efficiency option (16 to 20 SEER2) using EIA electricity rates and climate cooling hours. Use it for 'is 18 SEER2 worth $2,500 more than 14.3 SEER2 in Florida?', 'how much does 16 SEER2 save per year?'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tons": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "Cooling capacity in tons (e.g. 2.5, 3, 4). Defaults to 3."
+          },
+          "climate": {
+            "type": "string",
+            "enum": [
+              "mild",
+              "moderate",
+              "hot",
+              "extreme"
+            ],
+            "description": "Cooling climate preset (mild ~600h, moderate ~1000h, hot ~1500h, extreme ~2100h). Defaults to moderate."
+          },
+          "cooling_hours": {
+            "type": "number",
+            "minimum": 100,
+            "maximum": 4000,
+            "description": "Optional custom equivalent full-load cooling hours per year (overrides climate preset)."
+          },
+          "electricity_cents_kwh": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Optional electricity rate in cents per kWh (defaults to US average 18.44 cents/kWh)."
+          },
+          "base_seer2": {
+            "type": "number",
+            "minimum": 8,
+            "maximum": 30,
+            "description": "Base quote SEER2 efficiency (defaults to 14.3)."
+          },
+          "upgrade_seer2": {
+            "type": "number",
+            "minimum": 8,
+            "maximum": 30,
+            "description": "Upgraded quote SEER2 efficiency (defaults to 18.0)."
+          },
+          "upfront_diff_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Extra upfront quote cost in US dollars after any rebate difference (defaults to 2500)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Calculate SEER2 cooling savings and payback years",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "cc83979b29471ed314859e3f30c04169aeab0dac0883096c9049e5924a22e250"
+    },
+    {
+      "name": "check_25c_tax_credit",
+      "description": "Checks Federal Section 25C heat pump tax credit rules (noting P.L. 119-21 ended federal 25C after Dec 31, 2025 for new installs while 2025 Form 5695 filings remain eligible), estimates active 2026/2027 state and HEEHRA heat pump rebates, and returns live CEE/ENERGY STAR rated heat pumps on compare.ac.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_cost_usd": {
+            "type": "number",
+            "minimum": 500,
+            "maximum": 50000,
+            "description": "Estimated installed project cost in USD (defaults to 5500)."
+          },
+          "install_timing": {
+            "type": "string",
+            "enum": [
+              "2026_2027",
+              "2025_or_earlier"
+            ],
+            "description": "When the heat pump was or will be placed in service. Defaults to 2026_2027."
+          },
+          "region": {
+            "type": "string",
+            "description": "The US state, by name or two-letter code, for example \"New York\" or \"NY\". Without one no state rebate is estimated."
+          },
+          "income_tier": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "moderate_income",
+              "low_income"
+            ],
+            "description": "Household income tier for state/HEEHRA rebates. Defaults to standard."
+          },
+          "seer2": {
+            "type": "number",
+            "minimum": 8,
+            "maximum": 45,
+            "description": "Optional unit SEER2 rating to check against efficiency thresholds."
+          },
+          "hspf2": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 20,
+            "description": "Optional unit HSPF2 rating to check against efficiency thresholds."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many high-efficiency heat pumps to return. Defaults to 6."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Check Section 25C heat pump credit and state rebates",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "f17ed77053c47e30d37d52a6b997a8dd5c6c4c6e8a0ef0446c9f89f76c89c996"
+    },
+    {
+      "name": "check_hvac_quote",
+      "description": "Checks a US contractor's quote for a furnace, central air conditioner, heat pump or mini split installation, or for a repair: where its price falls among thousands of finished jobs from public records, or for a repair among what up to 48 heating and cooling companies publish, how sure that is, what the equipment itself costs, what the quote leaves out, warnings (an ended tax credit, a deposit above the state's limit) and the questions to ask before signing. Says so when a quote can't be judged. Give it the numbers and lines read from the quote, never a name, an address or the contractor. One system per call.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job": {
+            "type": "string",
+            "enum": [
+              "furnace",
+              "ac",
+              "ac_furnace",
+              "heat_pump_ducted",
+              "dual_fuel",
+              "mini_split",
+              "mini_split_multi",
+              "mini_split_ducted",
+              "heat_pump_package",
+              "repair"
+            ],
+            "description": "What is installed, or repair: ac is a central air conditioner alone, ac_furnace both, heat_pump_ducted a whole-house heat pump on ducts, dual_fuel a heat pump with a furnace, mini_split one ductless indoor unit, mini_split_multi several, mini_split_ducted a mini split with ducts, heat_pump_package a one-piece outdoor or rooftop unit."
+          },
+          "repairs": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "string",
+              "enum": [
+                "flame_sensor",
+                "igniter",
+                "pressure_switch",
+                "limit_switch",
+                "gas_valve",
+                "board",
+                "inducer",
+                "blower_motor",
+                "heat_exchanger",
+                "transformer",
+                "capacitor",
+                "contactor",
+                "fan_motor",
+                "compressor",
+                "evaporator_coil",
+                "condenser_coil",
+                "leak",
+                "recharge",
+                "reversing_valve",
+                "defrost_board",
+                "drain",
+                "thermostat",
+                "visit",
+                "after_hours",
+                "tune_up"
+              ]
+            },
+            "description": "For job repair: everything the price pays for. fan_motor is the outdoor fan, leak repairing a refrigerant leak, visit the trip or diagnosis when it is charged, after_hours a night or weekend rate. Not for a ductless mini split's own parts."
+          },
+          "price_usd": {
+            "type": "number",
+            "minimum": 1,
+            "description": "The full price the contractor is paid, before rebates and tax credits. Add a rebate the quote took off back on."
+          },
+          "state": {
+            "type": "string",
+            "description": "The home's US state as a two-letter code, for example \"OH\"."
+          },
+          "tons": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 6,
+            "description": "Cooling size in tons: 12,000 BTU is 1 ton. Often in the model number (036 is 3 ton)."
+          },
+          "furnace_btu": {
+            "type": "number",
+            "minimum": 20000,
+            "maximum": 200000,
+            "description": "The furnace's input in BTU per hour."
+          },
+          "indoor_units": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Indoor units of a mini split."
+          },
+          "seer2": {
+            "type": "number",
+            "description": "Cooling efficiency, if stated."
+          },
+          "new_ducts": {
+            "type": "boolean",
+            "description": "True when all or most ducts are replaced in this price."
+          },
+          "equipment_price_usd": {
+            "type": "number",
+            "description": "The equipment's own price, if the quote splits it out."
+          },
+          "deposit_usd": {
+            "type": "number",
+            "description": "What is due before work starts."
+          },
+          "labor_warranty_years": {
+            "type": "number",
+            "description": "The contractor's labor warranty in years."
+          },
+          "counts_on_federal_tax_credit": {
+            "type": "boolean",
+            "description": "True when the quote subtracts or promises the federal 25C tax credit."
+          },
+          "price_only_good_today": {
+            "type": "boolean",
+            "description": "True when the price expires today or tomorrow."
+          },
+          "models": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "string"
+            },
+            "description": "Model numbers on the quote."
+          },
+          "lines": {
+            "type": "object",
+            "description": "What the quote says of each line a complete one states. Leave out a line it doesn't mention: that is how what is missing is found.",
+            "properties": {
+              "models": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "sizing": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "match": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "permit": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "removal": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "electrical": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "lines": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "drain": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "ducts": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "venting": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "gas": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "thermostat": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "cold": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "test": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "labor_warranty": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "fixed_price": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "schedule": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "payment": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              },
+              "license": {
+                "type": "string",
+                "enum": [
+                  "included",
+                  "extra",
+                  "excluded"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "job",
+          "price_usd"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Check a contractor's HVAC quote",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "cc17ddf03daef679aec82d5120322b61ee2e9114db47117ccd5a57f82ac6a959"
+    },
+    {
+      "name": "compare_furnace_afue_payback",
+      "description": "Compares winter natural gas bills, therms saved, payback years, and 18-year net return for an 80% AFUE gas furnace versus a 95% to 98% condensing furnace using EIA 2026-27 regional residential gas rates and optional gas utility rebates. Use it for 'is a 95% AFUE furnace worth $1,800 more than an 80% furnace in the Midwest?', 'how much gas does a 96% furnace save?'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string",
+            "enum": [
+              "us",
+              "northeast",
+              "midwest",
+              "south",
+              "west"
+            ],
+            "description": "US Census region for EIA 2026-27 default natural gas rate (defaults to 'us')."
+          },
+          "gas_dollars_per_therm": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 10,
+            "description": "Optional custom natural gas price in dollars per therm."
+          },
+          "winter_load_mmbtu": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 200,
+            "description": "Seasonal delivered heating load in millions of BTU (defaults to 60 MMBtu)."
+          },
+          "base_afue_pct": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 99,
+            "description": "Base furnace AFUE percentage (defaults to 80)."
+          },
+          "high_afue_pct": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 99,
+            "description": "Condensing furnace AFUE percentage (defaults to 95)."
+          },
+          "upfront_diff_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Extra upfront installed cost before rebates in US dollars (defaults to 1800)."
+          },
+          "rebate_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Utility or maker rebate available only on the higher-AFUE furnace in US dollars (defaults to 0)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare 80% vs 95% AFUE gas furnace savings and payback",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "915fdf892468a1cff00eb4064664aad22aeca3091b3c478634bb0fb28c3b3ce6"
+    },
+    {
+      "name": "compare_heat_pump_vs_electric_furnace",
+      "description": "Calculates annual winter electric heating bill savings (typically 55% to 64%), kWh reduction, and simple payback when upgrading an electric resistance furnace or baseboard heat (COP 1.0) to a central heat pump (HSPF2 7.5 to 9.5) using EIA 2026-27 regional electricity rates. Use it for 'how much does a heat pump save over an electric furnace?', 'heat pump vs electric heat payback'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string",
+            "enum": [
+              "us",
+              "northeast",
+              "midwest",
+              "south",
+              "west"
+            ],
+            "description": "US Census region for EIA 2026-27 default electricity rate (defaults to 'us')."
+          },
+          "electricity_cents_kwh": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Optional custom electricity rate in cents per kWh."
+          },
+          "heat_pump_hspf2": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 15,
+            "description": "Heat pump seasonal HSPF2 (defaults to 8.5)."
+          },
+          "winter_load_mmbtu": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 200,
+            "description": "Whole-winter heating load in MMBtu (defaults to 45)."
+          },
+          "upfront_premium_usd": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 25000,
+            "description": "Optional upfront installed price difference (heat pump minus electric furnace) for payback years."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare heat pump vs electric resistance furnace costs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "ca31149ff1555272f65b568d42d6ca83d1aefa84022f22f8619c084a1cc39d9a"
+    },
+    {
+      "name": "compare_heat_pump_vs_furnace",
+      "description": "Compares winter heating costs between a ducted electric heat pump and a natural gas furnace using EIA Winter Fuels Outlook 2026-27 regional residential electricity and gas rates (or the homeowner's own utility rates). Returns cost per million BTU, seasonal COP, break-even COP, estimated winter heating bill for each system, annual savings, and which option costs less to run. Use it for 'heat pump vs gas furnace running cost in the Midwest', 'is a heat pump cheaper than natural gas at 16 cents/kWh and $1.40/therm?'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string",
+            "enum": [
+              "us",
+              "northeast",
+              "midwest",
+              "south",
+              "west"
+            ],
+            "description": "US Census region for EIA 2026-27 default rates (defaults to 'us')."
+          },
+          "electricity_cents_kwh": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Optional custom electric rate in cents per kWh (overrides regional EIA default)."
+          },
+          "gas_dollars_per_therm": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 10,
+            "description": "Optional custom natural gas rate in dollars per therm (overrides regional EIA default)."
+          },
+          "furnace_afue_pct": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 99,
+            "description": "Gas furnace AFUE efficiency percentage (defaults to 95; use 80 for standard older gas furnaces)."
+          },
+          "heat_pump_hspf2": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 16,
+            "description": "Heat pump seasonal HSPF2 rating (defaults to 9.0; standard 7.5, ENERGY STAR 8.5, cold-climate 10.0)."
+          },
+          "winter_load_mmbtu": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 200,
+            "description": "Estimated seasonal delivered heating load in millions of BTU (defaults to 50 MMBtu for a typical US home)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare heat pump vs gas furnace winter operating costs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "f34d940ddced5920e62f912811df393b25ff6cd8dcda71e59de2450812231152"
+    },
+    {
+      "name": "compare_hvac_software",
+      "description": "Compares published month-to-month US pricing for HVAC field-service software (Jobber, Housecall Pro HVAC rates, QuoteIQ, ServiceM8, Kickserv) and solo invoicing apps (FreshBooks, Joist) by technician count, monthly jobs, field checklists, and QuickBooks Online sync, cheapest first. Use it for 'Jobber vs Housecall Pro cost', 'ServiceTitan alternatives pricing', 'cheapest HVAC dispatch software for 5 techs'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "people": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Number of people using the software in the office and field (defaults to 5)."
+          },
+          "jobs_per_month": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000,
+            "description": "Expected jobs per month (defaults to 150; matters for job-metered apps like ServiceM8)."
+          },
+          "needs_forms": {
+            "type": "boolean",
+            "description": "True if field checklists or mobile inspection forms are required (defaults to false)."
+          },
+          "needs_quickbooks": {
+            "type": "boolean",
+            "description": "True if native QuickBooks Online sync is required (defaults to false)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare HVAC contractor software pricing by team size",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "87c6b737ec45868a19ebfee67dc4ceda05f96ecddba3da03930c06c2dd63f0bd"
+    },
+    {
+      "name": "compare_mini_split_vs_central_ac",
+      "description": "Compares pro-installed ductless mini-split costs (1 to 4 zones) against real US permit medians for central AC with existing ductwork vs adding new ducts, plus annual and 10-year cooling electricity savings from eliminating 20% duct losses. Use it for 'mini split vs central AC cost', 'should I add ducts or install mini splits?'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "zones": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "description": "Number of rooms/zones to condition with ductless indoor heads (1 to 4, defaults to 2)."
+          },
+          "has_existing_ducts": {
+            "type": "boolean",
+            "description": "True if intact central ductwork already exists; false if adding new ducts would be required (defaults to false)."
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "us",
+              "northeast",
+              "midwest",
+              "south",
+              "west"
+            ],
+            "description": "US Census region for EIA electricity rate (defaults to 'us')."
+          },
+          "state": {
+            "type": "string",
+            "description": "Optional two-letter US state code or full state name for state-level central AC permit medians."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare ductless mini split vs central AC with or without ducts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "3698b4c640a71c30a3092e9c31843127ca9e5e262c37fe052fe29bc9efb8afe6"
+    },
+    {
+      "name": "compare_oil_or_propane_vs_heat_pump",
+      "description": "Compares annual winter heating cost, delivered $/MMBTU, and simple payback of an oil furnace ($5.26/gal EIA 2026-27 forecast) or propane furnace ($2.04 to $3.28/gal by US region) against a cold-climate heat pump. Use it for 'oil furnace vs heat pump cost', 'propane vs heat pump savings', 'should I switch from heating oil to a heat pump?'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "fuel": {
+            "type": "string",
+            "enum": [
+              "oil",
+              "propane"
+            ],
+            "description": "Existing delivered fuel ('oil' or 'propane'; defaults to 'oil')."
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "us",
+              "northeast",
+              "midwest",
+              "south",
+              "west"
+            ],
+            "description": "US Census region for EIA 2026-27 default rates (defaults to 'northeast' for oil, 'us' for propane)."
+          },
+          "annual_gallons": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 5000,
+            "description": "Annual gallons of oil or propane burned per winter (defaults to 700 for oil, 900 for propane)."
+          },
+          "furnace_afue": {
+            "type": "number",
+            "minimum": 60,
+            "maximum": 98,
+            "description": "Existing furnace AFUE percentage (defaults to 83 for oil, 80 for propane)."
+          },
+          "heat_pump_hspf2": {
+            "type": "number",
+            "minimum": 6,
+            "maximum": 13.5,
+            "description": "Replacement heat pump HSPF2 rating (defaults to 9.5)."
+          },
+          "fuel_price_per_gallon": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Optional custom oil or propane price in USD per gallon."
+          },
+          "electricity_cents_kwh": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Optional custom electricity price in cents per kWh."
+          },
+          "net_install_cost_usd": {
+            "type": "number",
+            "minimum": 1000,
+            "maximum": 50000,
+            "description": "Optional net installed heat pump cost after rebates for payback calculation."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare heating oil or propane furnace vs heat pump cost",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "62b1bf9e5dce2761113bd42b312011115853f310d9ad573fcc3cfe8da260609f"
+    },
+    {
+      "name": "compare_space_heater_vs_central_heat",
+      "description": "Compares running 1 to 4 plug-in space heaters while turning down the whole-house thermostat against keeping central gas furnace, heat pump, electric furnace, propane, or heating oil on at EIA 2026-27 regional rates.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string",
+            "enum": [
+              "us",
+              "northeast",
+              "midwest",
+              "south",
+              "west"
+            ],
+            "description": "US Census region for EIA Winter 2026-27 fuel and electricity rates (defaults to 'us')."
+          },
+          "central_system": {
+            "type": "string",
+            "enum": [
+              "gas_furnace",
+              "heat_pump",
+              "electric_furnace",
+              "propane_furnace",
+              "oil_furnace"
+            ],
+            "description": "Existing whole-house central heating system (defaults to 'gas_furnace')."
+          },
+          "heater_count": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "Number of plug-in space heaters running simultaneously (defaults to 1)."
+          },
+          "watts_per_heater": {
+            "type": "number",
+            "minimum": 400,
+            "maximum": 1500,
+            "description": "Wattage per space heater (750 for low, 1500 for high; defaults to 1500)."
+          },
+          "hours_per_day": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 24,
+            "description": "Hours per day the space heater(s) run (defaults to 8)."
+          },
+          "setback_degrees_f": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 18,
+            "description": "Degrees Fahrenheit the central thermostat is turned down while space heaters run (defaults to 6)."
+          },
+          "electricity_cents_kwh": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 60,
+            "description": "Optional custom electricity price in cents/kWh."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare space heater vs central heat break-even cost",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "3c4d09b3a689d827d8183c6931df28b88a58d1fb5aaf6f9576b814c7ced7e6ef"
+    },
+    {
+      "name": "decide_repair_or_replace_hvac",
+      "description": "Compares a repair with a complete replacement in the US. For mini splits use the owner\u2019s repair cost after warranty, the system age and either a full installed quote or recorded installed prices. If the range changes the answer, request a local quote. A fault code alone cannot diagnose the part. Central AC, furnace and ducted central heat pump results use replacement benchmarks, refrigerant, parts warranty and the 5,000 rule.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "type": "string",
+            "enum": [
+              "furnace",
+              "ac",
+              "heat_pump",
+              "ac_furnace",
+              "mini_split",
+              "mini_split_multi",
+              "mini_split_ducted"
+            ],
+            "description": "Use mini_split for one ductless indoor unit, mini_split_multi for multiple indoor units on one outdoor unit and mini_split_ducted for a ducted mini split. Use heat_pump for a central ducted heat pump."
+          },
+          "age_years": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 40,
+            "description": "Age of the current unit in years."
+          },
+          "repair_cost_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Repair cost in US dollars. For mini splits include the visit, parts and labor after warranty."
+          },
+          "installed_replacement_usd": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Mini splits only. Full installed replacement total for the same rooms, including labor and removal. Omit for a benchmark. Never pass an equipment price."
+          },
+          "state": {
+            "type": "string",
+            "description": "Optional US state code or name (e.g. 'OH', 'Texas') to adjust replacement benchmarks to that state."
+          },
+          "refrigerant": {
+            "type": "string",
+            "enum": [
+              "r22",
+              "r410a",
+              "r454b_r32",
+              "unsure"
+            ],
+            "description": "Refrigerant in an AC or heat pump (optional, defaults to unsure)."
+          },
+          "under_parts_warranty": {
+            "type": "boolean",
+            "description": "Whether the unit is still covered by the manufacturer's active parts warranty."
+          }
+        },
+        "required": [
+          "system",
+          "age_years",
+          "repair_cost_usd"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Decide whether to repair or replace an HVAC system",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "8a13c88bd528f3fe31ca8550ec56e0891c1513f44c65f8627de72ff917e7e048"
+    },
+    {
+      "name": "decode_hvac_serial_number",
+      "description": "Reads the year and the month or week a furnace, air conditioner, heat pump, mini split, boiler or water heater was made from its serial number, for some 60 US brands and their older number formats, with its age, what is likely still under warranty, and whether a repair still makes sense. When a code repeats every 10 or 20 years it returns every year it can be. Use it for 'how old is my Goodman furnace?', 'Rheem water heater age by serial number', 'how old is my Bradford White?', 'Heil serial number age', 'is my Trane AC still under warranty?'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "brand": {
+            "type": "string",
+            "enum": [
+              "carrier",
+              "bryant",
+              "payne",
+              "goodman",
+              "amana",
+              "daikin",
+              "janitrol",
+              "trane",
+              "american-standard",
+              "lennox",
+              "armstrong-air",
+              "airease",
+              "concord",
+              "ducane",
+              "rheem",
+              "ruud",
+              "weatherking",
+              "york",
+              "coleman",
+              "luxaire",
+              "champion",
+              "evcon",
+              "guardian",
+              "heil",
+              "tempstar",
+              "comfortmaker",
+              "arcoaire",
+              "keeprite",
+              "airquest",
+              "day-night",
+              "nordyne",
+              "frigidaire",
+              "maytag",
+              "intertherm",
+              "miller",
+              "westinghouse",
+              "tappan",
+              "gibson",
+              "kelvinator",
+              "broan",
+              "mitsubishi",
+              "lg",
+              "fujitsu",
+              "weil-mclain",
+              "burnham",
+              "peerless",
+              "utica",
+              "dunkirk",
+              "lochinvar",
+              "rheem-water-heater",
+              "bradford-white-water-heater",
+              "a-o-smith-water-heater",
+              "state-water-heater",
+              "whirlpool-water-heater",
+              "ge-water-heater",
+              "kenmore-water-heater",
+              "american-water-heater",
+              "reliance-water-heater",
+              "ruud-water-heater",
+              "richmond-water-heater",
+              "rinnai-water-heater",
+              "navien-water-heater",
+              "noritz-water-heater",
+              "takagi-water-heater"
+            ],
+            "description": "The brand on the label. A water heater's brand ends in '-water-heater' (for example 'rheem-water-heater'), since Rheem, Ruud and others write another code on their furnaces and air conditioners."
+          },
+          "serial_number": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 32,
+            "description": "The whole serial number (S/N) as it stands on the label, dashes and dots included, not the model number (M/N). For example '4006A17330' on a Carrier or '1209D01234' on a Rheem water heater."
+          }
+        },
+        "required": [
+          "brand",
+          "serial_number"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Read a unit's age from its serial number",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "dc6b17930b1cfc5f398e2b4e274934b29f6d3ba5046bce37e156036f4b528f59"
+    },
+    {
+      "name": "estimate_hvac_breaker_and_wire_size",
+      "description": "Estimates NEC Article 440 breaker size (MOP), copper wire gauge (MCA), and disconnect rating for 1.5 to 5 ton central ACs, 9k to 36k BTU mini splits, 5 to 20 kW heat strips, or exact nameplate MCA/MOP values.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "preset_id": {
+            "type": "string",
+            "enum": [
+              "central_1_5_ton",
+              "central_2_ton",
+              "central_2_5_ton",
+              "central_3_ton",
+              "central_3_5_ton",
+              "central_4_ton",
+              "central_5_ton",
+              "mini_split_9k_115v",
+              "mini_split_12k_230v",
+              "mini_split_18k_230v",
+              "mini_split_24k_230v",
+              "mini_split_36k_230v",
+              "heat_strip_5kw",
+              "heat_strip_10kw",
+              "heat_strip_15kw",
+              "heat_strip_20kw"
+            ],
+            "description": "Equipment preset ID (optional when nameplate mca_amps and mop_amps are provided)."
+          },
+          "mca_amps": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 120,
+            "description": "Outdoor nameplate Minimum Circuit Ampacity (MCA) in amps."
+          },
+          "mop_amps": {
+            "type": "number",
+            "minimum": 15,
+            "maximum": 150,
+            "description": "Outdoor nameplate Maximum Overcurrent Protection (MOP) in amps."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Estimate HVAC breaker size and copper wire gauge",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "fdd4db5d51cab0b934d9edc0a886e029d1ddf2060513661ebf15348ad543855d"
+    },
+    {
+      "name": "estimate_hvac_cost",
+      "description": "Estimates what a US homeowner pays to replace a furnace, a central air conditioner, both, a heat pump or a mini split, installed and before rebates, from thousands of finished jobs on building permits and a state program: the middle half of the prices, the middle one, how sure that is and which jobs are behind it, moved to the size and the state. For somebody with no quote yet; use check_hvac_quote once there is one.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job": {
+            "type": "string",
+            "enum": [
+              "furnace",
+              "ac",
+              "ac_furnace",
+              "heat_pump_ducted",
+              "dual_fuel",
+              "mini_split",
+              "mini_split_multi",
+              "mini_split_ducted",
+              "heat_pump_package"
+            ],
+            "description": "What is replaced: ac is a central air conditioner alone, ac_furnace both, heat_pump_ducted a whole-house heat pump on ducts, dual_fuel a heat pump with a furnace, mini_split one ductless indoor unit, mini_split_multi several, mini_split_ducted a mini split with ducts, heat_pump_package a one-piece outdoor or rooftop unit."
+          },
+          "state": {
+            "type": "string",
+            "description": "The home's US state as a two-letter code, for example \"OH\"."
+          },
+          "tons": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 6,
+            "description": "Cooling size in tons, if known: 12,000 BTU is 1 ton."
+          },
+          "house_square_feet": {
+            "type": "number",
+            "minimum": 400,
+            "maximum": 3400,
+            "description": "Size of the house, when the tons aren't known: one ton is taken for every 600 square feet."
+          },
+          "new_ducts": {
+            "type": "boolean",
+            "description": "True when all or most ducts are replaced too."
+          }
+        },
+        "required": [
+          "job"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "What replacing an HVAC system costs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "9ed78f895f4bc2eb8857b0417f92f42d3a64979afc5dee6acef3632f6f122d15"
+    },
+    {
+      "name": "estimate_hvac_repair_cost",
+      "description": "Gives the usual US price of one furnace, central air conditioner or heat pump repair, part and work together, or of a service call or tune-up, from what heating and cooling companies publish on their own websites: the range, how many companies are behind it, what moves the price, whether the maker's warranty may still pay for the part, whether seven home warranty contracts cover it, what to ask, and what a new machine costs instead. Pass the price a contractor named to hear whether it is low, usual or high.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "repair": {
+            "type": "string",
+            "enum": [
+              "flame_sensor",
+              "igniter",
+              "pressure_switch",
+              "limit_switch",
+              "gas_valve",
+              "board",
+              "inducer",
+              "blower_motor",
+              "heat_exchanger",
+              "transformer",
+              "capacitor",
+              "contactor",
+              "fan_motor",
+              "compressor",
+              "evaporator_coil",
+              "condenser_coil",
+              "leak",
+              "recharge",
+              "reversing_valve",
+              "defrost_board",
+              "drain",
+              "thermostat",
+              "visit",
+              "after_hours",
+              "tune_up",
+              "hourly"
+            ],
+            "description": "The part or the job: board is the furnace control board, inducer the draft inducer motor, fan_motor the outdoor fan, recharge adding refrigerant, leak repairing a refrigerant leak, drain a clogged condensate drain, visit a service call, after_hours a night or weekend visit, hourly the rate for an hour."
+          },
+          "price_usd": {
+            "type": "number",
+            "minimum": 1,
+            "description": "The price a contractor named, if there is one."
+          },
+          "state": {
+            "type": "string",
+            "description": "The home's US state as a two-letter code, for the price of a new machine there."
+          }
+        },
+        "required": [
+          "repair"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "What a furnace or AC repair costs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "d96fbc34dc651aa92f84d7de77546642abd95c742feb6d8cb28e5dd521d6a4dd"
+    },
+    {
+      "name": "explain_hvac_error_code",
+      "description": "Explains the blinking light or error code of a gas furnace, boiler, oil burner (Beckett, Carlin, Honeywell), central heat pump or central air conditioner, mini split, dehumidifier, portable or window air conditioner, PTAC, RV air conditioner, pellet stove, diesel or kerosene heater, electric fireplace, space heater, humidifier, thermostat, geothermal heat pump, gas garage heater, water heater (with or without a tank) or generator from the makers' own manuals: what the unit reports, what is safe to check first, when to avoid a reset and what a service call or repair usually costs for covered thermostat, furnace, heat pump and mini split codes. The same code means different things on different models, so pass the make and model number when known.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "equipment": {
+            "type": "string",
+            "enum": [
+              "furnace",
+              "mini_split",
+              "heat_pump",
+              "rv_ac",
+              "dehumidifier",
+              "portable_air_conditioner",
+              "window_air_conditioner",
+              "ptac",
+              "pellet_stove",
+              "diesel_heater",
+              "forced_air_heater",
+              "electric_fireplace",
+              "space_heater",
+              "humidifier",
+              "thermostat",
+              "boiler",
+              "oil_burner",
+              "geothermal_heat_pump",
+              "tankless_water_heater",
+              "water_heater",
+              "garage_heater",
+              "generator"
+            ],
+            "description": "The kind of machine showing the code. heat_pump is a central system with ducts, its air conditioner twins included."
+          },
+          "make": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The brand on the machine, for example \"Goodman\", \"MRCOOL\", \"Midea\", \"Dometic\" or \"VEVOR\"."
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The code as it looks: \"4 flashes\", \"33\", \"EE3\", \"EL 01\", \"P2\", \"E1\", \"E-08\", \"FF\"."
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The model number on the label, for example \"GMVC960803BN\" or \"MSZ-FS12NA\", if known."
+          }
+        },
+        "required": [
+          "equipment",
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "What a heating or cooling error code means",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "d8ccbd13d7a860464fe360997c01ae264a50ee9b7dc836e2c8d728b5dbc5be41"
+    },
+    {
+      "name": "find_air_conditioners",
+      "description": "US air conditioners and heat pumps in stock at a tracked store today, cheapest first: window units, portables, through-the-wall units and mini splits. Filter by type, by the room they must cool (only units sized for it), by whether they must also heat, by budget, by BTU or by cooling watts. Models with a verified draw include a running cost example and calculator link. Each row gives the model and its model number, its type, cooling and heating capacity, the lowest current price with the store and the date it was read, whether that price is its lowest since compare.ac began tracking it, indoor noise, efficiency (CEER or SEER2), supply voltage, how it installs, whether it fits the room, and its compare.ac page, which lists every store. Use it for 'best air conditioner for a 400 sq ft room', 'cheapest window AC that heats', 'mini split under $1,000', 'quiet portable AC'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "window",
+              "portable",
+              "mini_split",
+              "through_the_wall",
+              "any"
+            ],
+            "description": "window, portable, mini_split, through_the_wall (sleeve units and PTACs), or any. Defaults to any."
+          },
+          "room_sq_ft": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 3000,
+            "description": "The room to cool, in square feet: keeps only units sized for it (ENERGY STAR's chart, the same rule as compare.ac's pages)."
+          },
+          "must_heat": {
+            "type": "boolean",
+            "description": "Keep only units that also heat (heat pump or electric heat)."
+          },
+          "max_price_usd": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Highest current price in US dollars including shipping when quoted."
+          },
+          "min_btu": {
+            "type": "integer",
+            "minimum": 1000,
+            "description": "Lowest cooling capacity, BTU per hour."
+          },
+          "max_btu": {
+            "type": "integer",
+            "minimum": 1000,
+            "description": "Highest cooling capacity, BTU per hour."
+          },
+          "max_cooling_watts": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Maximum listed or EER2-derived cooling draw in watts. Excludes unknown draws. Does not check startup or circuit requirements."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many units to return. Defaults to 8."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find air conditioners you can buy now",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "4914e50cc0129bcccb08be26ba8bd92434fdd7ada3a449bb0befff2f4466df16"
+    },
+    {
+      "name": "find_air_purifiers",
+      "description": "Finds US air purifiers in stock at a tracked store today, cheapest first, with the filter each listing states (True HEPA, HEPA, HEPA-type or none), the room size its maker claims, activated carbon for odors and smoke, whether it has an ionizer or UV light (which can make ozone, so the EPA says to check for a CARB listing), app control, its current price with the store and date, its lowest tracked price, and its own compare.ac page, which lists every store. Filter by filter type, by the room it must cover (HEPA models whose listing claims at least that room), by carbon, by no ionizer or UV, and by budget. Use it when someone asks which air purifier to buy, for example 'best air purifier for a bedroom', 'HEPA air purifier for allergies', 'air purifier for smoke or pet odor', 'air purifier for a 500 sq ft room', 'air purifier without ozone'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string",
+            "enum": [
+              "true_hepa",
+              "hepa",
+              "any"
+            ],
+            "description": "true_hepa (listing says True HEPA), hepa (True HEPA or HEPA), or any. Defaults to any."
+          },
+          "room_sq_ft": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 5000,
+            "description": "The room to clean, in square feet: keeps HEPA models whose listing claims at least this room. Room claims are the maker's own and not tested alike."
+          },
+          "carbon": {
+            "type": "boolean",
+            "description": "Only models whose listing names an activated carbon filter (odors, smoke, gases)."
+          },
+          "no_ozone_risk": {
+            "type": "boolean",
+            "description": "Leave out models with an ionizer, plasma or UV light."
+          },
+          "max_price_usd": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Highest current price in US dollars including shipping when quoted."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many purifiers to return. Defaults to 8."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find air purifiers you can buy now",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "d46261f54910801d4278762b39fc7587a0f838da91a781e87c9ffb49685ff301"
+    },
+    {
+      "name": "find_australian_portable_air_conditioners",
+      "description": "Compares 12 refrigerated portable air conditioners sold in Australia (De'Longhi, Dimplex and Midea, 230 V) on their makers' own figures: cooling in kW, the room each suits, rated power and cost an hour at A$0.33 per kWh, noise, width and weight, with a pick for each need. Use it for 'best portable air conditioner in Australia', 'portable aircon for a 20 square metre bedroom in Sydney', 'portable that cools and heats', or 'cheapest portable AC to run per hour in Australia'. Prices are not included: the page the answer links has each model's store.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "room_m2": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 60,
+            "description": "The room to cool, in square metres: keeps the models that suit a room that size."
+          },
+          "must_heat": {
+            "type": "boolean",
+            "description": "Keep only models that also heat."
+          },
+          "max_width_mm": {
+            "type": "integer",
+            "minimum": 200,
+            "maximum": 600,
+            "description": "The widest unit that fits, in millimetres."
+          },
+          "brand": {
+            "type": "string",
+            "enum": [
+              "De'Longhi",
+              "Dimplex",
+              "Midea"
+            ],
+            "description": "One maker only."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare portable air conditioners sold in Australia",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "f27b7eb01d8b30fdc2038f0d962822eba3552ec638a071cdab35b5c30ca5bdfe"
+    },
+    {
+      "name": "find_central_heat_pumps",
+      "description": "Finds whole-house ducted central heat pump systems (MRCOOL VersaPro, MRCOOL Hyper Heat, MRCOOL Universal, Senville, Friedrich Breeze) by tonnage (1.5 to 5 ton), cold-climate 5F heating capacity, homeowner self-install warranty eligibility, line set length, and electric backup heat kit, returning live daily prices and ENERGY STAR AHRI ratings on compare.ac.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tons": {
+            "type": "number",
+            "enum": [
+              1.5,
+              2,
+              2.5,
+              3,
+              4,
+              5
+            ],
+            "description": "System cooling tonnage (1.5, 2, 2.5, 3, 4, or 5 ton). Omit to compare the best buys across every available size."
+          },
+          "cold_climate": {
+            "type": "boolean",
+            "description": "True to require at least 85% of rated heating capacity at 5F on ENERGY STAR's certified ducted list."
+          },
+          "self_install": {
+            "type": "boolean",
+            "description": "True when the homeowner plans to do the installation and needs a maker warranty that allows it with a pre-charged line set."
+          },
+          "line_set_ft": {
+            "type": "integer",
+            "enum": [
+              0,
+              15,
+              25,
+              35,
+              50
+            ],
+            "description": "Pre-charged or standard line set length in feet (0 for none; defaults to 25 when tons is set)."
+          },
+          "backup_heat_kw": {
+            "type": "integer",
+            "enum": [
+              0,
+              5,
+              8,
+              10,
+              15,
+              20
+            ],
+            "description": "Optional electric backup heat strip size in kW (0 for none; defaults to 0)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find whole-house central heat pump systems and live prices",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "822d72f77be7092837099bfc265ba3eaefe66c881fa80a81fdd44531d2dd523f"
+    },
+    {
+      "name": "find_dehumidifiers",
+      "description": "Finds US dehumidifiers in stock at a tracked store today, cheapest first, with the pints a day each removes (ENERGY STAR's DOE test figure where the model is certified, else the listing's, and which one it is), its efficiency in liters per kWh, ENERGY STAR and Most Efficient status, a built-in pump or hose drain, low-temperature operation, its current price with the store and date, its lowest tracked price, and its own compare.ac page, which lists every store. Use central for a verified central HVAC duct connection or local for a separate crawl space or basement. These scopes sort and filter by checkout.total_usd with verified discounts and quoted delivery. Show the code and store with a discounted price. Filter by pints a day, by room and basement or crawl space and whole-home units, by ENERGY STAR, by a pump and by budget. Use it when someone asks which dehumidifier to buy, for example 'best dehumidifier for a basement', '50 pint dehumidifier with a pump', 'dehumidifier for a crawl space', 'energy efficient dehumidifier'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "home",
+              "whole_home",
+              "central",
+              "local",
+              "any"
+            ],
+            "description": "home for room and basement units, whole_home for the broad crawl space and whole-home category, central for confirmed HVAC connections, local for separate units, or any. Central and local use pint ratings at 80\u00b0F and 60% humidity. Defaults to any."
+          },
+          "main_duct_inches": {
+            "type": "integer",
+            "enum": [
+              8,
+              10
+            ],
+            "description": "Main air duct diameter, implies central HVAC. Excludes fresh air ports."
+          },
+          "supply_duct_inches": {
+            "type": "integer",
+            "enum": [
+              6,
+              8,
+              10
+            ],
+            "description": "Supply duct for a separate space, implies local. Do not combine with main_duct_inches."
+          },
+          "min_pints": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Fewest pints a day it must remove."
+          },
+          "max_pints": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Most pints a day."
+          },
+          "energy_star": {
+            "type": "boolean",
+            "description": "Only ENERGY STAR certified models."
+          },
+          "pump": {
+            "type": "boolean",
+            "description": "Only models with a built-in pump."
+          },
+          "max_price_usd": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Highest current price in US dollars including shipping when quoted."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many dehumidifiers to return. Defaults to 8."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find dehumidifiers you can buy now",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "2a6b3d4f1a58982831a476ddf451a4b578bc164b49c44aad7595a8936f5aaae9"
+    },
+    {
+      "name": "find_heat_pump_rebates",
+      "description": "Lists the 2026/2027 rebates US states, utilities and a number of cities and counties pay towards a heat pump or mini split: who pays, how much, for which equipment and income, until when, how to claim, and whether the homeowner may install it or a contractor has to, each read from the program's own page on the date given. With self_install it returns only programs that may pay on a mini split you install yourself, in their own words, and what is left to pay after the rebate on DIY kits in stock today. Also lists the rebates heating and cooling makers such as Lennox, Carrier, Trane and Daikin pay themselves now or from an announced day, with the dates to buy, install and claim, states whether the federal HEAR and HOMES rebates are open there, which public loans there are for one, any state tax credit or days without sales tax, what the state's utilities pay back on a heat pump, gas or electric water heater, and which of its power companies pay for a new central air conditioner that only cools.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "The US state, by name or two-letter code, for example \"Colorado\" or \"CO\"."
+          },
+          "utility": {
+            "type": "string",
+            "description": "Optional: who sends the electric bill, for example \"Xcel Energy\". Utilities pay their own customers only. Without a match the state's other programs are returned."
+          },
+          "self_install": {
+            "type": "boolean",
+            "description": "True when the homeowner wants to install the mini split themselves (a DIY kit such as MRCOOL DIY)."
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find heat pump and mini split rebates by state or utility",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "f176858b6e1fa3c1d89630c9069b25680febd38b0012419b5d1b7edbd2c4e62e"
+    },
+    {
+      "name": "find_home_safety_monitors",
+      "description": "Finds live in-stock US carbon monoxide alarms, smoke-and-CO combos, digital and Wi-Fi thermometer-hygrometers, and HVAC/basement water leak alarms from tracked stores, sorted by lowest cost per unit. Use it when someone runs a gas furnace, wood or pellet stove, kerosene or diesel heater, or backup generator and needs a CO alarm, or needs a hygrometer or condensate pan water leak detector for a crawl space, basement, dehumidifier or furnace humidifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "co_alarm",
+              "smoke_co",
+              "hygrometer",
+              "water_leak",
+              "any"
+            ],
+            "description": "co_alarm (standalone CO detector), smoke_co (smoke + CO combo), hygrometer (temperature/humidity sensor), water_leak (water leak alarm), or any."
+          },
+          "smart": {
+            "type": "boolean",
+            "description": "Only Wi-Fi / app-connected models."
+          },
+          "single_unit_only": {
+            "type": "boolean",
+            "description": "Only single-unit listings (exclude multi-packs)."
+          },
+          "max_price_usd": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Highest total pack price, in US dollars."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many items to return. Defaults to 8."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find carbon monoxide alarms, hygrometers and water leak alarms",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "07b629096030b0de1e1e634294f066243abdf977a9ae2e94694509ab34f6320c"
+    },
+    {
+      "name": "find_humidifiers",
+      "description": "Finds US humidifiers in stock at a tracked store today, cheapest first: plug-in room and console humidifiers and furnace humidifiers. Each row gives its type (evaporative wick, ultrasonic cool mist, warm mist, and whether the EPA says that type spreads the minerals in tap water as white dust), the area its maker claims, tank size, whether you can set the humidity, its current price with the store and date, its lowest tracked price, and its own compare.ac page, which lists every store. Filter by type, by plug-in or furnace, by the room it must cover, by a humidity setting and by budget. Use it when someone asks which humidifier to buy, for example 'best humidifier for a bedroom', 'humidifier for a baby's room', 'humidifier that won't leave white dust', 'warm mist or cool mist humidifier', 'whole house humidifier'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "evaporative",
+              "ultrasonic",
+              "warm_mist",
+              "any"
+            ],
+            "description": "evaporative (wick), ultrasonic (cool mist), warm_mist (boils the water), or any. Defaults to any."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "plug_in",
+              "furnace",
+              "any"
+            ],
+            "description": "plug_in (room and console units), furnace (installed on a forced-air furnace's ducts), or any. Defaults to plug_in."
+          },
+          "room_sq_ft": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 6000,
+            "description": "The area to humidify, in square feet: keeps models whose listing claims at least this area (the maker's own claim)."
+          },
+          "set_humidity": {
+            "type": "boolean",
+            "description": "Only models whose listing says you can set the humidity (a humidistat)."
+          },
+          "max_price_usd": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Highest current price in US dollars including shipping when quoted."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many humidifiers to return. Defaults to 8."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find humidifiers you can buy now",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "5062a282d7bd040363e24245cf59b49dbad64a2580b6a7073ff51d26ce871c96"
+    },
+    {
+      "name": "find_replacement_filter",
+      "description": "Finds in-stock OEM replacement HEPA air purifier filters, humidifier water panels or wicks, crawl-space/whole-house dehumidifier MERV filters (Santa Fe, AprilAire, AlorAir, Ultra-Aire, Quest, Honeywell), and whole-house furnace/central HVAC air filters by brand, model, nominal duct size, MERV rating, or part number (e.g. 'Levoit Core 300', 'Aprilaire 35', 'Santa Fe Compact70', '16x25x1 MERV 11', '20x25x4'), returning live store prices and canonical compare.ac fitment pages.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Brand, purifier/humidifier/dehumidifier model, furnace filter size (e.g. '16x25x1', '20x25x4 MERV 11'), or part number."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "any",
+              "air_purifier",
+              "humidifier",
+              "dehumidifier",
+              "furnace"
+            ],
+            "description": "Filter category. Defaults to any."
+          },
+          "max_price_usd": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Highest current price in US dollars including shipping when quoted."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many filters to return. Defaults to 8."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find exact OEM air purifier, humidifier, dehumidifier, and furnace replacement filters",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "d8d171c39d9a2d35f196a8bfadd1aa1bfe2a086ec1349e08856ef40fd90b1f53"
+    },
+    {
+      "name": "find_space_heaters",
+      "description": "Finds US electric space heaters in stock at a tracked store today, cheapest first, with each one's wattage, voltage, type (ceramic, fan, oil-filled radiator, infrared, convection), stated safety features (tip-over and overheat shutoff, thermostat, UL or ETL listing), its current price with the store and date, its lowest tracked price, and its own compare.ac page, which lists every store. Filter by type, by budget, by 120, 208 or 240 volts, by garage or workshop heaters and by a required safety shutoff. Use it when someone asks which space heater to buy, for example 'best space heater for a bedroom', 'safest space heater', 'best space heater under $50', 'oil-filled radiator heater', '240V garage heater'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ceramic",
+              "fan",
+              "radiator",
+              "infrared",
+              "convection",
+              "any"
+            ],
+            "description": "ceramic, fan, radiator (oil-filled), infrared, convection, or any."
+          },
+          "max_price_usd": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Highest current price in US dollars including shipping when quoted."
+          },
+          "volts": {
+            "type": "integer",
+            "enum": [
+              120,
+              208,
+              240
+            ],
+            "description": "Only heaters for this supply. A dual-rated heater uses its lower wattage at 208 V."
+          },
+          "garage": {
+            "type": "boolean",
+            "description": "Only workshop heaters with manufacturer-verified voltage and wattage."
+          },
+          "tip_over_shutoff": {
+            "type": "boolean",
+            "description": "Only heaters whose listing states a tip-over shut-off."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many heaters to return. Defaults to 8."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find space heaters you can buy now",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "1962eabaabb53734ae3783cbfbd351ab4cef52e7ebe5888d9daa23a6747e7d3f"
+    },
+    {
+      "name": "find_vevor_diesel_heaters",
+      "description": "Compares all 38 VEVOR US diesel air heaters by DOE-calculated real heat output (debunking 8 kW listing titles: actual output is 3.1 to 4.3 kW from listed fuel burn), 8-hour night diesel burn, tank runtime, 120 V household outlet adapter, built-in carbon monoxide alarm, live VEVOR US prices, and UK OPSS safety-notice status (XMZ-D1, XMZ-D2).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "use_case": {
+            "type": "string",
+            "enum": [
+              "garage",
+              "van",
+              "tent",
+              "off_grid",
+              "all"
+            ],
+            "description": "Where the diesel heater will be used: garage/workshop, van/camper kit, portable tent/ice shelter, off-grid built-in power, or all models."
+          },
+          "require_outlet": {
+            "type": "boolean",
+            "description": "True to require a 120 V household wall-outlet adapter in the box."
+          },
+          "require_co_alarm": {
+            "type": "boolean",
+            "description": "True to require a built-in carbon monoxide alarm."
+          },
+          "body": {
+            "type": "string",
+            "enum": [
+              "box",
+              "kit"
+            ],
+            "description": "Filter by form factor: 'box' (all-in-one portable case) or 'kit' (separate tank to build in)."
+          },
+          "model_query": {
+            "type": "string",
+            "description": "Optional VEVOR model number or item SKU to look up (e.g. 'ZM8006', 'XMZ-TB20', 'XMZ-D1', 'XMZ-D2')."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Maximum number of heaters to return (default 5)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare VEVOR diesel air heaters by real heat output, safety, and price",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "5c085d1469ceb0c5839d14b8361e3b84ddb8da12b4d034b1946614939f0c2dc1"
+    },
+    {
+      "name": "find_winter_deals",
+      "description": "Finds live US clearance markdowns and verified checkout promo codes across space heaters, propane and garage heaters, air purifiers, humidifiers, dehumidifiers, smart thermostats and AC controllers, and OEM replacement filters, sorted by deepest verified discount. Use it for after-Christmas clearance, year-end appliance deals, gift-card budget shopping (e.g. under $50, $100, or $200), and active store promo codes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "any",
+              "space_heater",
+              "fuel_heater",
+              "air_purifier",
+              "humidifier",
+              "dehumidifier",
+              "smart_climate",
+              "replacement_filter"
+            ],
+            "description": "Optional category filter. Defaults to any. smart_climate is smart thermostats, controllers that run an air conditioner by its remote, humidity monitors and leak detectors."
+          },
+          "max_price_usd": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Optional gift-card or budget cap in US dollars (e.g. 50, 100, 200, 500)."
+          },
+          "min_pct_off": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90,
+            "description": "Optional minimum percentage off regular store price."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many deals to return. Defaults to 8."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find live winter clearance deals, gift-card picks, and verified store promo codes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "b3df1a38b984004d44c07a6627a1a195398e08411742ef86b49886f8965da861"
+    },
+    {
+      "name": "get_air_conditioner",
+      "description": "Everything compare.ac holds on one US air conditioner, mini split or heat pump, found by its model number (e.g. \"LW1022RD\", \"DIY-12-HP-WM-115C25\") or its name (e.g. \"Midea U-Shaped 8,000 BTU\", \"Senville LETO 12,000\"): its current price at every tracked store with the date each was read, its lowest price since tracking began and whether today's price is at that low, cooling and heating capacity, efficiency, noise, supply voltage and plug, cooling watts and electricity cost at your rate and hours where available, how it installs and what installation usually costs, any CPSC recall naming the model, and its compare.ac page. Use it for '<model> price', 'is <model> on sale', '<model> vs <model>' (call once per model).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 2,
+            "description": "A model number or a brand and model name."
+          },
+          "hours_per_day": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 24,
+            "description": "Hours at the stated cooling draw per day. Defaults to 8."
+          },
+          "electricity_cents_kwh": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000,
+            "description": "Electricity rate in US cents per kWh. Defaults to 18.44."
+          }
+        },
+        "required": [
+          "model"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Look up one air conditioner or heat pump",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "eb37b6d0fbc1296b1e9be547ef727b484a4e35ec2241aaf78248e7d76b261640"
+    },
+    {
+      "name": "get_appliance",
+      "description": "Looks up one US space heater, air purifier, humidifier or dehumidifier by its model number (e.g. \"HPA5300\", \"HCE840B\") or its brand and name (e.g. \"Vornado MVH\", \"Frigidaire 50 pint\"): its current price at every tracked store with the date each was read, its lowest price since tracking began, its specifications as compare.ac reads them, and its compare.ac page, which lists every store and takes a price-drop alert. Use it for '<model> price', 'is <model> on sale', '<model> vs <model>' (call once per model). For air conditioners and heat pumps use get_air_conditioner.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 2,
+            "description": "A model number or a brand and model name."
+          }
+        },
+        "required": [
+          "model"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Look up one space heater, air purifier, humidifier or dehumidifier",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "41b22ac48b4784c4bb9cab2b35da06c920a80d9f7729d398b0b461cc9ab05786"
+    },
+    {
+      "name": "look_up_heat_pump_model",
+      "description": "Identifies a US central heat pump from the outdoor unit's model number, the beginning of it, or the AHRI certificate number, on ENERGY STAR's list of certified heat pumps: brand and line, size in tons, compressor type, SEER2 and HSPF2 over its indoor units, cooling and heat at 5\u00b0F, refrigerant, whether it is on the cold climate list many rebates ask for, the other brands certified under the same outdoor model number, and what a job of that size costs installed. A line's name, such as Trane XV20i, works too. Not for air conditioners, furnaces or indoor units.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 60,
+            "description": "The model number as printed on the quote or the outdoor unit's label (27VNA336A003), its beginning, or the AHRI number (7 to 10 digits)."
+          }
+        },
+        "required": [
+          "number"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Which heat pump a model or AHRI number is",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "79bce080e4cdc5793fda1b8a9466201354ef553ab44acce01bb0e0d499f200ab"
+    },
+    {
+      "name": "look_up_hvac_permit_rules",
+      "description": "Answers whether a mini split, central air conditioner, heat pump or furnace needs a permit in a US state, whether the homeowner may install it, on which conditions, whether they may do the wiring, who may connect the refrigerant lines (EPA Section 608), and how to check a contractor's license, each with the words of the state's own code, law or licensing board and its address. Adds what a contractor charges to put one in there. Not legal advice, and not for window or portable units.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40,
+            "description": "The US state, by name or two-letter code (Florida, FL), or DC."
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Permit and DIY rules for a mini split or AC, by state",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "35dcaf71ab47c59d09046e1e6b5bf10a27a9e180f8445cc06d70f02ff3a123f0"
+    },
+    {
+      "name": "match_hvac_quiz",
+      "description": "Matches a US shopper's room size, climate, priority (quietest, lowest energy bill, lowest price, or DIY), budget, and optional state to the top 3 verified in-stock air conditioners, heat pumps, air purifiers, dehumidifiers, or humidifiers with live prices and 2027 state rebates.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "ac",
+              "heat_pump",
+              "air_quality"
+            ],
+            "description": "Equipment category: 'ac' (default), 'heat_pump' (mini split or central heat pump), or 'air_quality' (HEPA purifier, dehumidifier, or humidifier)."
+          },
+          "focus": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "air_purifier",
+              "dehumidifier",
+              "humidifier"
+            ],
+            "description": "Optional air-quality focus when category is 'air_quality' ('auto' chooses by climate)."
+          },
+          "room": {
+            "type": "string",
+            "enum": [
+              "small",
+              "medium",
+              "large",
+              "whole_home"
+            ],
+            "description": "Space size: 'small' (<250 sq ft), 'medium' (250-500 sq ft), 'large' (500-1,000 sq ft), or 'whole_home' (1,000+ sq ft)."
+          },
+          "climate": {
+            "type": "string",
+            "enum": [
+              "hot_humid",
+              "hot_dry",
+              "four_season",
+              "cold_winter"
+            ],
+            "description": "Local climate profile ('cold_winter' prioritizes cold-climate heat pumps)."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "quiet",
+              "energy",
+              "value",
+              "easy_install"
+            ],
+            "description": "Top shopper priority: 'quiet', 'energy', 'value', or 'easy_install' (plug-in/DIY)."
+          },
+          "budget": {
+            "type": "string",
+            "enum": [
+              "under_300",
+              "under_600",
+              "under_1500",
+              "any"
+            ],
+            "description": "Target USD budget ceiling."
+          },
+          "state": {
+            "type": "string",
+            "description": "Optional 2-letter US state code (e.g. 'MA', 'CA', 'CO') to attach live 2027 state and utility rebates."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Match top 3 ACs, heat pumps, or air-quality units",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "9d27c5032eea66dcdd4cc333c6718d412a4b017e54a744b2b9043ebfee17dd3c"
+    },
+    {
+      "name": "search_hvac_prices",
+      "description": "Searches live US store prices across air conditioners, mini-splits, heat pumps, electric and propane/kerosene space heaters, crawlspace and basement dehumidifiers, humidifiers, and air purifiers, cheapest first. Filter by keyword, category, on-sale markdowns, and max budget to get structured live offers and canonical compare.ac page links.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Brand, model, or product keyword (e.g. 'MRCOOL 12000', 'AlorAir crawlspace', 'Levoit', 'Mr. Heater')."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "any",
+              "mini_split",
+              "heat_pump",
+              "air_conditioner",
+              "space_heater",
+              "fuel_heater",
+              "dehumidifier",
+              "humidifier",
+              "air_purifier"
+            ],
+            "description": "Optional category filter. Defaults to any."
+          },
+          "on_sale_only": {
+            "type": "boolean",
+            "description": "Keep only items whose store feed currently lists a sale price below regular price."
+          },
+          "max_price_usd": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Highest current price in US dollars including shipping when quoted."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many items to return. Defaults to 8."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search live US HVAC and indoor air prices",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "b53adcc179993f0dbc9487e87456f3bc0663771ebab5456441692913a56a8541"
+    },
+    {
+      "name": "size_air_conditioner",
+      "description": "Calculates what size air conditioner a room needs: the cooling capacity in BTU per hour for a room of a given floor area in square feet, on ENERGY STAR's room air conditioner sizing chart. It applies the chart's adjustments when asked: 10% more for a very sunny room, 10% less for a heavily shaded one, 600 BTU more for each person beyond two, 4,000 BTU more for a kitchen, and more for a ceiling above 8 feet. Returns the recommended BTU and a link to compare.ac's size calculator. Use it when someone asks what size air conditioner, or how many BTU, a room needs, for example 'what size AC for 500 sq ft' or 'how many BTU for my bedroom'; then pass the room to find_air_conditioners as room_sq_ft to list units that fit.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "room_sq_ft": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 3000,
+            "description": "Floor area of the room, in square feet."
+          },
+          "sunny": {
+            "type": "boolean",
+            "description": "A very sunny room."
+          },
+          "shaded": {
+            "type": "boolean",
+            "description": "A heavily shaded room."
+          },
+          "kitchen": {
+            "type": "boolean",
+            "description": "The unit cools a kitchen."
+          },
+          "people": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "People usually in the room."
+          },
+          "ceiling_ft": {
+            "type": "number",
+            "minimum": 6,
+            "maximum": 20,
+            "description": "Ceiling height in feet (8 is standard)."
+          }
+        },
+        "required": [
+          "room_sq_ft"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "What size air conditioner a room needs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "2a7d81d91648182d46180301b9af7c904f881c1c98dc6f5e47bbacbe130fcff8"
+    },
+    {
+      "name": "size_backup_power",
+      "description": "Sizes a portable generator or indoor-safe battery power station for any combination of air conditioners (window, portable, through-the-wall, mini split, central AC), gas furnace blower, space heater, refrigerator, freezer, sump pump, and lights, using estimated appliance loads. For a requested battery runtime provide hours and exact load IDs. This uses simultaneous starting watts and returns only stations that cover the full duration.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "loads": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "string"
+            },
+            "description": "Appliances to run during an outage, e.g. ['window-12000', 'fridge', 'lights'] or ['furnace', 'fridge', 'lights'] or ['space-heater'] or ['split-12000']. Accepts IDs like window-8000, window-12000, portable-12000, split-12000, central-ac, furnace, space-heater, fridge, freezer, sump-pump, lights, or plain names like '12000 btu window ac'."
+          },
+          "volts": {
+            "type": "integer",
+            "enum": [
+              120,
+              240
+            ],
+            "description": "Voltage for loads sold in both 120V and 240V (defaults to 120)."
+          },
+          "indoor_only": {
+            "type": "boolean",
+            "description": "True for battery power stations only."
+          },
+          "hours": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 72,
+            "description": "Minimum hours on one full battery. Implies indoor_only. Use exact load IDs, one per appliance, including repeated appliances."
+          }
+        },
+        "required": [
+          "loads"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Size a generator or portable power station for an AC, furnace, or space heater",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "2670b9934edc276943885a7e9a0965e39a309df204854b61d9c5e9046d25b277"
+    },
+    {
+      "name": "size_central_hvac_tonnage",
+      "description": "Estimates whole-house central air conditioner or heat pump tonnage (1.5 to 5 tons) and cooling BTU/hr from conditioned square footage, climate band, insulation tightness, and ceiling height, and pairs the recommended tonnage with real US installed replacement price ranges from finished permits. Includes an ACCA Manual J caveat. Use it for 'what size AC do I need for a 2,000 sq ft house?', 'how many tons of heat pump for 2,400 sq ft in a hot climate?'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "square_feet": {
+            "type": "number",
+            "minimum": 400,
+            "maximum": 5000,
+            "description": "Conditioned living area of the house in square feet."
+          },
+          "climate": {
+            "type": "string",
+            "enum": [
+              "cool",
+              "moderate",
+              "hot"
+            ],
+            "description": "Climate band: cool (northern/coastal), moderate, or hot (southern/desert). Defaults to moderate."
+          },
+          "insulation": {
+            "type": "string",
+            "enum": [
+              "tight",
+              "average",
+              "older"
+            ],
+            "description": "Home envelope tightness: tight (newer/well-insulated), average, or older (draftier). Defaults to average."
+          },
+          "high_ceilings": {
+            "type": "boolean",
+            "description": "True if ceilings are higher than 9 feet."
+          },
+          "state": {
+            "type": "string",
+            "description": "Optional US state code or name (e.g. 'FL', 'Texas') to localize installed replacement price ranges."
+          }
+        },
+        "required": [
+          "square_feet"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Size a whole-house central AC or heat pump in tons",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "639edbcc806eee3f2efbdad58de0b585c495592f780710e03d2935c52cb0b5a2"
+    },
+    {
+      "name": "size_gas_furnace_btu",
+      "description": "Estimates required heating output BTU/hr and recommended residential gas furnace input size (40,000 to 120,000 BTU) from heated square footage, US IECC heating climate zone (warm, mixed, cold, very_cold), insulation grade, ceiling height, and 80% vs 95% AFUE efficiency. Use it for 'what size furnace do I need for 2,000 sq ft?', 'furnace BTU calculator'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "square_feet": {
+            "type": "number",
+            "minimum": 400,
+            "maximum": 8000,
+            "description": "Heated living area of the home in square feet."
+          },
+          "climate_zone": {
+            "type": "string",
+            "enum": [
+              "warm",
+              "mixed",
+              "cold",
+              "very_cold"
+            ],
+            "description": "US heating zone: warm (IECC 1-2 South), mixed (IECC 3-4 Mid-Atlantic/PNW), cold (IECC 5 Midwest/Northeast), very_cold (IECC 6-7 North/Mountain). Defaults to 'cold'."
+          },
+          "insulation": {
+            "type": "string",
+            "enum": [
+              "tight",
+              "average",
+              "older"
+            ],
+            "description": "Home insulation level: tight, average, or older (defaults to 'average')."
+          },
+          "high_ceilings": {
+            "type": "boolean",
+            "description": "True if ceilings are 9 ft or higher across most rooms (adds 10% load)."
+          },
+          "afue_pct": {
+            "type": "number",
+            "minimum": 75,
+            "maximum": 99,
+            "description": "Furnace AFUE efficiency percentage (80 for non-condensing, 95 or 96 for condensing; defaults to 95)."
+          }
+        },
+        "required": [
+          "square_feet"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Size a residential gas furnace in BTU",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "remote HTTP transport: tool runs on a third-party server"
+      ],
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "effect: annotation readOnlyHint=true",
+        "reach: remote HTTP transport: tool runs on a third-party server"
+      ],
+      "tool_hash": "31dc333d92f7662760063a2e37d41a6a19512ff847210aa3107ff099f3fea90b"
+    }
+  ],
+  "findings": [],
+  "scan": {
+    "transport": "streamable-http",
+    "runner": null,
+    "download_time_separated": true,
+    "timings_ms": {
+      "initialize": 3343,
+      "tools_list": 7042,
+      "total": 10385
+    },
+    "timing_note": "remote server; no package download involved"
+  }
+}

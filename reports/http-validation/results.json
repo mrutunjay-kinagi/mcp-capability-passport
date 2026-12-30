@@ -1,0 +1,375 @@
+[
+ {
+  "name": "ac.anticheat/ocean-anticheat",
+  "version": "1.0.0",
+  "url": "https://api.anticheat.ac/mcp",
+  "type": "streamable-http",
+  "status": "failed",
+  "error": "server returned HTTP 401 during initialize: authentication required or refused. Supply a token with --auth-env ENV_VAR_NAME (the value stays in your environment). Response: {\"error\":\"invalid_token\",\"error_description\":\"Missing Authorization header\"}"
+ },
+ {
+  "name": "ac.colleague/meeting-polls",
+  "version": "0.2.0",
+  "url": "https://colleague.ac/polls/mcp",
+  "type": "streamable-http",
+  "status": "scanned",
+  "server_info": {
+   "name": "colleague-polls",
+   "title": "Colleague Meeting Polls",
+   "version": "0.2.0",
+   "description": "Create meeting polls, collect availability and choose a time.",
+   "websiteUrl": "https://colleague.ac/polls/",
+   "icons": [
+    {
+     "src": "https://colleague.ac/polls/assets/colleague-logo.png",
+     "mimeType": "image/png",
+     "sizes": [
+      "512x512"
+     ]
+    }
+   ]
+  },
+  "tools": 15,
+  "effect": {
+   "read": 7,
+   "write": 3,
+   "destructive": 5,
+   "unknown": 0
+  },
+  "reach": {
+   "local": 0,
+   "external": 15,
+   "unknown": 0
+  },
+  "annotated": 15,
+  "findings": 0,
+  "ms": 12252,
+  "hash": "25f9dd9b39da"
+ },
+ {
+  "name": "ac.compare/air-conditioners",
+  "version": "1.14.0",
+  "url": "https://compare.ac/api/mcp",
+  "type": "streamable-http",
+  "status": "scanned",
+  "server_info": {
+   "name": "compare-ac",
+   "title": "compare.ac: US air conditioners, heat pumps, space heaters, air purifiers, humidifiers and dehumidifiers",
+   "version": "1.14.0",
+   "websiteUrl": "https://compare.ac"
+  },
+  "tools": 43,
+  "effect": {
+   "read": 43,
+   "write": 0,
+   "destructive": 0,
+   "unknown": 0
+  },
+  "reach": {
+   "local": 0,
+   "external": 43,
+   "unknown": 0
+  },
+  "annotated": 43,
+  "findings": 0,
+  "ms": 10385,
+  "hash": "1148bde70fd2"
+ },
+ {
+  "name": "ac.inference.sh/mcp",
+  "version": "2.0.1",
+  "url": "https://api.inference.sh/mcp",
+  "type": "streamable-http",
+  "status": "failed",
+  "error": "server returned HTTP 401 during initialize: authentication required or refused. Supply a token with --auth-env ENV_VAR_NAME (the value stays in your environment). Response: {\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32000,\"message\":\"Authentication required\"}}"
+ },
+ {
+  "name": "ac.mizan/registry",
+  "version": "1.2.0",
+  "url": "https://mizan.ac/mcp",
+  "type": "streamable-http",
+  "status": "scanned",
+  "server_info": {
+   "name": "mizan",
+   "title": "Mizan Anti-Cheat & Ban Registry",
+   "version": "1.3.0",
+   "websiteUrl": "https://mizan.ac"
+  },
+  "tools": 6,
+  "effect": {
+   "read": 6,
+   "write": 0,
+   "destructive": 0,
+   "unknown": 0
+  },
+  "reach": {
+   "local": 0,
+   "external": 6,
+   "unknown": 0
+  },
+  "annotated": 6,
+  "findings": 0,
+  "ms": 10190,
+  "hash": "cae274415398"
+ },
+ {
+  "name": "ac.newscience/biotech-acquisitions-2026",
+  "version": "1.0.0",
+  "url": "https://newscience.ac/api/mcp/biotech-acquisitions",
+  "type": "streamable-http",
+  "status": "scanned",
+  "server_info": {
+   "name": "biotech-acquisitions-2026",
+   "version": "1.0.0"
+  },
+  "tools": 1,
+  "effect": {
+   "read": 1,
+   "write": 0,
+   "destructive": 0,
+   "unknown": 0
+  },
+  "reach": {
+   "local": 0,
+   "external": 1,
+   "unknown": 0
+  },
+  "annotated": 1,
+  "findings": 0,
+  "ms": 13356,
+  "hash": "6e7f80d0886c"
+ },
+ {
+  "name": "ac.snag/snag",
+  "version": "1.0.0",
+  "url": "https://mcp.snag.ac/mcp",
+  "type": "streamable-http",
+  "status": "failed",
+  "error": "server returned HTTP 401 during initialize: authentication required or refused. Supply a token with --auth-env ENV_VAR_NAME (the value stays in your environment). Response: {\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32001,\"message\":\"invalid or missing MCP token\"},\"id\":null}"
+ },
+ {
+  "name": "ac.tandem/docs-mcp",
+  "version": "0.3.2",
+  "url": "https://tandem.ac/mcp",
+  "type": "streamable-http",
+  "status": "scanned",
+  "server_info": {
+   "name": "ac.tandem/docs-mcp",
+   "title": "Tandem Docs MCP",
+   "version": "0.3.2"
+  },
+  "tools": 13,
+  "effect": {
+   "read": 9,
+   "write": 1,
+   "destructive": 0,
+   "unknown": 3
+  },
+  "reach": {
+   "local": 0,
+   "external": 13,
+   "unknown": 0
+  },
+  "annotated": 13,
+  "findings": 3,
+  "ms": 20738,
+  "hash": "1f6f54f5ce4a"
+ },
+ {
+  "name": "academy.apexai/apex-ai-academy",
+  "version": "1.0.2",
+  "url": "https://apexai.academy/mcp",
+  "type": "streamable-http",
+  "status": "failed",
+  "error": "could not reach https://apexai.academy/mcp during initialize: Remote end closed connection without response"
+ },
+ {
+  "name": "academy.ase/periodic-system",
+  "version": "2026.4.1",
+  "url": "https://ase.academy/mcp",
+  "type": "streamable-http",
+  "status": "scanned",
+  "server_info": {
+   "name": "periodic-system",
+   "version": "2026.4.1"
+  },
+  "tools": 4,
+  "effect": {
+   "read": 2,
+   "write": 0,
+   "destructive": 0,
+   "unknown": 2
+  },
+  "reach": {
+   "local": 0,
+   "external": 4,
+   "unknown": 0
+  },
+  "annotated": 0,
+  "findings": 6,
+  "ms": 21971,
+  "hash": "8e510d3e8991"
+ },
+ {
+  "name": "academy.careercopilot/career-co-pilot",
+  "version": "2.0.0",
+  "url": "https://careercopilot.academy/api/mcp",
+  "type": "streamable-http",
+  "status": "failed",
+  "error": "server returned HTTP 401 during initialize: authentication required or refused. Supply a token with --auth-env ENV_VAR_NAME (the value stays in your environment). Response: {\"error\":\"unauthorized\",\"error_description\":\"Sign in to Career Co-Pilot to use this connector.\"}"
+ },
+ {
+  "name": "academy.jasonlau/classes",
+  "version": "1.0.0",
+  "url": "https://jasonlau.academy/mcp",
+  "type": "streamable-http",
+  "status": "scanned",
+  "server_info": {
+   "name": "jasonlau-academy",
+   "title": "Jason Lau: vibe coding classes for teens in Hong Kong",
+   "version": "1.0.0"
+  },
+  "tools": 6,
+  "effect": {
+   "read": 5,
+   "write": 1,
+   "destructive": 0,
+   "unknown": 0
+  },
+  "reach": {
+   "local": 0,
+   "external": 6,
+   "unknown": 0
+  },
+  "annotated": 6,
+  "findings": 0,
+  "ms": 15059,
+  "hash": "d7b364c16bf7"
+ },
+ {
+  "name": "academy.mycontent/google-ads",
+  "version": "0.1.0",
+  "url": "https://googleads-mcp.mycontent.academy/mcp",
+  "type": "streamable-http",
+  "status": "failed",
+  "error": "server returned HTTP 401 during initialize: authentication required or refused. Supply a token with --auth-env ENV_VAR_NAME (the value stays in your environment). Response: "
+ },
+ {
+  "name": "academy.serviceengineer/se-ai",
+  "version": "1.0.1",
+  "url": "https://api.serviceengineer.academy/mcp",
+  "type": "streamable-http",
+  "status": "failed",
+  "error": "server returned HTTP 401 during initialize: authentication required or refused. Supply a token with --auth-env ENV_VAR_NAME (the value stays in your environment). Response: {\"jsonrpc\": \"2.0\", \"id\": null, \"error\": {\"code\": -32001, \"message\": \"Sign in to Service Engineer AI (OAuth), or use a personal "
+ },
+ {
+  "name": "ad.apogee/apogee",
+  "version": "1.2.0",
+  "url": "https://app.apogee.ad/mcp",
+  "type": "streamable-http",
+  "status": "failed",
+  "error": "server returned HTTP 401 during initialize: authentication required or refused. Supply a token with --auth-env ENV_VAR_NAME (the value stays in your environment). Response: {\"error\":\"Invalid or missing Apogee credentials\"}"
+ },
+ {
+  "name": "ad.getle/leads",
+  "version": "1.0.1",
+  "url": "https://mcp.getle.ad/mcp",
+  "type": "streamable-http",
+  "status": "scanned",
+  "server_info": {
+   "name": "getlead",
+   "title": "Getlead",
+   "version": "1.0.0",
+   "websiteUrl": "https://getle.ad"
+  },
+  "tools": 35,
+  "effect": {
+   "read": 20,
+   "write": 14,
+   "destructive": 1,
+   "unknown": 0
+  },
+  "reach": {
+   "local": 0,
+   "external": 35,
+   "unknown": 0
+  },
+  "annotated": 35,
+  "findings": 0,
+  "ms": 10677,
+  "hash": "0e67f40934ed"
+ },
+ {
+  "name": "ad.inside/inside-ads",
+  "version": "1.0.0",
+  "url": "https://app.inside.ad/api/mcp",
+  "type": "streamable-http",
+  "status": "scanned",
+  "server_info": {
+   "name": "inside-ads",
+   "version": "1.0.0"
+  },
+  "tools": 3,
+  "effect": {
+   "read": 2,
+   "write": 1,
+   "destructive": 0,
+   "unknown": 0
+  },
+  "reach": {
+   "local": 0,
+   "external": 3,
+   "unknown": 0
+  },
+  "annotated": 0,
+  "findings": 3,
+  "ms": 19097,
+  "hash": "117b1fff7b98"
+ },
+ {
+  "name": "ad.pantheon/mcp",
+  "version": "1.0.0",
+  "url": "https://mcp.pantheon.ad/mcp",
+  "type": "streamable-http",
+  "status": "scanned",
+  "server_info": {
+   "name": "pantheon-mcp",
+   "title": "Pantheon",
+   "version": "1.30.0",
+   "websiteUrl": "https://pantheon.ad",
+   "icons": [
+    {
+     "src": "https://mcp.pantheon.ad/icon-192.png",
+     "mimeType": "image/png",
+     "sizes": [
+      "192x192"
+     ]
+    },
+    {
+     "src": "https://mcp.pantheon.ad/icon-512.png",
+     "mimeType": "image/png",
+     "sizes": [
+      "512x512"
+     ]
+    }
+   ],
+   "description": "Meta ad research for coaches, consultants, agencies and B2B teams: search your Pantheon ads library, read the active ads of competitors you analyzed, your customer avatars, brand voices and offer briefs, and run Pantheon analyses from the chat."
+  },
+  "tools": 41,
+  "effect": {
+   "read": 26,
+   "write": 15,
+   "destructive": 0,
+   "unknown": 0
+  },
+  "reach": {
+   "local": 0,
+   "external": 41,
+   "unknown": 0
+  },
+  "annotated": 41,
+  "findings": 0,
+  "ms": 16209,
+  "hash": "31abb1e67101"
+ }
+]
