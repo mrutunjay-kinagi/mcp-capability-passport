@@ -1,0 +1,191 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:59:58Z",
+  "server": {
+    "name": "twinrun",
+    "version": "0.1.4",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "twinrun@0.1.4",
+      "mcp"
+    ],
+    "registry_name": "io.github.FreakyDevelopers/twinrun"
+  },
+  "summary": {
+    "tool_count": 4,
+    "by_capability": {
+      "read": 1,
+      "write": 3,
+      "destructive": 0,
+      "external": 0,
+      "unknown": 0
+    },
+    "annotated_tools": 4,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "8e0061e595a0e9b7d1235b3b94fd33c5844daa9532a59cb56866eb12d3e48cb6",
+  "tools": [
+    {
+      "name": "check_change",
+      "description": "Runs the last commit and the current files of a web app side by side, does the same things in both, and lists the differences it finds: probably broken, please look, expected. Works on private copies, blocks outside requests, needs no tests. Takes about 1 to 3 minutes.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "task": {
+            "description": "What the change was meant to do, in one or two sentences. Helps to sort intended differences.",
+            "type": "string"
+          },
+          "folder": {
+            "description": "Folder of the web app. Default: the current project folder.",
+            "type": "string"
+          },
+          "base": {
+            "description": "Commit or branch to compare with. Default: the last commit, or where this branch began when everything is committed.",
+            "type": "string"
+          },
+          "urls": {
+            "description": "Pages to start from, such as /settings, when they are not linked from the home page.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "seconds": {
+            "description": "Time for exploring. Default 90.",
+            "type": "number",
+            "minimum": 10,
+            "maximum": 600
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "capability": "write",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "tool_hash": "fe180c430353bf4714c2dcad385f4b4f60dec8d4c9c1a8988a5dfc53780c5424"
+    },
+    {
+      "name": "check_result",
+      "description": "Waits for a check or a search for a cause that is still running and returns its answer.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "folder": {
+            "description": "Folder of the web app. Default: the current project folder.",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "capability": "read",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": false
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "tool_hash": "95ccc89661177890e485a39b70bc9cd86e5f922b3b38ed1a040fcc30fc5a08e5"
+    },
+    {
+      "name": "find_cause",
+      "description": "Finds the smallest part of the change behind one numbered finding of the latest report, by taking parts of the change away and trying again. Useful when a change is large and it is not clear what broke. Takes from half a minute to a few minutes.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "The finding's number in the report"
+          },
+          "folder": {
+            "description": "Folder of the web app. Default: the current project folder.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "number"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "capability": "write",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "tool_hash": "c497b596009fae55a01c4a8804fdce9bdf53640293d7b8e02a02428dab5c01fa"
+    },
+    {
+      "name": "save_test",
+      "description": "Writes one numbered finding from the latest report as a Playwright test in tests/twinrun. For texts, buttons, addresses and titles the test also checks the old result. For other findings the file says where a check has to be added.",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "The finding's number in the report"
+          },
+          "folder": {
+            "description": "Folder of the web app. Default: the current project folder.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "number"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "capability": "write",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": false
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "tool_hash": "3dba8c297847753a1925ea23c8ec66af0d8d3fc4d2357c882edc48dc5ed06f05"
+    }
+  ],
+  "findings": []
+}

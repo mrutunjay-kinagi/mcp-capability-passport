@@ -1,0 +1,714 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:58:34Z",
+  "server": {
+    "name": "facts402",
+    "version": "0.1.1",
+    "transport": "stdio",
+    "command": [
+      "uvx",
+      "facts402-mcp==0.1.1"
+    ],
+    "registry_name": "com.facts402/facts402-mcp"
+  },
+  "summary": {
+    "tool_count": 14,
+    "by_capability": {
+      "read": 0,
+      "write": 0,
+      "destructive": 0,
+      "external": 14,
+      "unknown": 0
+    },
+    "annotated_tools": 14,
+    "open_world_tools": 14,
+    "destructive_tools": 0
+  },
+  "capability_hash": "813f237dcd8cd95b887ff8c354d833e5e6dbc08e780aa8a79be0639c7068b8cd",
+  "tools": [
+    {
+      "name": "base_token_check",
+      "description": "Raw on-chain facts for a Base mainnet ERC-20 token contract, read at one block: is it a contract, EIP-1967 proxy / implementation / admin, name, symbol, decimals, totalSupply, owner, and whether mint, pause or blacklist function selectors appear in the bytecode. Facts only, no rating. Price: $0.01 USDC per call via x402 on Base, paid from your own wallet (X402_PRIVATE_KEY) within your per-call cap and session budget; charged only for a successful answer.",
+      "input_schema": {
+        "properties": {
+          "token": {
+            "description": "Base mainnet contract address",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Base token contract facts"
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "56482fdc07345934167ebc4c1d02fdb12aa2c8a6b5eac66c546af5302863eed1"
+    },
+    {
+      "name": "business_days",
+      "description": "Count business days between two dates for a country (optionally a state/region) and list the public holidays and weekends in the range. For payment deadlines, SLAs, delivery dates and scheduling. Price: $0.01 USDC per call via x402 on Base, paid from your own wallet (X402_PRIVATE_KEY) within your per-call cap and session budget; charged only for a successful answer.",
+      "input_schema": {
+        "properties": {
+          "country": {
+            "description": "ISO 3166-1 alpha-2 country code",
+            "pattern": "^[A-Za-z]{2}$",
+            "title": "Country",
+            "type": "string"
+          },
+          "end": {
+            "description": "Last day of the range (inclusive), YYYY-MM-DD",
+            "format": "date",
+            "title": "End",
+            "type": "string"
+          },
+          "start": {
+            "description": "First day of the range (inclusive), YYYY-MM-DD",
+            "format": "date",
+            "title": "Start",
+            "type": "string"
+          },
+          "subdivision": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9-]{1,10}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional ISO 3166-2 subdivision, e.g. CA",
+            "title": "Subdivision"
+          }
+        },
+        "required": [
+          "country",
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Business days and public holidays"
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "7fe49a4c30b1ff1da394a5e76776d8147e676ba38cad78e036554efbaa06a07a"
+    },
+    {
+      "name": "domain_check",
+      "description": "Registration facts for any domain via RDAP (the WHOIS successor): registered or not, creation and expiry dates, domain age in days, registrar, EPP status, nameservers and DNSSEC. For fraud, phishing link-safety, lead-qualification and KYB agents. Price: $0.01 USDC per call via x402 on Base, paid from your own wallet (X402_PRIVATE_KEY) within your per-call cap and session budget; charged only for a successful answer.",
+      "input_schema": {
+        "properties": {
+          "domain": {
+            "description": "Domain or host name, e.g. www.example.com",
+            "maxLength": 253,
+            "minLength": 3,
+            "title": "Domain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Domain age and RDAP/WHOIS"
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "b99ba5ad574482f16197249b31cb8d4fe00ba11dd3b78c3f549b16de8acaf3b6"
+    },
+    {
+      "name": "email_check",
+      "description": "Check an email address before sending: RFC syntax and normalisation, live DNS and MX records, null MX, disposable/throwaway domain and role-account (info@, support@) flags. No SMTP probing. For lead-gen, signup and outreach agents. Price: $0.01 USDC per call via x402 on Base, paid from your own wallet (X402_PRIVATE_KEY) within your per-call cap and session budget; charged only for a successful answer.",
+      "input_schema": {
+        "properties": {
+          "email": {
+            "description": "Email address to check",
+            "maxLength": 320,
+            "minLength": 3,
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Email address check"
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "9754d26a2bf388dda53352327f58af2011947c810255217e663ed5c6fd4f040d"
+    },
+    {
+      "name": "eu_vat_check",
+      "description": "Validate an EU VAT number: offline format and check-digit test plus a live lookup in the European Commission VIES, returning registration status, company name and address. For B2B invoicing, reverse charge, KYB and onboarding. Price: $0.01 USDC per call via x402 on Base, paid from your own wallet (X402_PRIVATE_KEY) within your per-call cap and session budget; charged only for a successful answer.",
+      "input_schema": {
+        "properties": {
+          "vat_number": {
+            "description": "EU VAT number with country prefix, e.g. IE6388047V",
+            "pattern": "^[A-Za-z]{2}[A-Za-z0-9 .\\-]{2,20}$",
+            "title": "Vat Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "vat_number"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "EU VAT number check (VIES)"
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "8b39423af4cd931e027be1a2687774e85248c3924f710bb9156cb66ed9d845fe"
+    },
+    {
+      "name": "fx_convert",
+      "description": "Convert an amount between ~30 currencies at official European Central Bank (ECB) reference exchange rates, latest or any day in the last 90 days, with the publication date used and exact decimal results. For pricing, invoicing, travel-budget and accounting agents. Price: $0.01 USDC per call via x402 on Base, paid from your own wallet (X402_PRIVATE_KEY) within your per-call cap and session budget; charged only for a successful answer.",
+      "input_schema": {
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Amount in the source currency",
+            "title": "Amount"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional YYYY-MM-DD, last 90 days",
+            "title": "Date"
+          },
+          "from": {
+            "description": "ISO 4217 code, e.g. USD",
+            "pattern": "^[A-Za-z]{3}$",
+            "title": "From",
+            "type": "string"
+          },
+          "to": {
+            "description": "ISO 4217 code, e.g. EUR",
+            "pattern": "^[A-Za-z]{3}$",
+            "title": "To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "ECB currency conversion"
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "22347818c727dbe07e2a44f7aae9fc263ebd3ebf0ca897732e2df28d1d392973"
+    },
+    {
+      "name": "iban_check",
+      "description": "Validate an IBAN (structure, mod-97 and national BBAN checksum) and return country, bank code, account code, bank name, BIC/SWIFT and SEPA membership. Use before a payout, invoice or SEPA transfer. Price: $0.01 USDC per call via x402 on Base, paid from your own wallet (X402_PRIVATE_KEY) within your per-call cap and session budget; charged only for a successful answer.",
+      "input_schema": {
+        "properties": {
+          "iban": {
+            "description": "IBAN, spaces allowed",
+            "pattern": "^[A-Za-z0-9 ]{5,50}$",
+            "title": "Iban",
+            "type": "string"
+          }
+        },
+        "required": [
+          "iban"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "IBAN and BIC validation"
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "90ce85cc14195184dcac136c6f01a6e69e080bb402a32274b53e8c45c96a94b5"
+    },
+    {
+      "name": "lei_lookup",
+      "description": "Look up a legal entity in the official GLEIF LEI index: by 20-character LEI get legal name, status, jurisdiction, addresses, registration dates and direct/ultimate parent; or search by company name for up to 5 candidates. For KYB, onboarding and finance agents. Price: $0.01 USDC per call via x402 on Base, paid from your own wallet (X402_PRIVATE_KEY) within your per-call cap and session budget; charged only for a successful answer.",
+      "input_schema": {
+        "properties": {
+          "lei": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9 ]{20,24}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "20-character LEI code",
+            "title": "Lei"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Legal name to search for",
+            "title": "Name"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "LEI company lookup (GLEIF)"
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "a7876d385aa42b9e20285c864731c13d763bd988548ff0588636736580efcf80"
+    },
+    {
+      "name": "phone_check",
+      "description": "Validate and normalise any phone number worldwide: valid/possible, E.164 and national formats, country, line type (mobile, fixed line, toll-free, VoIP), original carrier, location and time zones. For CRM, outreach, KYC and calling agents. Price: $0.01 USDC per call via x402 on Base, paid from your own wallet (X402_PRIVATE_KEY) within your per-call cap and session budget; charged only for a successful answer.",
+      "input_schema": {
+        "properties": {
+          "default_region": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z]{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ISO country used when the number has no +prefix",
+            "title": "Default Region"
+          },
+          "number": {
+            "description": "Phone number, ideally in +E.164 form",
+            "pattern": "^[0-9+()\\-. ]{3,40}$",
+            "title": "Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "number"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Phone number validation"
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "483aa10ccbc3d7812317b47367b8ce110e45fe92b47810e055ab36a24f26e835"
+    },
+    {
+      "name": "sanctions_screen",
+      "description": "Fuzzy-screen a person, company, vessel or aircraft name against the US Treasury OFAC SDN sanctions list including aliases (refreshed every 6 h): matches with score, type, sanctions programs and remarks, plus the closest near-miss. AML / KYC / KYB compliance screening aid. Price: $0.01 USDC per call via x402 on Base, paid from your own wallet (X402_PRIVATE_KEY) within your per-call cap and session budget; charged only for a successful answer.",
+      "input_schema": {
+        "properties": {
+          "entity_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "individual",
+                  "entity",
+                  "vessel",
+                  "aircraft"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional filter on the SDN entry type",
+            "title": "Entity Type"
+          },
+          "min_score": {
+            "default": 88,
+            "description": "Minimum similarity score 70-100",
+            "maximum": 100.0,
+            "minimum": 70.0,
+            "title": "Min Score",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Person, company, vessel or aircraft name",
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "OFAC sanctions screening"
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "eb1b1f6cacd75de0ed736c5fb975619344eb09a5382c18ca59313462722cfcd3"
+    },
+    {
+      "name": "sun_times",
+      "description": "Sunrise, sunset, solar noon, civil dawn/dusk, golden hour and day length for any coordinates and date, in local time; polar day/night flagged. For travel, photography, events and outdoor planning. Price: $0.01 USDC per call via x402 on Base, paid from your own wallet (X402_PRIVATE_KEY) within your per-call cap and session budget; charged only for a successful answer.",
+      "input_schema": {
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "YYYY-MM-DD; default: today locally",
+            "title": "Date"
+          },
+          "lat": {
+            "description": "Latitude in decimal degrees (WGS84)",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "description": "Longitude in decimal degrees (WGS84)",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lon",
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Sunrise and sunset times"
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "6ea2e3726af40b45e7a2cdff75e141d474f101fb812789b0b162fa2754a890fa"
+    },
+    {
+      "name": "weather_forecast",
+      "description": "Weather forecast for any latitude/longitude: current conditions plus up to 7 local-day summaries (min/max temperature, precipitation, wind, weather symbol) in the place's own time zone. Data from MET Norway. For travel, events and logistics agents. Price: $0.01 USDC per call via x402 on Base, paid from your own wallet (X402_PRIVATE_KEY) within your per-call cap and session budget; charged only for a successful answer.",
+      "input_schema": {
+        "properties": {
+          "days": {
+            "default": 3,
+            "description": "Number of local calendar days to summarise (1-7)",
+            "maximum": 7.0,
+            "minimum": 1.0,
+            "title": "Days",
+            "type": "integer"
+          },
+          "lat": {
+            "description": "Latitude in decimal degrees (WGS84)",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "description": "Longitude in decimal degrees (WGS84)",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lon",
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Weather forecast"
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "f2c8399f6aedad7951d0a5b67ccf219f147373fc4110e598bc98b871eaa008d5"
+    },
+    {
+      "name": "x402_recommend",
+      "description": "Which paid API should I call for this task? Describe the need in plain words (e.g. 'web search', 'honeypot check base token', 'IBAN validation') and get the top-k x402 endpoints across the ecosystem: url, method, price, payment network, 30-day on-chain buyers, live 402 probe, risk flags and score, ranked by relevance, real buyers, recency and liveness (x402-list.com catalog, CC BY 4.0, plus sellers' own 402 quotes). Use it before paying an unknown API. No match = 404, not charged. Price: $0.005 USDC per call via x402 on Base, paid from your own wallet (X402_PRIVATE_KEY) within your per-call cap and session budget; charged only for a successful answer.",
+      "input_schema": {
+        "properties": {
+          "need": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "what you want to do, in plain words, e.g. 'web search' or 'IBAN validation'"
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 100,
+            "description": "max price per call in USD (default 0.05)"
+          },
+          "k": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "number of picks (default 5)"
+          },
+          "network": {
+            "type": "string",
+            "pattern": "^([a-z0-9-]+:[A-Za-z0-9-]+|any)$",
+            "description": "CAIP-2 payment network (default eip155:8453 = Base) or 'any'"
+          }
+        },
+        "required": [
+          "need"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Find the right paid x402 API"
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": false,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+      ],
+      "tool_hash": "e54f9e53205da2ac5668a79aedf09a694808eb6f503e999fa09719c43ee7da61"
+    },
+    {
+      "name": "x402_recommend_preview",
+      "description": "Free teaser of x402_recommend: the single top pick (host, price, 30-day payers) for a need, without url, risk flags or ranking details. FREE: no wallet or payment needed.",
+      "input_schema": {
+        "properties": {
+          "need": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "what you want to do, in plain words, e.g. 'web search' or 'IBAN validation'"
+          }
+        },
+        "required": [
+          "need"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "x402 API finder preview"
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "5a849ddad68a30e778d8dc373ca84acc8247165d109a3f0d58726565bcedee67"
+    }
+  ],
+  "findings": []
+}
