@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:57:44Z",
   "server": {
     "name": "ugc-brief-mcp",
@@ -14,6 +14,17 @@
   },
   "summary": {
     "tool_count": 7,
+    "by_effect": {
+      "read": 6,
+      "write": 1,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 7,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 6,
       "write": 1,
@@ -22,10 +33,11 @@
       "unknown": 0
     },
     "annotated_tools": 0,
+    "annotation_coverage": 0.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "c1c887c31181eb4e90ba9bc3bd37d3cffebacb217c4cca3412841a2e67c71dd3",
+  "capability_hash": "0944e0ed4f8b0bf8925e163f4ce07e92bea3c508f0056e61fc4d45abdef3fd46",
   "tools": [
     {
       "name": "build_shot_list",
@@ -51,6 +63,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'build'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -59,7 +81,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'build'"
+        "effect: tool name starts with 'build'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "3ea2a9523f45c749947d3a2a4d903926ce18cc03db161eee1c4e1c304686e66b"
     },
@@ -78,6 +101,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'check'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -86,7 +119,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'check'"
+        "effect: tool name starts with 'check'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "a72040f074d744f7037735103d30372b79ce5a6ab97d440ad7e5c2ff7112a8bd"
     },
@@ -98,6 +132,16 @@
         "properties": {}
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -106,7 +150,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'get'"
+        "effect: tool name starts with 'get'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "fff7ef230b5ea2674c94e9b57edaa48f0eb403fc53688cc80e8346036f2134e6"
     },
@@ -118,6 +163,16 @@
         "properties": {}
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -126,7 +181,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'get'"
+        "effect: tool name starts with 'get'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "2b130487c1ce10af8a19b7f14ad42a2bf9c0497d9809ba0ad3192035d17f0661"
     },
@@ -151,6 +207,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'get'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -159,7 +225,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'get'"
+        "effect: tool name starts with 'get'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "f16ce820e18e584082c1ab79fad0c5dd7adede6fe9e21917a46a6c0d8b6e5546"
     },
@@ -179,6 +246,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'interpret'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -187,7 +264,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'interpret'"
+        "effect: tool name starts with 'interpret'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "087e95b12612ba6f13299f1a88a9481ea1388f15671408a6931a2aa93d7553f0"
     },
@@ -199,6 +277,16 @@
         "properties": {}
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'scope'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -207,7 +295,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'scope'"
+        "effect: tool name starts with 'scope'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "3f757a67901c2b192ec53794f845d135310e85c80a6c331f811dd17a9dfce0ea"
     }
@@ -248,5 +337,6 @@
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

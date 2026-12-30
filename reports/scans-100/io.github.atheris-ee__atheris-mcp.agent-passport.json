@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:57:17Z",
   "server": {
     "name": "atheris-mcp",
@@ -14,6 +14,17 @@
   },
   "summary": {
     "tool_count": 3,
+    "by_effect": {
+      "read": 3,
+      "write": 0,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 2,
+      "external": 1,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 2,
       "write": 0,
@@ -22,10 +33,11 @@
       "unknown": 0
     },
     "annotated_tools": 0,
+    "annotation_coverage": 0.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "cd06879cc77ccbdef7b7906a0aa7b6ce19a93d8776020d9399603dd152c42fd8",
+  "capability_hash": "c1dff8ac3a80eaa6d0b7699704f7f5041f6374f6b773c00c95ac38a569a42c1e",
   "tools": [
     {
       "name": "atheris_proxy_url",
@@ -75,6 +87,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "description starts with 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'proxy'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -83,7 +105,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'proxy'"
+        "effect: description starts with 'get'",
+        "reach: tool name contains 'proxy'"
       ],
       "tool_hash": "483a85dfbfbdee66456d2d53403c95e9d6bc40cc2aba2735684e4f337f9e9580"
     },
@@ -95,6 +118,16 @@
         "properties": {}
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "description starts with 'list'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -103,7 +136,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "description starts with 'list'"
+        "effect: description starts with 'list'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "866abc43ba6ec65ac14994c50ef85cfa9b600be3227104583175a618c6ef2528"
     },
@@ -115,6 +149,16 @@
         "properties": {}
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'usage'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -123,7 +167,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'usage'"
+        "effect: tool name contains 'usage'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "35f07e6ae093aed36077f548a928ef4365648185d508b3e5eab77adf8f001f89"
     }
@@ -144,5 +189,6 @@
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

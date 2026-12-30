@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T19:01:23Z",
   "server": {
     "name": "blood-browser",
@@ -15,6 +15,17 @@
   },
   "summary": {
     "tool_count": 24,
+    "by_effect": {
+      "read": 11,
+      "write": 2,
+      "destructive": 11,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 13,
+      "external": 11,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 11,
       "write": 0,
@@ -23,10 +34,11 @@
       "unknown": 0
     },
     "annotated_tools": 24,
+    "annotation_coverage": 1.0,
     "open_world_tools": 11,
     "destructive_tools": 11
   },
-  "capability_hash": "c6a1841e3a1c7b10158d142778252a2d694f96068c8a9ee0e1758fce6e1e84b6",
+  "capability_hash": "4f722d12630ecaf8aedb0f64a05e57587751306b7d9a2e0571eccb25111c03d0",
   "tools": [
     {
       "name": "check",
@@ -79,6 +91,16 @@
         "idempotentHint": false,
         "openWorldHint": true
       },
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": false,
@@ -87,7 +109,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation destructiveHint=true"
+        "effect: annotation destructiveHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "00ac28ff91dd0758d9017aaa8b176d9c496632d8a222b6200d3f2bb395f0289b"
     },
@@ -139,6 +162,16 @@
         "idempotentHint": false,
         "openWorldHint": true
       },
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": false,
@@ -147,7 +180,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation destructiveHint=true"
+        "effect: annotation destructiveHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "636bf8f3c84f23bfcf298135c5623c87442c7ede3a9a7e4f3e11da6b8186d234"
     },
@@ -194,6 +228,16 @@
         "idempotentHint": false,
         "openWorldHint": false
       },
+      "effect": "destructive",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": false,
@@ -202,7 +246,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation destructiveHint=true"
+        "effect: annotation destructiveHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "5166a7b4b55f0e7571f220af2efa69c02afad15db52d73db59c76e49a93578df"
     },
@@ -247,6 +292,16 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -255,7 +310,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "f009fa7d3e047a181b91d3beb30c5c45df04312e620105a6a2434b9383baffbe"
     },
@@ -305,6 +361,16 @@
         "idempotentHint": false,
         "openWorldHint": true
       },
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": false,
@@ -313,7 +379,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation destructiveHint=true"
+        "effect: annotation destructiveHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "b228265a3755bed87b20a5b592e46c06845b6a682e464ab0de22bdf0c89babc1"
     },
@@ -366,6 +433,16 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -374,7 +451,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "2bf140933c8b2ff698b1a7cecfa414413ea92290d9a491a3312dd7253ca14926"
     },
@@ -432,6 +510,16 @@
         "idempotentHint": false,
         "openWorldHint": true
       },
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": false,
@@ -440,7 +528,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation destructiveHint=true"
+        "effect: annotation destructiveHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "c5ee8c920a4d166ca262664a54bc85e0c0b81e84244838b69a8b5659eb8ea75a"
     },
@@ -503,6 +592,16 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -511,7 +610,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "242d176335e9344f4939740bb9bbb76ca3502469d4eefa0006904f77359c1203"
     },
@@ -556,6 +656,16 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -564,7 +674,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "cf72f89518aec66ecf4ca03fab96778f4e1067d1584486c8dfd8040483bbdaf2"
     },
@@ -598,6 +709,16 @@
         "idempotentHint": false,
         "openWorldHint": true
       },
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": false,
@@ -606,7 +727,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation destructiveHint=true"
+        "effect: annotation destructiveHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "111279d95f7fb8ef0bd453ea34d159260bf39d7f0c1d96e97e8a0fa408653184"
     },
@@ -658,6 +780,16 @@
         "idempotentHint": false,
         "openWorldHint": true
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -666,7 +798,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "2ba2dfd083a248ce4955f42167a0750babde8068ed446c16db130d98f7c7abdd"
     },
@@ -714,6 +847,16 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -722,7 +865,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "bbec950e38d1ca1083f03c883c7df7f405a72d12f945b5fc65d47ab4c87644f9"
     },
@@ -770,6 +914,16 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -778,7 +932,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "31fdbb15a050c707797011572e7102e477cd63c72d9ad3f4bc79d0adc1a1a9e5"
     },
@@ -826,6 +981,16 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -834,7 +999,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "8fdb5a0dfdc17b1e350ea0362ac09c26ec11cfa742d100b448ce01acb098293d"
     },
@@ -891,6 +1057,16 @@
         "idempotentHint": false,
         "openWorldHint": true
       },
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": false,
@@ -899,7 +1075,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation destructiveHint=true"
+        "effect: annotation destructiveHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "ae35e78ed5d2d0b89b6140dabc6df2f606b01190ddb595e934949fdb6e150176"
     },
@@ -928,6 +1105,16 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -936,7 +1123,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "4cc6c5cf84e7f5cdf97128aeaac5325e63579cdafff0d62dc68e08099bb0aaf6"
     },
@@ -975,6 +1163,16 @@
         "idempotentHint": false,
         "openWorldHint": true
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -983,7 +1181,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "bb98852551d1efc678b6453eeef66ead6fbf2ad3f18304ae36f6f09edaab2b10"
     },
@@ -1017,6 +1216,16 @@
         "idempotentHint": false,
         "openWorldHint": true
       },
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": false,
@@ -1025,7 +1234,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation destructiveHint=true"
+        "effect: annotation destructiveHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "41a6e6dd429538847039798ba81ed3756f7498584c3d0119deee1dd5d089f468"
     },
@@ -1082,6 +1292,16 @@
         "idempotentHint": false,
         "openWorldHint": true
       },
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": false,
@@ -1090,7 +1310,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation destructiveHint=true"
+        "effect: annotation destructiveHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "0761f296a387f5ac071be03b1959e40d9b506ca910e81753042e532fc1ba377b"
     },
@@ -1135,6 +1356,16 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -1143,7 +1374,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "85e77f25258c803b5d4d3d8046d2c64a0edf426378c821a78c59d81a3304c839"
     },
@@ -1195,6 +1427,16 @@
         "idempotentHint": false,
         "openWorldHint": false
       },
+      "effect": "destructive",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": false,
@@ -1203,7 +1445,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation destructiveHint=true"
+        "effect: annotation destructiveHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "b73d9f1c45315a0ad58313f0497b561d9af8226fa7016872d698dc5358c6ad94"
     },
@@ -1248,6 +1491,16 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -1256,7 +1509,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "4991a9217d35ed757c77ace68736acc27a012433d4c2ec168f6cdad2c30122d8"
     },
@@ -1317,6 +1571,16 @@
         "idempotentHint": false,
         "openWorldHint": true
       },
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation destructiveHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": false,
@@ -1325,7 +1589,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation destructiveHint=true"
+        "effect: annotation destructiveHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "39fc269f86358e8ff735820ce1320e80e189f5daebfc312ffb43465e125a10f8"
     },
@@ -1382,6 +1647,16 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -1390,7 +1665,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "44564db37c958a37cc31bab1aac8f00778b182beccf7e2d9e6e11df9e030ec18"
     }
@@ -1399,7 +1675,8 @@
     {
       "tool": "evaluate",
       "kind": "broad_free_form_params",
-      "detail": "free-form string parameter 'expression'"
+      "detail": "free-form string parameter 'expression' with execution context in name or description"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

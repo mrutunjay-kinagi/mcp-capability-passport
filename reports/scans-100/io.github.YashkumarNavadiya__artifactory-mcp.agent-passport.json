@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:59:20Z",
   "server": {
     "name": "artifactory-mcp",
@@ -13,6 +13,17 @@
   },
   "summary": {
     "tool_count": 4,
+    "by_effect": {
+      "read": 2,
+      "write": 1,
+      "destructive": 1,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 4,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 2,
       "write": 1,
@@ -21,10 +32,11 @@
       "unknown": 0
     },
     "annotated_tools": 0,
+    "annotation_coverage": 0.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "38e87b1d67a14e3eb4d67a603b86a2d2ee249fe2223baa8e087dfa568d9c0054",
+  "capability_hash": "990de5aad4716b689c8cdbdb2422abb11bc8c5594628aa5ec4a1a884385be352",
   "tools": [
     {
       "name": "artifactory_batch",
@@ -44,6 +56,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "description starts with 'execute'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -52,7 +74,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "description starts with 'execute'"
+        "effect: description starts with 'execute'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "360f0101cda7de03d0e4bff0fc6a96f885282f82c2bd8f1a61892b033b09d9d5"
     },
@@ -87,6 +110,16 @@
         ]
       },
       "annotations": {},
+      "effect": "destructive",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "description enumerates operations including delete"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": null,
@@ -95,7 +128,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "description enumerates operations including delete"
+        "effect: description enumerates operations including delete",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "5740a40ae62f85ec11c5d55b96fb6a305bda6c15ea68df593aca3b9a00e9a4f7"
     },
@@ -126,6 +160,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'search'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -134,7 +178,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'search'"
+        "effect: tool name contains 'search'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "4643f268fa4214465067d0607c7e418cf81d6fa321e95586c0b0f7de59fd3fe1"
     },
@@ -146,6 +191,16 @@
         "properties": {}
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'status'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -154,7 +209,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'status'"
+        "effect: tool name contains 'status'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "e45abca0924654fe0c56d1cffd7c0d5402b66b1be60a1e7b5302171fe02ab85c"
     }
@@ -185,5 +241,6 @@
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

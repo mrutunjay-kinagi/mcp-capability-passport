@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:58:18Z",
   "server": {
     "name": "hypaware",
@@ -16,6 +16,17 @@
   },
   "summary": {
     "tool_count": 1,
+    "by_effect": {
+      "read": 1,
+      "write": 0,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 1,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 1,
       "write": 0,
@@ -24,10 +35,11 @@
       "unknown": 0
     },
     "annotated_tools": 1,
+    "annotation_coverage": 1.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "e61eebfa02dd398fffc712400d9dca2b9277e8ca3852a86eb24665ebdf48e08f",
+  "capability_hash": "60d19ec1fc2e561e8204b98f1ba2581b3928487acdeb6985d7b20ba14b64656d",
   "tools": [
     {
       "name": "query_sql",
@@ -53,6 +65,16 @@
         "title": "Run a SQL query",
         "readOnlyHint": true
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -61,7 +83,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "72cc4b132e1a5ca062a7b8964a9847dcd01bba263811d8a12904dbc3d38e178c"
     }
@@ -72,5 +95,6 @@
       "kind": "broad_free_form_params",
       "detail": "free-form string parameter 'sql'"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

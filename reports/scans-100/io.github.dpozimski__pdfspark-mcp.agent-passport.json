@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:55:28Z",
   "server": {
     "name": "pdfspark",
@@ -14,6 +14,17 @@
   },
   "summary": {
     "tool_count": 2,
+    "by_effect": {
+      "read": 2,
+      "write": 0,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 2,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 2,
       "write": 0,
@@ -22,10 +33,11 @@
       "unknown": 0
     },
     "annotated_tools": 0,
+    "annotation_coverage": 0.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "4382873befae02a72faa0a21e2e887b5a7c56fc084672db1fc32dc73ddc1c5f1",
+  "capability_hash": "c67f9b19ee327d70e7b4b6ffdbddee530455a144bfd9da692027ba0fad252374",
   "tools": [
     {
       "name": "html_to_pdf",
@@ -90,6 +102,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "description starts with 'convert'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -98,7 +120,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "description starts with 'convert'"
+        "effect: description starts with 'convert'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "45b09895f2554145962c559872d2f23d5e86978174bad2f71370cbee3bf23e8b"
     },
@@ -165,6 +188,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "description starts with 'convert'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -173,7 +206,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "description starts with 'convert'"
+        "effect: description starts with 'convert'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "6054d56c6ce8273c7f91f223141f690ae0828192bec7b77242c6db764c3f90fe"
     }
@@ -189,5 +223,6 @@
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

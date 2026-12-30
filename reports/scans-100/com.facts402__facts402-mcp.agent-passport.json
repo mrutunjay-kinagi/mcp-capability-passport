@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:58:34Z",
   "server": {
     "name": "facts402",
@@ -13,6 +13,17 @@
   },
   "summary": {
     "tool_count": 14,
+    "by_effect": {
+      "read": 1,
+      "write": 13,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 0,
+      "external": 14,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 0,
       "write": 0,
@@ -21,10 +32,11 @@
       "unknown": 0
     },
     "annotated_tools": 14,
+    "annotation_coverage": 1.0,
     "open_world_tools": 14,
     "destructive_tools": 0
   },
-  "capability_hash": "813f237dcd8cd95b887ff8c354d833e5e6dbc08e780aa8a79be0639c7068b8cd",
+  "capability_hash": "d4f3538327987f651941dd5aa57d6b5226fa0ed474ca46745ae6517e1ed6783f",
   "tools": [
     {
       "name": "base_token_check",
@@ -50,6 +62,16 @@
         "readOnlyHint": false,
         "title": "Base token contract facts"
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -58,7 +80,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "56482fdc07345934167ebc4c1d02fdb12aa2c8a6b5eac66c546af5302863eed1"
     },
@@ -113,6 +136,16 @@
         "readOnlyHint": false,
         "title": "Business days and public holidays"
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -121,7 +154,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "7fe49a4c30b1ff1da394a5e76776d8147e676ba38cad78e036554efbaa06a07a"
     },
@@ -150,6 +184,16 @@
         "readOnlyHint": false,
         "title": "Domain age and RDAP/WHOIS"
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -158,7 +202,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "b99ba5ad574482f16197249b31cb8d4fe00ba11dd3b78c3f549b16de8acaf3b6"
     },
@@ -187,6 +232,16 @@
         "readOnlyHint": false,
         "title": "Email address check"
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -195,7 +250,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "9754d26a2bf388dda53352327f58af2011947c810255217e663ed5c6fd4f040d"
     },
@@ -223,6 +279,16 @@
         "readOnlyHint": false,
         "title": "EU VAT number check (VIES)"
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -231,7 +297,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "8b39423af4cd931e027be1a2687774e85248c3924f710bb9156cb66ed9d845fe"
     },
@@ -293,6 +360,16 @@
         "readOnlyHint": false,
         "title": "ECB currency conversion"
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -301,7 +378,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "22347818c727dbe07e2a44f7aae9fc263ebd3ebf0ca897732e2df28d1d392973"
     },
@@ -329,6 +407,16 @@
         "readOnlyHint": false,
         "title": "IBAN and BIC validation"
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -337,7 +425,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "90ce85cc14195184dcac136c6f01a6e69e080bb402a32274b53e8c45c96a94b5"
     },
@@ -383,6 +472,16 @@
         "readOnlyHint": false,
         "title": "LEI company lookup (GLEIF)"
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -391,7 +490,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "a7876d385aa42b9e20285c864731c13d763bd988548ff0588636736580efcf80"
     },
@@ -432,6 +532,16 @@
         "readOnlyHint": false,
         "title": "Phone number validation"
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -440,7 +550,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "483aa10ccbc3d7812317b47367b8ce110e45fe92b47810e055ab36a24f26e835"
     },
@@ -495,6 +606,16 @@
         "readOnlyHint": false,
         "title": "OFAC sanctions screening"
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -503,7 +624,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "eb1b1f6cacd75de0ed736c5fb975619344eb09a5382c18ca59313462722cfcd3"
     },
@@ -553,6 +675,16 @@
         "readOnlyHint": false,
         "title": "Sunrise and sunset times"
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -561,7 +693,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "6ea2e3726af40b45e7a2cdff75e141d474f101fb812789b0b162fa2754a890fa"
     },
@@ -606,6 +739,16 @@
         "readOnlyHint": false,
         "title": "Weather forecast"
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -614,7 +757,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "f2c8399f6aedad7951d0a5b67ccf219f147373fc4110e598bc98b871eaa008d5"
     },
@@ -660,6 +804,16 @@
         "readOnlyHint": false,
         "title": "Find the right paid x402 API"
       },
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": false,
@@ -668,7 +822,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation openWorldHint=true and readOnlyHint=false: acts on the outside world"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "e54f9e53205da2ac5668a79aedf09a694808eb6f503e999fa09719c43ee7da61"
     },
@@ -697,6 +852,16 @@
         "readOnlyHint": true,
         "title": "x402 API finder preview"
       },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": true,
@@ -705,10 +870,12 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "5a849ddad68a30e778d8dc373ca84acc8247165d109a3f0d58726565bcedee67"
     }
   ],
-  "findings": []
+  "findings": [],
+  "reclassified_from_schema": "0.1"
 }

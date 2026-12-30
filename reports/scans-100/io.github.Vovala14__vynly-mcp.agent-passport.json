@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:57:31Z",
   "server": {
     "name": "vynly-mcp",
@@ -14,6 +14,17 @@
   },
   "summary": {
     "tool_count": 10,
+    "by_effect": {
+      "read": 3,
+      "write": 5,
+      "destructive": 2,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 5,
+      "external": 5,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 2,
       "write": 3,
@@ -22,10 +33,11 @@
       "unknown": 0
     },
     "annotated_tools": 0,
+    "annotation_coverage": 0.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "75e6c336fc11fffd4d2a20882620efe317e2175a47cc447abe6b223f12dfe217",
+  "capability_hash": "d1216c89a41287d6949ecb9e07ac25ecbd34db20c9ddc933849ce81feeaf336c",
   "tools": [
     {
       "name": "vynly_comment",
@@ -56,6 +68,16 @@
         }
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'comment'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -64,7 +86,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'comment'"
+        "effect: tool name contains 'comment'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "f8722e32f67a886689e1c4d65d6ff81aa5d71160aebdd76cf92e638a07581fff"
     },
@@ -88,6 +111,16 @@
         }
       },
       "annotations": {},
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'delete'"
+      ],
+      "reach_reasons": [
+        "description mentions 'https://'"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": null,
@@ -96,7 +129,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'delete'"
+        "effect: tool name contains 'delete'",
+        "reach: description mentions 'https://'"
       ],
       "tool_hash": "97b97a503e0473a445e22bbb06b74d3c6f66647d153c9f1f4e4851dd78c4e3d2"
     },
@@ -125,6 +159,16 @@
         }
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'follow'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -133,7 +177,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'follow'"
+        "effect: tool name contains 'follow'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "f4a27b6368ccb75fbf7c8c663e70c70a8065586430f6c8e809d5ff690775fc46"
     },
@@ -157,6 +202,16 @@
         }
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'like'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -165,7 +220,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'like'"
+        "effect: tool name contains 'like'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "828fd9d12799ff7e485c7cbe6a7ddb0655cd3ccf8fdf6b59b7497b4e992746d1"
     },
@@ -297,6 +353,16 @@
         }
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'post'"
+      ],
+      "reach_reasons": [
+        "description mentions 'https://'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -305,7 +371,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "description starts with 'publish'"
+        "effect: tool name contains 'post'",
+        "reach: description mentions 'https://'"
       ],
       "tool_hash": "808e476e925b41b357428818d4e026e2b9c2839165208c5e6847bf7fc9ccc7ab"
     },
@@ -390,6 +457,16 @@
         }
       },
       "annotations": {},
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "description enumerates operations including delete"
+      ],
+      "reach_reasons": [
+        "description starts with 'publish'"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": null,
@@ -398,7 +475,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "description enumerates operations including delete"
+        "effect: description enumerates operations including delete",
+        "reach: description starts with 'publish'"
       ],
       "tool_hash": "c2941b6139e8cf67c632cc2928a0b41eb0467720fc640871d96245697a9a7261"
     },
@@ -460,6 +538,16 @@
         }
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'post'"
+      ],
+      "reach_reasons": [
+        "description mentions 'https://'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -468,7 +556,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "description starts with 'publish'"
+        "effect: tool name contains 'post'",
+        "reach: description mentions 'https://'"
       ],
       "tool_hash": "a57d28f3327165db88b4c78e5e42f32315ad7e2d746f9f6db4c210b7530b198e"
     },
@@ -498,6 +587,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'read'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'feed'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -506,7 +605,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'feed'"
+        "effect: tool name contains 'read'",
+        "reach: tool name contains 'feed'"
       ],
       "tool_hash": "1e365fbc37e7190ddf11c253ba3b7cedfa45bd79e02255f1151774a54c608a8a"
     },
@@ -533,6 +633,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'read'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -541,7 +651,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'read'"
+        "effect: tool name contains 'read'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "ca8a712a17767c8a9c1fd0269578f798089525437fad37e0e3aeb7a53dce97dc"
     },
@@ -567,6 +678,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'search'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -575,7 +696,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'search'"
+        "effect: tool name contains 'search'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "7889de16f6f1e233e8b4ce955d350b2b1c14dcf39126e5f8828c4deb2b21d1ba"
     }
@@ -641,5 +763,6 @@
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

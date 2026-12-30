@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:54:51Z",
   "server": {
     "name": "gpu-bridge",
@@ -14,6 +14,17 @@
   },
   "summary": {
     "tool_count": 5,
+    "by_effect": {
+      "read": 4,
+      "write": 1,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 5,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 4,
       "write": 1,
@@ -22,10 +33,11 @@
       "unknown": 0
     },
     "annotated_tools": 0,
+    "annotation_coverage": 0.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "ccb9281864e3086932d63cac8d8b2407b0bb27b7ac733b60dfdfd6a9bacb7ad3",
+  "capability_hash": "a84e5abf76dd07fd79c6aeb01f5508328826ca44e1ab2cc33c9d291470c698bc",
   "tools": [
     {
       "name": "gpu_balance",
@@ -35,6 +47,16 @@
         "properties": {}
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "description starts with 'check'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -43,7 +65,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "description starts with 'check'"
+        "effect: description starts with 'check'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "630668f6b287be16a076659a3838cc24e500a58ec0064140a9f7b6b74c7b4c79"
     },
@@ -55,6 +78,16 @@
         "properties": {}
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "description starts with 'list'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -63,7 +96,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "description starts with 'list'"
+        "effect: description starts with 'list'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "703fa8003b2f167948cfcd90545f6153e8e2cf1bcefc1c76d5cf857c21606119"
     },
@@ -87,6 +121,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'estimate'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -95,7 +139,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'estimate'"
+        "effect: tool name contains 'estimate'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "2244d8d879599854d4824a9f6714494817516b90af028c5f8d63a0f810b5131b"
     },
@@ -128,6 +173,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'run'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -136,7 +191,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'run'"
+        "effect: tool name contains 'run'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "68ad20a0a3835ef2270e4c0314a884a58b5f0632ea449abe9299c56c978387a4"
     },
@@ -156,6 +212,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'status'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -164,7 +230,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'status'"
+        "effect: tool name contains 'status'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "314bab1449ddb8813dc84e9ddd9d57efec3249003d5bdf281ec4ca452c81905a"
     }
@@ -195,5 +262,6 @@
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

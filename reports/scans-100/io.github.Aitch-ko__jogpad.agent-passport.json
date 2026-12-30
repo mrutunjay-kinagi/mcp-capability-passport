@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T19:01:21Z",
   "server": {
     "name": "jogpad",
@@ -18,6 +18,17 @@
   },
   "summary": {
     "tool_count": 4,
+    "by_effect": {
+      "read": 4,
+      "write": 0,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 4,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 4,
       "write": 0,
@@ -26,10 +37,11 @@
       "unknown": 0
     },
     "annotated_tools": 4,
+    "annotation_coverage": 1.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "23e2c2a9851fa308b81b2b4c76c50fd7356d887106bfeb6098f2cf395b9a82f6",
+  "capability_hash": "7d914e6fbd2d418c1f28d414aced46e6b8f80b48620a843bf688207c2f7b1ba5",
   "tools": [
     {
       "name": "jogpad_pad",
@@ -43,6 +55,16 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -51,7 +73,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "09596022b693371b2f27bc8dc90699e1715b4c4c6ad85d1ad4ebf5fdc5b75798"
     },
@@ -67,6 +90,16 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -75,7 +108,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "da484c3243e2da1d106f878c26c4ac863718f01789f17051ab220729006370df"
     },
@@ -91,6 +125,16 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -99,7 +143,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "a18ba68d54ed797b4026edbdf87afc275e4259240640ced2dce47ccc226f76ee"
     },
@@ -120,6 +165,16 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -128,10 +183,12 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "657d838979ab19d1a43d0b2a379b3aa333dcae4c7f6b52e6dcff362e27fd2e3f"
     }
   ],
-  "findings": []
+  "findings": [],
+  "reclassified_from_schema": "0.1"
 }

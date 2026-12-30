@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:55:33Z",
   "server": {
     "name": "buddy-mcp",
@@ -14,6 +14,17 @@
   },
   "summary": {
     "tool_count": 9,
+    "by_effect": {
+      "read": 3,
+      "write": 5,
+      "destructive": 0,
+      "unknown": 1
+    },
+    "by_reach": {
+      "local": 9,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 3,
       "write": 5,
@@ -22,10 +33,11 @@
       "unknown": 1
     },
     "annotated_tools": 0,
+    "annotation_coverage": 0.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "7d6974aab074120ecc1a801917e937844cdeff442664ce48a5c06ffcec57735e",
+  "capability_hash": "636834fe64dad921a6b77727090c3acde43b961318f3c9941f4fef2406678eb9",
   "tools": [
     {
       "name": "buddy_talk",
@@ -40,6 +52,16 @@
         }
       },
       "annotations": {},
+      "effect": "unknown",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "no annotation and no reliable name or description signal"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "unknown",
       "flags": {
         "read_only": null,
@@ -48,7 +70,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "no annotation and no reliable name or description signal"
+        "effect: no annotation and no reliable name or description signal",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "e409af6450e00b3505b3a16433991fe195378577905241e46234b6cbd123a444"
     },
@@ -65,6 +88,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'audit'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -73,7 +106,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'audit'"
+        "effect: tool name contains 'audit'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "5c8b5b26549aea84d042ddb393791b2a069d168be24038640b7bf389e89c2300"
     },
@@ -85,6 +119,16 @@
         "properties": {}
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'deactivate'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -93,7 +137,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'deactivate'"
+        "effect: tool name starts with 'deactivate'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "2c7b315efaf5eade6ae1f8bdee540da98bddb511cf0dde523df18fa653ec5556"
     },
@@ -110,6 +155,16 @@
         }
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'export'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -118,7 +173,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'export'"
+        "effect: tool name starts with 'export'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "75bc430ef3cb016f30d16cf64d595776bdb5dfe2135e5c87093696b75fc9a17f"
     },
@@ -135,6 +191,16 @@
         }
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'export'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -143,7 +209,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'export'"
+        "effect: tool name starts with 'export'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "1f6d81526c91e1ef2bcc629000a6805aab0b624bfe9519e8ec6d31e75c94125e"
     },
@@ -155,6 +222,16 @@
         "properties": {}
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'pet'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -163,7 +240,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'pet'"
+        "effect: tool name starts with 'pet'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "60d1ea2a2cafe9cbfb6dd6432b7eeda02be97e5e5b0870e8c6213185813bab8a"
     },
@@ -175,6 +253,16 @@
         "properties": {}
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'reroll'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -183,7 +271,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'reroll'"
+        "effect: tool name starts with 'reroll'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "ca019ba8de71c7c9d185c8d2cc78d623ddbe1ce563c5f27284f2be7d2678eb1f"
     },
@@ -200,6 +289,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'verdict'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -208,7 +307,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'verdict'"
+        "effect: tool name contains 'verdict'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "73a20e2622185194dec69dd278503748adc1b1cddfc9886b924ef6c2f826fe32"
     },
@@ -220,6 +320,16 @@
         "properties": {}
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'view'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -228,7 +338,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'view'"
+        "effect: tool name starts with 'view'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "ef06a4398ca693364851341f09321861cb0fe4661319b0c738462444b6f1b970"
     }
@@ -242,7 +353,7 @@
     {
       "tool": "buddy_talk",
       "kind": "unknown_capability",
-      "detail": "could not classify capability from annotations, name or description"
+      "detail": "could not classify effect from annotations, name or description"
     },
     {
       "tool": "chaos_audit",
@@ -284,5 +395,6 @@
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

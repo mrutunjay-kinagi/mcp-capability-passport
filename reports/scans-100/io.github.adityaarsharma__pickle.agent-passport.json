@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:57:10Z",
   "server": {
     "name": "pickle-mcp-remote",
@@ -14,6 +14,17 @@
   },
   "summary": {
     "tool_count": 57,
+    "by_effect": {
+      "read": 31,
+      "write": 22,
+      "destructive": 4,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 1,
+      "external": 56,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 0,
       "write": 1,
@@ -22,10 +33,11 @@
       "unknown": 0
     },
     "annotated_tools": 0,
+    "annotation_coverage": 0.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "7a90c0004c75a159eb82cca86841d0e2b323019b0dd21249f4a3363e149119bb",
+  "capability_hash": "8843cd81db66822b9ab24f276ed210cf124657e90547171ca7a3a31b6b42d262",
   "tools": [
     {
       "name": "clickup_add_task_watcher",
@@ -54,6 +66,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'add'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -62,7 +84,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'add'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "d22d5a9ae161eb3216577d8fc0805f1b34a9741e91fbd0d69b525394de2c1eba"
     },
@@ -111,6 +134,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'create'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -119,7 +152,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'create'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "aaf8e3151a3534bd6bf07bc18852fa0ec693e53dfaf0dc3599de48b8ba883223"
     },
@@ -156,6 +190,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'create'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -164,7 +208,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'create'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "3189a0f108d40a5d543b9a8f754bec91ef28b2da5ba5b08f103fe8ebef16cb0e"
     },
@@ -210,6 +255,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'create'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -218,7 +273,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'create'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "7621246aaf7e2efe9faca01d387d565a3ec60f3e6616d75da071b6592048a7ad"
     },
@@ -249,6 +305,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'create'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -257,7 +323,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'create'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "390e44d49f53fe3552253297a938751360c7000302947067ebd4b257f2f205ed"
     },
@@ -296,6 +363,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'create'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -304,7 +381,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'create'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "a770faad67bf9b4fb9996e2d4eac932ba701818a952bf56f033cc534577cc0ab"
     },
@@ -443,6 +521,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'create'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -451,7 +539,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'create'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "f50101c2f7eac1ad585d5cc7c09db0d56c520e151281fa6d58200e9a54a6cfe3"
     },
@@ -542,6 +631,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'create'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -550,7 +649,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'create'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "46cb2253ffc10bee33efc59be53ab6bb282efcbab5e4c23ca8fd57abc12d49e1"
     },
@@ -587,6 +687,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'create'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -595,7 +705,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'create'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "bbbb1d94573c8f9c4bf4f74d38841c657044652c8a7c97002a8a7b43aba13765"
     },
@@ -623,6 +734,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'create'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -631,7 +752,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'create'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "6c20c11cc6c481e357c6966a495f92be73bf029c716c6f2a12ac059c3d9cb703"
     },
@@ -659,6 +781,16 @@
         ]
       },
       "annotations": {},
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'delete'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": null,
@@ -667,7 +799,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'delete'"
+        "effect: tool name contains 'delete'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "478fab0b5ae17272ad0c154909647da2ecdb09e0b90fe9b0bc2ab2310ed36607"
     },
@@ -687,6 +820,16 @@
         ]
       },
       "annotations": {},
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'delete'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": null,
@@ -695,7 +838,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'delete'"
+        "effect: tool name contains 'delete'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "778ca9e1d8849e5d694a9e62da52da7dca67225adc9757a455dcd9861870d5d1"
     },
@@ -721,6 +865,16 @@
         ]
       },
       "annotations": {},
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'delete'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": null,
@@ -729,7 +883,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'delete'"
+        "effect: tool name contains 'delete'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "bbadd745296a838635bf6947d163fcafe4471d2af7479e924d413c10e2af805c"
     },
@@ -882,6 +1037,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'filter'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -890,7 +1055,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'filter'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "cee203e2a17c37cd00eb39d2985d2ee85bc3ddaf21b9c239bdac1d1ee82dbf4d"
     },
@@ -913,6 +1079,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'find'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -921,7 +1097,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'find'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "59ac5e682acf36847ced262f1a49b3e66a2152b877066a0d3fe8af9d2ab5f103"
     },
@@ -944,6 +1121,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -952,7 +1139,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "d5f6eec2fd537ac169245eba267c54322346e8815445cd8b1591cb7d7baf94ff"
     },
@@ -983,6 +1171,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -991,7 +1189,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "6d086389ec39b8d91aea380ef83563778677dce2d69fa78fcdf40489db28ce10"
     },
@@ -1018,6 +1217,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1026,7 +1235,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "622e5525dc8e80eb307b836172c1548514bc1eb127f15b6474f01b0a6fd81f79"
     },
@@ -1062,6 +1272,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1070,7 +1290,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "6512d84754eab10cb1a97581eb93bca576b20c989249d8873c251ff727d64df4"
     },
@@ -1093,6 +1314,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1101,7 +1332,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "f1eadf68d0f6997fe85cb9c22fbd409e1a46e136fc999d1148d19adb62358fa4"
     },
@@ -1128,6 +1360,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1136,7 +1378,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "d225c97274808da14d358d7a2b93b8ee9864b0b7ad16c53f5d3367471e2fd52d"
     },
@@ -1159,6 +1402,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1167,7 +1420,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "f4ebe49fd3796e2fbf2100f89e8ceae5cfd41596aab2bbcc20c02799a65ac202"
     },
@@ -1187,6 +1441,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1195,7 +1459,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "72bb8fa611ed710852f0efd8fe42319b257d271b49c3d483f3f3996d61a4e4dd"
     },
@@ -1221,6 +1486,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'comments'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1229,7 +1504,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'comments'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "aac8c298113877602a4ba12c1658e5809a1405e22570e92ee5053c30658deeb8"
     },
@@ -1249,6 +1525,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1257,7 +1543,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "53b60524df49f42dc609b96f3cf5787913b03f643d24015c18c3e2ce5a84520f"
     },
@@ -1354,6 +1641,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1362,7 +1659,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "25c4f3b23e0db53ae035f60803ee92509fecbc0909bea908715d7b89fdf98820"
     },
@@ -1385,6 +1683,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1393,7 +1701,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "5b42ab8ac5028a53559ef9106306909f165016419582588090d957a76e2d484a"
     },
@@ -1413,6 +1722,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1421,7 +1740,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "06ab336fdedb699141813ff219926849a00c0aa09f0fbcaaf464263bd792319b"
     },
@@ -1453,6 +1773,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1461,7 +1791,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "1cd9fd783502b0e1b85fe141081dde820d842d54002763ceb4b1a97db40f28ca"
     },
@@ -1493,6 +1824,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'comments'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1501,7 +1842,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'comments'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "9c0921a47cbdea20b7dd8eab7656bcfce759cc5b2d177d28312b2c849b446806"
     },
@@ -1521,6 +1863,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1529,7 +1881,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "04f17b38d11a3ee04e513c74390d9356527d9ed63e7ec107e685c70400897498"
     },
@@ -1549,6 +1902,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'comments'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1557,7 +1920,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'comments'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "1c9d1c6318059f865f1bb565e1fa35b0f095b811b9c1ee88ab9d3a0c063d4088"
     },
@@ -1573,6 +1937,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1581,7 +1955,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "d5804c88b449de842c9570f4fc54c0d1f9882ef9f8bcba92f3917a3fae97e2a9"
     },
@@ -1597,6 +1972,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1605,7 +1990,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "6253db4b2d64e263cf82e0f1ef053168a6e6c050155eea9c2eb4b6304f205a0a"
     },
@@ -1634,6 +2020,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "description starts with 'add'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1642,7 +2038,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: description starts with 'add'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "6084d4641607f65223883ccf8bda138250f2362a01ba3df920179e406ee789ad"
     },
@@ -1672,6 +2069,16 @@
         ]
       },
       "annotations": {},
+      "effect": "destructive",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'remove'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "destructive",
       "flags": {
         "read_only": null,
@@ -1680,7 +2087,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'remove'"
+        "effect: tool name contains 'remove'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "864a1264b83c7c73affd14c53de0e8afc3b427e2ffcdcf98bb07e6f12edec46d"
     },
@@ -1712,6 +2120,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'resolve'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1720,7 +2138,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'resolve'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "006c853e6ef95f6eece85a66b00b090d01de9fce5973c288c2b20c737901c114"
     },
@@ -1756,6 +2175,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'search'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1764,7 +2193,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'search'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "705d43598c5c93d36474d42b32d336c8ee9aecfc6cce39b90e72bdb604ac5eb2"
     },
@@ -1792,6 +2222,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'search'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1800,7 +2240,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'search'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "355ca3fe0e29c544492bedf868668a05ceec7248b0b3a57a82412cc609cb3bce"
     },
@@ -1835,6 +2276,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'send'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1843,7 +2294,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'send'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "5d878a4285e3b1f58f8959389ba84848dca26491eb9a6d3c7f4167008a25b15a"
     },
@@ -1876,6 +2328,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'send'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1884,7 +2346,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'send'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "95be2995b6bfdcfaf3a9702896201c6cdd160af72f3a0b1ce2eb1f4362e37595"
     },
@@ -1921,6 +2384,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'set'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1929,7 +2402,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'set'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "e1e32cc9f2c1a13cc0d29f45eff212d1d20f8e3cc369d0e7d1317082dc6b8789"
     },
@@ -1962,6 +2436,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'update'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -1970,7 +2454,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'update'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "0463a7e499c14c3402019e8d0168010f26782b33e3f33a2c584cef4a8ffd1bf7"
     },
@@ -2001,6 +2486,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'update'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -2009,7 +2504,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'update'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "88b282186db685e2e14090921e349bd5370811a9e460e5c566bdf90f5399f2c3"
     },
@@ -2046,6 +2542,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'update'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -2054,7 +2560,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'update'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "4b37bac1c5a87bbccc1adae231a283f16f6543121c023b42055887e551ae5852"
     },
@@ -2150,6 +2657,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'update'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'clickup'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -2158,7 +2675,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'clickup'"
+        "effect: tool name contains 'update'",
+        "reach: tool name contains 'clickup'"
       ],
       "tool_hash": "106274d6915b9e6ff1fd7635ca0430b42d58823df3aaf400cac547085cec845e"
     },
@@ -2180,6 +2698,16 @@
         }
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'setup'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -2188,7 +2716,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'setup'"
+        "effect: tool name contains 'setup'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "91348789a62c1a60e778c14827454809b4a2e43f554537e23775fd2051c10995"
     },
@@ -2225,6 +2754,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'slack'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -2233,7 +2772,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'slack'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'slack'"
       ],
       "tool_hash": "f628829fff6d32cf8b547f329cb4f83a398b9edd253fa7d391e20e3cb00acccc"
     },
@@ -2262,6 +2802,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'list'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'slack'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -2270,7 +2820,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'slack'"
+        "effect: tool name contains 'list'",
+        "reach: tool name contains 'slack'"
       ],
       "tool_hash": "ee6b04644a465909f2c2b45cfc1dcc1a662d18d13f32b4e666a9a04b8d79ef49"
     },
@@ -2295,6 +2846,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'list'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'slack'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -2303,7 +2864,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'slack'"
+        "effect: tool name contains 'list'",
+        "reach: tool name contains 'slack'"
       ],
       "tool_hash": "b3ba75359e9a2241c7a7187922325ea5c6fd1d02a0b1d48590a78129f65ec352"
     },
@@ -2329,6 +2891,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'list'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'slack'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -2337,7 +2909,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'slack'"
+        "effect: tool name contains 'list'",
+        "reach: tool name contains 'slack'"
       ],
       "tool_hash": "4dfc65d7ebd32d713aafd238c78738b7d1ec32a52d375d895aa0b6d10e5d622a"
     },
@@ -2375,6 +2948,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'search'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'slack'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -2383,7 +2966,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'slack'"
+        "effect: tool name contains 'search'",
+        "reach: tool name contains 'slack'"
       ],
       "tool_hash": "9d3659c83b8084ddfd6dc81ad60a0153eb2d2e2bf352fa8292dacb48da5629f8"
     },
@@ -2417,6 +3001,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'teams'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -2425,7 +3019,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'teams'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'teams'"
       ],
       "tool_hash": "96e954017a568a48ee0d13679db6e3189a9efc4f221dc46829b7cee0b274bccf"
     },
@@ -2454,6 +3049,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'get'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'teams'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -2462,7 +3067,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'teams'"
+        "effect: tool name contains 'get'",
+        "reach: tool name contains 'teams'"
       ],
       "tool_hash": "72adcea704082d93775b615df26e885ed774d1058c5444bf23a74813dce5411c"
     },
@@ -2483,6 +3089,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'list'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'teams'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -2491,7 +3107,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'teams'"
+        "effect: tool name contains 'list'",
+        "reach: tool name contains 'teams'"
       ],
       "tool_hash": "f0d24a7b4ab71e164462f20455307824b35b201e83a866a8ea84c72d06d98dda"
     },
@@ -2510,6 +3127,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'list'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'teams'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -2518,7 +3145,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'teams'"
+        "effect: tool name contains 'list'",
+        "reach: tool name contains 'teams'"
       ],
       "tool_hash": "ef4703c5bc9612f423d0a11e37714f58c77a84869d1e9bd62716f67c08cfb0b2"
     },
@@ -2537,6 +3165,16 @@
         }
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'list'"
+      ],
+      "reach_reasons": [
+        "tool name contains 'teams'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -2545,7 +3183,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'teams'"
+        "effect: tool name contains 'list'",
+        "reach: tool name contains 'teams'"
       ],
       "tool_hash": "70a7bcdb3e4ac886b3e113468e2f4babaae537bd091347ecb0f8704189221426"
     }
@@ -2861,5 +3500,6 @@
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

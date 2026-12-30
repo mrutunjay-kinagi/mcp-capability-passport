@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:58:57Z",
   "server": {
     "name": "calcport",
@@ -15,6 +15,17 @@
   },
   "summary": {
     "tool_count": 5,
+    "by_effect": {
+      "read": 4,
+      "write": 1,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 5,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 4,
       "write": 1,
@@ -23,10 +34,11 @@
       "unknown": 0
     },
     "annotated_tools": 0,
+    "annotation_coverage": 0.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "30ca49c37316652b66fb7a0539c9db50f148cda55fae890bd3142963219110dc",
+  "capability_hash": "038a453b79d5bda5ac9ffdf8f63bee5c3246ad1b0467ced487c4426491b9ec50",
   "tools": [
     {
       "name": "add",
@@ -49,6 +61,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'add'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -57,7 +79,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'add'"
+        "effect: tool name starts with 'add'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "43af482a9a5b108e08218f5a8fd22d08f2125a246b78d9f18ef21a2c66cc3b82"
     },
@@ -77,6 +100,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'calculate'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -85,7 +118,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'calculate'"
+        "effect: tool name starts with 'calculate'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "fd9c3157419d59b8e4ce1968912f5e2defa8de24e7d19cda857a45e9b987154e"
     },
@@ -110,6 +144,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'divide'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -118,7 +162,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'divide'"
+        "effect: tool name starts with 'divide'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "b083058b6405a36ff95cc03f23771c520917ad4b3a2fffd93cd558cd1a9e2d14"
     },
@@ -143,6 +188,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'multiply'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -151,7 +206,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'multiply'"
+        "effect: tool name starts with 'multiply'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "63f493b0b30683767c4eb13d66d1e50c25a717a6a9337082916bd304b832f5e0"
     },
@@ -176,6 +232,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'subtract'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -184,7 +250,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'subtract'"
+        "effect: tool name starts with 'subtract'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "17611447fc33e4bae092885078f65362ded55e0da5a7d6c2b5bd1b3a5e5e5215"
     }
@@ -203,7 +270,7 @@
     {
       "tool": "calculate",
       "kind": "broad_free_form_params",
-      "detail": "free-form string parameter 'expression'"
+      "detail": "free-form string parameter 'expression' with execution context in name or description"
     },
     {
       "tool": "divide",
@@ -220,5 +287,6 @@
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

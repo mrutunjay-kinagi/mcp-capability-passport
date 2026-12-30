@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:59:58Z",
   "server": {
     "name": "twinrun",
@@ -15,6 +15,17 @@
   },
   "summary": {
     "tool_count": 4,
+    "by_effect": {
+      "read": 1,
+      "write": 3,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 4,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 1,
       "write": 3,
@@ -23,10 +34,11 @@
       "unknown": 0
     },
     "annotated_tools": 4,
+    "annotation_coverage": 1.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "8e0061e595a0e9b7d1235b3b94fd33c5844daa9532a59cb56866eb12d3e48cb6",
+  "capability_hash": "b79686d76393d14b2448d594eb0dfe6b3932f8ff1618103bc64a3b27cdb1267b",
   "tools": [
     {
       "name": "check_change",
@@ -67,6 +79,16 @@
         "destructiveHint": false,
         "openWorldHint": false
       },
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "write",
       "flags": {
         "read_only": false,
@@ -75,7 +97,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "annotation readOnlyHint=false"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "fe180c430353bf4714c2dcad385f4b4f60dec8d4c9c1a8988a5dfc53780c5424"
     },
@@ -96,6 +119,16 @@
         "readOnlyHint": true,
         "openWorldHint": false
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -104,7 +137,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "95ccc89661177890e485a39b70bc9cd86e5f922b3b38ed1a040fcc30fc5a08e5"
     },
@@ -135,6 +169,16 @@
         "destructiveHint": false,
         "openWorldHint": false
       },
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "write",
       "flags": {
         "read_only": false,
@@ -143,7 +187,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "annotation readOnlyHint=false"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "c497b596009fae55a01c4a8804fdce9bdf53640293d7b8e02a02428dab5c01fa"
     },
@@ -174,6 +219,16 @@
         "destructiveHint": false,
         "openWorldHint": false
       },
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "write",
       "flags": {
         "read_only": false,
@@ -182,10 +237,12 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "annotation readOnlyHint=false"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "3dba8c297847753a1925ea23c8ec66af0d8d3fc4d2357c882edc48dc5ed06f05"
     }
   ],
-  "findings": []
+  "findings": [],
+  "reclassified_from_schema": "0.1"
 }

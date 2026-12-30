@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:59:08Z",
   "server": {
     "name": "koschei",
@@ -13,6 +13,17 @@
   },
   "summary": {
     "tool_count": 3,
+    "by_effect": {
+      "read": 2,
+      "write": 1,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 3,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 2,
       "write": 1,
@@ -21,10 +32,11 @@
       "unknown": 0
     },
     "annotated_tools": 3,
+    "annotation_coverage": 1.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "1e71b7788b3dcc1b00e3c6035e58f826cf8dfa10a6288b7cfcb2b3bced8ee0bd",
+  "capability_hash": "3ff052d65d26012f1ee1b0bec1ed3dd24130397dafefdf4d115f1c5bde2a7bcb",
   "tools": [
     {
       "name": "koschei_check",
@@ -45,6 +57,16 @@
       "annotations": {
         "readOnlyHint": true
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -53,7 +75,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "d09cc05005428ad2fc57babcc142f304f147428a93039220892f5d378f9f6e13"
     },
@@ -68,6 +91,16 @@
       "annotations": {
         "readOnlyHint": true
       },
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "high",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": true,
@@ -76,7 +109,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true"
+        "effect: annotation readOnlyHint=true",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "a301eeec7a7c24f50d22a5a1b150989cc37912a332544f405186db31f4d5a9fb"
     },
@@ -100,6 +134,16 @@
         "readOnlyHint": false,
         "openWorldHint": false
       },
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=false"
+      ],
       "capability": "write",
       "flags": {
         "read_only": false,
@@ -108,10 +152,12 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "annotation readOnlyHint=false"
+        "effect: annotation readOnlyHint=false",
+        "reach: annotation openWorldHint=false"
       ],
       "tool_hash": "ce04946d178374724b368de3926d420b9c130c2a005f6473faf009c81a9fa251"
     }
   ],
-  "findings": []
+  "findings": [],
+  "reclassified_from_schema": "0.1"
 }

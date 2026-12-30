@@ -1,0 +1,840 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:59:24Z",
+  "server": {
+    "name": "thunderbird-cli",
+    "version": "1.3.0",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "thunderbird-cli-mcp@1.3.0"
+    ],
+    "registry_name": "io.github.vitalio-sh/thunderbird-cli"
+  },
+  "summary": {
+    "tool_count": 12,
+    "by_capability": {
+      "read": 0,
+      "write": 0,
+      "destructive": 0,
+      "external": 12,
+      "unknown": 0
+    },
+    "annotated_tools": 0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "5c4a39429efef2150a514fac0031a7182c8b9b2e5c7e5e5dafe8a352fdad6870",
+  "tools": [
+    {
+      "name": "email_archive",
+      "description": "Archive, move, or delete messages. Operations: 'archive' (move to archive folder), 'move' (to specific folder), 'delete' (to trash). Permanent delete requires confirm=true.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "messageIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Message IDs"
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "archive",
+              "move",
+              "delete"
+            ],
+            "description": "Operation type"
+          },
+          "destinationFolderId": {
+            "type": "string",
+            "description": "Required for 'move' operation"
+          },
+          "permanent": {
+            "type": "boolean",
+            "description": "For delete: skip trash (requires confirm)"
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "Required for permanent delete"
+          }
+        },
+        "required": [
+          "messageIds",
+          "operation"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "tool_hash": "1da0a3d3000ea848df804bccc98e929593ac83608ffb4087e4d23ddd1f2b20d7"
+    },
+    {
+      "name": "email_attachments",
+      "description": "Attachments. 'list' returns a message's attachment metadata; 'download' returns base64 file data (partName from list). 'available' lists the files in the user's attachments folder that email_compose/reply/forward can attach (by name).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Message ID"
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "list",
+              "download",
+              "available"
+            ],
+            "description": "list / download a message's attachments, or 'available' outgoing files"
+          },
+          "partName": {
+            "type": "string",
+            "description": "Required for download \u2014 get from list operation"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "tool_hash": "cfbf662be3afd065e987f0d70b10f8e88d3cdb8144ebfae0867fab1074421c90"
+    },
+    {
+      "name": "email_compose",
+      "description": "Compose a new email. Default mode is 'draft' (saved to Drafts folder, not sent). Use mode='send' to send immediately, mode='open' to open in Thunderbird's compose window for human review. ALWAYS prefer draft mode unless the human explicitly asked to send.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Recipient(s), comma-separated for multiple"
+          },
+          "cc": {
+            "type": "string",
+            "description": "CC recipients"
+          },
+          "bcc": {
+            "type": "string",
+            "description": "BCC recipients"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject line"
+          },
+          "body": {
+            "type": "string",
+            "description": "Message body (plain text)"
+          },
+          "html": {
+            "type": "boolean",
+            "description": "Treat body as HTML",
+            "default": false
+          },
+          "from": {
+            "type": "string",
+            "description": "Sender: an identity's email address (e.g. me@example.org) or its identity ID. email_stats lists each account's identities (id, email, name)."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "highest",
+              "high",
+              "normal",
+              "low",
+              "lowest"
+            ]
+          },
+          "attachments": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "pattern": "^[^./\\\\][^/\\\\]*$"
+            },
+            "description": "File NAMES (not paths) from the user's attachments folder (TB_ATTACH_DIR, default ~/thunderbird-cli-attachments). Use email_attachments operation 'available' to see them. Only files the user placed there can be attached; never ask for other paths."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "open",
+              "send"
+            ],
+            "description": "draft (default, saves silently), open (compose window for the user), send (only if the user allowed direct sending in the add-on options; otherwise SEND_DISABLED, then save a draft instead)",
+            "default": "draft"
+          }
+        },
+        "required": [
+          "to",
+          "body"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "tool_hash": "054dbd03d8f481583600725fd8a1c2c7738db9b4892ebd645dad36a0e2c7b503"
+    },
+    {
+      "name": "email_folders",
+      "description": "List folders for an account or get folder info with message counts. Operations: 'list' (folders for account), 'all' (across all accounts), 'info' (one folder). 'sync' is unsupported (the WebExtension API cannot trigger IMAP sync) and returns an error; ask the user to use Thunderbird's Get Messages.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "list",
+              "all",
+              "info",
+              "sync"
+            ],
+            "description": "Operation type"
+          },
+          "accountId": {
+            "type": "string",
+            "description": "Required for 'list' operation"
+          },
+          "folderId": {
+            "type": "string",
+            "description": "Required for 'info' and 'sync' operations"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "tool_hash": "016076b6f23a8d229a55b17b59e356c28ed462abbcabbc3cea70fc2097d4ceb5"
+    },
+    {
+      "name": "email_forward",
+      "description": "Forward a message to a new recipient. Default mode is 'draft' for human review.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Message ID to forward"
+          },
+          "to": {
+            "type": "string",
+            "description": "Recipient address"
+          },
+          "body": {
+            "type": "string",
+            "description": "Optional additional text"
+          },
+          "inline": {
+            "type": "boolean",
+            "default": false,
+            "description": "Forward inline, preserving Thunderbird's quotation and attachments. Default: forward as an attached message."
+          },
+          "attachments": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "pattern": "^[^./\\\\][^/\\\\]*$"
+            },
+            "description": "File NAMES (not paths) from the user's attachments folder (TB_ATTACH_DIR, default ~/thunderbird-cli-attachments). Use email_attachments operation 'available' to see them. Only files the user placed there can be attached; never ask for other paths."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "open",
+              "send"
+            ],
+            "description": "draft (default, saves silently), open (compose window for the user), send (only if the user allowed direct sending in the add-on options; otherwise SEND_DISABLED, then save a draft instead)",
+            "default": "draft"
+          }
+        },
+        "required": [
+          "messageId",
+          "to"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "tool_hash": "c3854d434734f2ebfc6b73bbe304110d8d91ea2b5e18ac44ea090277b76075b8"
+    },
+    {
+      "name": "email_list",
+      "description": "List messages in a specific folder. Use email_folders first to get folder IDs. Supports pagination and sorting.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folderId": {
+            "type": "string",
+            "description": "Folder ID (e.g. 'account1://INBOX')"
+          },
+          "unread": {
+            "type": "boolean",
+            "description": "Unread only"
+          },
+          "flagged": {
+            "type": "boolean",
+            "description": "Flagged only"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Skip first N (pagination)"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "date",
+              "from",
+              "subject",
+              "size"
+            ],
+            "description": "Sort field"
+          },
+          "sortOrder": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Sort direction"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Max results",
+            "default": 25
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "id",
+                "date",
+                "dateLocal",
+                "author",
+                "subject",
+                "read",
+                "flagged",
+                "junk",
+                "size",
+                "tags",
+                "folder",
+                "recipients",
+                "ccList",
+                "bccList",
+                "headerMessageId"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Return only these fields for each message (id is always included), e.g. [\"dateLocal\", \"author\", \"subject\"]. Cuts the response size."
+          }
+        },
+        "required": [
+          "folderId"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "tool_hash": "3c8edc690c1a95d4d3cbddbd70c206a29125b850163714168b878674303f3633"
+    },
+    {
+      "name": "email_mark",
+      "description": "Update message flags and tags: read/unread, flagged/unflagged, junk/not-junk, and IMAP tag keywords (e.g. $label1). Accepts an array of IDs for batch operations. Use addTags/removeTags to change tags without touching the others; `tags` replaces the whole set.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "messageIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Message IDs"
+          },
+          "read": {
+            "type": "boolean",
+            "description": "Mark as read (true) or unread (false)"
+          },
+          "flagged": {
+            "type": "boolean",
+            "description": "Flag (true) or unflag (false)"
+          },
+          "junk": {
+            "type": "boolean",
+            "description": "Mark junk (true) or not-junk (false)"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Replace all tags with exactly these tag keys (use [] to clear). Cannot be combined with addTags/removeTags"
+          },
+          "addTags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tag keys to add, keeping existing tags (see the tags list from email_stats / tb tags)"
+          },
+          "removeTags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tag keys to remove, keeping the others"
+          }
+        },
+        "required": [
+          "messageIds"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "tool_hash": "d2219e5364a45fb0595f74388124e21574fc2bcac59bd2f1b3af78680e4d8113"
+    },
+    {
+      "name": "email_read",
+      "description": "Read a specific email message. Modes: 'default' (headers + text body; for HTML-only mail the text is converted from the HTML with hidden content removed, marked textFromHtml), 'headers' (cheapest), 'full' (adds the HTML), 'raw' (RFC822). Use maxBody to truncate long messages.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Thunderbird internal message ID"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "default",
+              "headers",
+              "full",
+              "raw",
+              "check-download"
+            ],
+            "description": "Read mode",
+            "default": "default"
+          },
+          "maxBody": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Truncate each body representation (text, HTML, raw) to N characters; 0 = no limit"
+          }
+        },
+        "required": [
+          "messageId"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "tool_hash": "69c948333aa5a7dfa7d436cd09e727a705cee6e0a69be35c278dc0fb0d2c8022"
+    },
+    {
+      "name": "email_reply",
+      "description": "Reply to a message. Default mode is 'draft'. Use mode='send' for immediate send. Set replyAll=true to reply to all recipients.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Message ID to reply to"
+          },
+          "body": {
+            "type": "string",
+            "description": "Reply body"
+          },
+          "replyAll": {
+            "type": "boolean",
+            "description": "Reply to all recipients"
+          },
+          "attachments": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "pattern": "^[^./\\\\][^/\\\\]*$"
+            },
+            "description": "File NAMES (not paths) from the user's attachments folder (TB_ATTACH_DIR, default ~/thunderbird-cli-attachments). Use email_attachments operation 'available' to see them. Only files the user placed there can be attached; never ask for other paths."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "open",
+              "send"
+            ],
+            "description": "draft (default, saves silently), open (compose window for the user), send (only if the user allowed direct sending in the add-on options; otherwise SEND_DISABLED, then save a draft instead)",
+            "default": "draft"
+          }
+        },
+        "required": [
+          "messageId",
+          "body"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "tool_hash": "bf5312ae4372d3e4cc252ddd2dea30f19b3ccefd88997714b411bcbc2248533a"
+    },
+    {
+      "name": "email_search",
+      "description": "Search for emails across all accounts, newest first. Supports filters by sender, recipient, subject, date range, attachments, tags. Excludes junk by default. Use fields to cut the response size.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Full-text search query. Optional when at least one filter is given"
+          },
+          "searchMode": {
+            "type": "string",
+            "enum": [
+              "fulltext",
+              "body"
+            ],
+            "description": "fulltext (default): Thunderbird's search index over subject, body and author \u2014 fast on large mailboxes, needs Global Search enabled in Thunderbird. body: scans message bodies directly \u2014 slow, may time out on big folders."
+          },
+          "accountId": {
+            "type": "string",
+            "description": "Limit to specific account"
+          },
+          "folderId": {
+            "type": "string",
+            "description": "Limit to specific folder"
+          },
+          "from": {
+            "type": "string",
+            "description": "Filter by sender: a full address, or any part of the name or address, such as a domain ('ebay.com', '@ebay.com'). Anything but a full address is matched by the add-on and is slower on big mailboxes; add folderId or since to narrow it."
+          },
+          "to": {
+            "type": "string",
+            "description": "Filter by recipient (To, Cc or Bcc). Same matching as from"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Filter by subject substring"
+          },
+          "unread": {
+            "type": "boolean",
+            "description": "Unread only"
+          },
+          "flagged": {
+            "type": "boolean",
+            "description": "Flagged/starred only"
+          },
+          "tag": {
+            "type": "string",
+            "description": "Filter by tag key (e.g. $label1)"
+          },
+          "since": {
+            "type": "string",
+            "description": "Start date (ISO 8601 or relative: '7d', '2w', '3m', '1y', 'today', 'yesterday')"
+          },
+          "until": {
+            "type": "string",
+            "description": "End date (ISO or relative)"
+          },
+          "hasAttachment": {
+            "type": "boolean",
+            "description": "Only with attachments"
+          },
+          "sizeMin": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Minimum message size in bytes"
+          },
+          "sizeMax": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Maximum message size in bytes"
+          },
+          "includeJunk": {
+            "type": "boolean",
+            "description": "Include junk messages (default: false)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Max results",
+            "default": 25
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "id",
+                "date",
+                "dateLocal",
+                "author",
+                "subject",
+                "read",
+                "flagged",
+                "junk",
+                "size",
+                "tags",
+                "folder",
+                "recipients",
+                "ccList",
+                "bccList",
+                "headerMessageId"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Return only these fields for each message (id is always included), e.g. [\"dateLocal\", \"author\", \"subject\"]. Cuts the response size."
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "tool_hash": "ea8afffc4c2fbc7dcc818e58b89ca2340a827de954b1b31e1869a32a7a3bec91"
+    },
+    {
+      "name": "email_stats",
+      "description": "Get an overview of all email accounts: total accounts, unread counts, message totals, and each account's sender identities (id, email, name) for email_compose `from`. Optionally filter to a single account or include per-folder breakdown. Message dates: `date` is UTC, `dateLocal` is the user's local time.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "description": "Optional: limit stats to a specific account ID"
+          },
+          "includeFolders": {
+            "type": "boolean",
+            "description": "Include per-folder breakdown",
+            "default": false
+          }
+        }
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "tool_hash": "e06604ce60c20444ef7d04daa736534dd841d7a2ef9301592c64ef02654cb373"
+    },
+    {
+      "name": "email_thread",
+      "description": "Get the full conversation thread for a message \u2014 all related messages sorted chronologically, resolved across accounts via References/In-Reply-To headers.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Message ID"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "id",
+                "date",
+                "dateLocal",
+                "author",
+                "subject",
+                "read",
+                "flagged",
+                "junk",
+                "size",
+                "tags",
+                "folder",
+                "recipients",
+                "ccList",
+                "bccList",
+                "headerMessageId"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Return only these fields for each message (id is always included), e.g. [\"dateLocal\", \"author\", \"subject\"]. Cuts the response size."
+          }
+        },
+        "required": [
+          "messageId"
+        ]
+      },
+      "annotations": {},
+      "capability": "external",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "tool_hash": "8b90466589080e7ef41ac22cff98c7ec2547a3c808a0560517a719fcd1cbf9c3"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "email_archive",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "email_attachments",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "email_compose",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "email_folders",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "email_forward",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "email_list",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "email_mark",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "email_read",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "email_reply",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "email_search",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "email_stats",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "email_thread",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    }
+  ]
+}

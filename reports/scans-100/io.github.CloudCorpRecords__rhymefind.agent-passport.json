@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:58:13Z",
   "server": {
     "name": "rhymefind",
@@ -15,6 +15,17 @@
   },
   "summary": {
     "tool_count": 2,
+    "by_effect": {
+      "read": 2,
+      "write": 0,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 2,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 2,
       "write": 0,
@@ -23,10 +34,11 @@
       "unknown": 0
     },
     "annotated_tools": 0,
+    "annotation_coverage": 0.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "471659b901faaffbf9b58043477eae708e88527b27a4b6a9494e3d2fc64a37e1",
+  "capability_hash": "1e7aa1e87c6aac751afcbfb59afcee9439f7b535ad811e9ab55566568ab06a7e",
   "tools": [
     {
       "name": "find_rhymes",
@@ -80,6 +92,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'find'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -88,7 +110,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'find'"
+        "effect: tool name starts with 'find'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "7953eb6b4627c7de841a37091eefdbe37984306c39ab5ecbf63f2711a4967427"
     },
@@ -134,6 +157,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'find'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -142,7 +175,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'find'"
+        "effect: tool name starts with 'find'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "8770f7d680a154489bf4da12a8b958f99509dbfb11347144f1f2a16681743ce5"
     }
@@ -158,5 +192,6 @@
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

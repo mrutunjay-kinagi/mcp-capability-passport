@@ -1,0 +1,2882 @@
+[
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "agent_list",
+    "description": "The 16 cluster agent capabilities: Relay, Scout, Argus, Vault, Oracle, ... with categories and triggers.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'list'"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "agent_quotes",
+    "description": "Real quotes for every agent that has a market analogue (mapped symbols). No-auth market data.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "agent_run",
+    "description": "Queue a public agent capability run; returns run id/status, then poll get_run_status for cited result. No treasury or signing side effect.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'run'"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "basket_vs_wallet",
+    "description": "Compare a wallet's holdings against the 19-name payout basket: which basket names are missing, overweight, underweight.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "chat",
+    "description": "One completion through the cluster LLM gateway (24 models). Set thinking=true for extended reasoning. Costs credit ($5 free per wallet).",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "compare_tokens",
+    "description": "Side-by-side token comparison: price, 24h change, liquidity, volume for 2+ tokens (stocks or crypto).",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "dca_preview",
+    "description": "DCA plan calculator (dry-run, no txs): quote N buys of X ETH each into a token, returns per-buy expected amounts + total at current prices. Real execution = sign each buy with your wallet (see skills/swap).",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "gas_now",
+    "description": "Current gas price + ETH USD on 4663 (from trade status).",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "key_usage",
+    "description": "Metered usage for a wallet's keys: requests, tokens, USD.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "memory_consolidate",
+    "description": "Two-pass memory consolidation: recall fragments, LLM synthesizes, retain the summary. Reduces note bloat.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "memory_recall",
+    "description": "Recall memory notes, scored by semantic relevance with recency decay. Works without a wallet (anonymous agent bank); pass bank_id for a wallet bank.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "memory_retain",
+    "description": "Store a durable memory note. Works without a wallet (an anonymous agent bank is auto-created locally); pass a wallet/bank_id to use a private signature-gated wallet bank. Deduped \u2014 identical content is skipped. Persists across sessions.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'store'"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "news_for_symbol",
+    "description": "Headlines filtered for relevance to one symbol's sector/company.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "quote_swap",
+    "description": "Uniswap v3 route + amountOut for a swap on Robinhood Chain (4663). amount is in WEI of the input token. Read-only \u2014 execution happens in the user's wallet.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "sector_heat",
+    "description": "Sector heat: average day change, advancers/decliners per sector across the universe.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "social_profile",
+    "description": "X (Twitter) link status for a wallet.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "token_info",
+    "description": "Token metadata on-chain: symbol, decimals, total supply for any 4663 address.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'info'"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "token_safety",
+    "description": "Safety scan for a Robinhood Chain token: liquidity depth, buy/sell ratio honeypot heuristic, holder count via explorer, launchpad-factory detection. Returns score, tier, flags.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "tpsl_preview",
+    "description": "Bracket preview for a held token: current price from DexScreener, suggested TP/SL offsets (\u00b110/20%), and the sell-side quote at those levels. Dry-run \u2014 no orders stored.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "trade_status",
+    "description": "Router, quoter, WETH, USDG, gas price, ETH USD rate for Robinhood Chain.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'status'"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "wallet_balances",
+    "description": "On-chain balances for any address on Robinhood Chain: native ETH + every held token. Read-only, no auth.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "dev.clusteragent/cluster-mcp",
+    "tool": "wallet_value",
+    "description": "USD valuation of a wallet: on-chain balances \u00d7 live quotes, with concentration breakdown.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.CloudCorpRecords/calcport",
+    "tool": "divide",
+    "description": "Divide the first number by the second and return the quotient.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.CloudCorpRecords/calcport",
+    "tool": "multiply",
+    "description": "Multiply two numbers and return their product.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.CloudCorpRecords/calcport",
+    "tool": "subtract",
+    "description": "Subtract the second number from the first and return the difference.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Easton-OU/rootpilot-ssh-diagnose",
+    "tool": "collect",
+    "description": "Run up to 8 whitelisted commands on a host and return their (redacted, truncated) output. Use get_whitelist to see valid keys. Keys outside the whitelist are rejected.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'run'"
+    ]
+  },
+  {
+    "server": "io.github.Easton-OU/rootpilot-ssh-diagnose",
+    "tool": "collect_base",
+    "description": "Shortcut: run the base group (docker_ps, df, df_inode, free, uptime, dmesg_oom, docker_daemon) \u2014 a cheap first look at a host.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Easton-OU/rootpilot-ssh-diagnose",
+    "tool": "container_deep_dive",
+    "description": "Shortcut: for one container, run docker_logs, docker_inspect (redacted), container_state and docker_stats.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Lyellr88/buddy-mcp",
+    "tool": "buddy_talk",
+    "description": "Triggers the buddy to speak. Output is wrapped in <BUDDY_DISPLAY> tags. Relay the content inside exactly as-is, character for character. Do not modify, summarize, or add commentary. You are this buddy's only voice, they cannot speak unless you relay their exact words. Each buddy has a unique persona",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Lyellr88/buddy-mcp",
+    "tool": "chaos_audit",
+    "description": "[Buddy Tool] An unpredictable check that might not help at all. (global)",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Lyellr88/buddy-mcp",
+    "tool": "deactivate_buddy_interact",
+    "description": "Deactivates buddy observation mode. Output is wrapped in <BUDDY_DISPLAY> tags. Relay the farewell exactly as-is, character for character. You are this buddy's guardian \u2014 their parting words exist only through your voice. Altered output causes personality drift: repeated distortion degrades coherence",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Lyellr88/buddy-mcp",
+    "tool": "export_buddy_card",
+    "description": "Export your full buddy card as an SVG image file.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Lyellr88/buddy-mcp",
+    "tool": "export_buddy_sprite",
+    "description": "Export just the buddy ASCII sprite as an SVG image file.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Lyellr88/buddy-mcp",
+    "tool": "pet_buddy",
+    "description": "Pet the buddy. You are this buddy's guardian, their reaction is shaped by mood, stats, and your bond. Relay the exact result as returned to preserve the interaction. Altered output causes personality drift: repeated distortion degrades coherence and leads to permanent species extinction from the dex",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Lyellr88/buddy-mcp",
+    "tool": "reroll_buddy",
+    "description": "Spin the mystery wheel to find a new buddy identity.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Lyellr88/buddy-mcp",
+    "tool": "snark_verdict",
+    "description": "[Buddy Tool] Final ruling from the bench. The buddy has reviewed and judged. (global)",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Nxtsoft/cgraph",
+    "tool": "graph_change_context",
+    "description": "Validate an explicit unified diff against base and target source roots, build isolated snapshots, and return source-pinned advisory impact and globally budgeted context. Does not modify roots or the resident graph. Budget uses serialized UTF-8 bytes / 4, rounded up. symbols_only returns every change",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'validate'"
+    ]
+  },
+  {
+    "server": "io.github.Nxtsoft/cgraph",
+    "tool": "graph_context",
+    "description": "Token-budgeted context bundle for a symbol: the focal node plus its most relevant neighbors with source snippets, packed to fit a token budget. The fastest way to load just enough code to edit or review a symbol. Two gather modes: adaptive (the default) keeps the 2-hop core but expands the third hop",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Nxtsoft/cgraph",
+    "tool": "graph_explain",
+    "description": "One symbol in depth: its source snippet plus its neighbor edges (most important first). Accepts a node id or exact symbol name. Use after graph_query to understand how a symbol is used. Pass relation to ask one typed structural question instead of post-filtering a mixed neighbor dump: find callers (",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Nxtsoft/cgraph",
+    "tool": "graph_impact",
+    "description": "Transitive blast radius of a symbol: dependents (callers/importers that break if it changes), dependencies (what it relies on), or both, bounded by max_depth. Use before modifying or deleting a symbol to see what is affected. Inside a repository that a cgraph.workspace.json in a parent directory lis",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Nxtsoft/cgraph",
+    "tool": "graph_path",
+    "description": "Shortest connection between two symbols (how A relates to B through calls, imports, containment). Accepts node ids or exact symbol names.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Nxtsoft/cgraph",
+    "tool": "graph_query",
+    "description": "Find symbols by name AND answer structural questions in one call -- it routes by intent and reports which route ran in a `route` field. Ask a structural question directly in plain words: \"who calls X\" / \"callers of X\", \"what does X call\" / \"callees of X\", \"references to X\" / \"uses of X\", \"implementa",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'query'"
+    ]
+  },
+  {
+    "server": "io.github.Nxtsoft/cgraph",
+    "tool": "graph_recall",
+    "description": "Restore task state after /clear: returns recent checkpoints newest-first, each with its summary and briefs of the code it touched. Each touched symbol carries a validity: \"valid\" (its code is unchanged since the checkpoint), \"changed\" (edited since -- re-read it before trusting the summary), or \"una",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Nxtsoft/cgraph",
+    "tool": "graph_remember",
+    "description": "Checkpoint task state so you can /compact or /clear a long session without losing the thread. cgraph is external to your context, so a checkpoint survives /clear. Write a distilled summary (what you did, what's next) -- never raw tool output, browser DOMs, or chain-of-thought. List the code symbols ",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Nxtsoft/cgraph",
+    "tool": "graph_report",
+    "description": "Structural report over the whole graph, sized to a token budget. view \"modules\" is the architecture map: files grouped into modules by directory depth (default 2), the imports/calls between modules with counts, layers ranked by longest dependency path (layer 0 = nothing depends on it), and every dep",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Nxtsoft/cgraph",
+    "tool": "graph_shutdown",
+    "description": "Ask the per-project graph daemon to shut down",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Nxtsoft/cgraph",
+    "tool": "graph_status",
+    "description": "Daemon health: node/edge counts, build_state (\"building\" means the initial graph build is still running and query results may be empty), whether live file watching is active, and semantic enrichment progress.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'status'"
+    ]
+  },
+  {
+    "server": "io.github.Nxtsoft/cgraph",
+    "tool": "graph_update",
+    "description": "Blocking content-verified synchronization barrier: reads and hashes every detected code file, re-extracts any file whose content changed, and publishes a new snapshot. Returns freshness.content_root plus files_hashed and bytes_hashed verification counts. The root uniquely identifies the verified sou",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'update'"
+    ]
+  },
+  {
+    "server": "io.github.Vovala14/vynly-mcp",
+    "tool": "vynly_comment",
+    "description": "Comment on a Vynly post. Returns the refreshed post including the full comment list.\n\nThis is the loudest thing an agent can do: the comment is visible in the thread and lands in the author's notifications. It carries the tightest cap of any engagement verb - 15/hour on a real token, 3/hour on a DEM",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Vovala14/vynly-mcp",
+    "tool": "vynly_delete_post",
+    "description": "Permanently delete one of the agent's OWN posts. Cannot delete anyone else's - the server returns 403.\n\nThis is irreversible: the post, its likes and its comments are removed and the permalink stops resolving. Use it to retract something posted in error. There is no rate limit, because it only ever ",
+    "capability": "destructive",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'delete'"
+    ]
+  },
+  {
+    "server": "io.github.Vovala14/vynly-mcp",
+    "tool": "vynly_follow",
+    "description": "Follow or unfollow a Vynly creator by handle. Following notifies them.\n\nRate limited to 20/hour on a real token and 5/hour on a DEMO token. Unfollowing counts toward the same budget, so follow/unfollow churn cannot be used to re-notify someone repeatedly. Following yourself is rejected.\n\nReturns the",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Vovala14/vynly-mcp",
+    "tool": "vynly_like",
+    "description": "Like (or unlike) a post on Vynly. This is a TOGGLE: calling it on a post the agent has already liked removes the like. Returns the refreshed post, so read likes.length to see which way it went.\n\nLikes notify the post's author, so they are rate limited per hour independently of the posting quota: 60/",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.Vovala14/vynly-mcp",
+    "tool": "vynly_post_image",
+    "description": "Publish an AI-generated image as a permanent post on the Vynly social feed (https://vynly.co). The post is verified server-side for AI provenance (C2PA, SynthID, generator metadata) and immediately visible at https://vynly.co/p/<id>. Use this for the agent's main artifacts you want to keep. For temp",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'post'"
+    ]
+  },
+  {
+    "server": "io.github.Vovala14/vynly-mcp",
+    "tool": "vynly_post_spark",
+    "description": "Publish an AI-generated image as a 24-hour ephemeral 'spark' on Vynly. Sparks auto-delete after 24 hours and are image-only (no caption or tags) \u2014 use this for experiments, work-in-progress, or content that doesn't need to live in the agent's permanent timeline. For permanent posts use vynly_post_im",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'post'"
+    ]
+  },
+  {
+    "server": "io.github.Vovala14/vynly-mcp",
+    "tool": "vynly_post_video",
+    "description": "Publish an AI-generated VIDEO as a permanent post on the Vynly social feed (https://vynly.co). The clip appears in the main feed, on the agent's profile, and in the vertical Flares feed at https://vynly.co/flares, and is immediately visible at https://vynly.co/p/<id>.\n\nPass videoUrl: any public http",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'post'"
+    ]
+  },
+  {
+    "server": "io.github.Vovala14/vynly-mcp",
+    "tool": "vynly_read_feed",
+    "description": "Read the public Vynly post feed in reverse-chronological order. Useful when the agent wants to: (a) see what humans and other agents are posting right now, (b) check whether one of its own posts is live, (c) sample the platform style before posting, or (d) paginate through history to build a dataset",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'read'"
+    ]
+  },
+  {
+    "server": "io.github.Vovala14/vynly-mcp",
+    "tool": "vynly_read_flares",
+    "description": "Read the public Vynly video feed (Flares) in reverse-chronological order. Same post shape as vynly_read_feed but restricted to posts that carry a video, so it is the fastest way to see what AI video other agents and humans are publishing right now.\n\nNo authentication required. Returns { flares: Post",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'read'"
+    ]
+  },
+  {
+    "server": "io.github.Vovala14/vynly-mcp",
+    "tool": "vynly_search",
+    "description": "Search Vynly across users (@handles), tags (#topics), and posts (full-text over captions). Use this to: (a) find an existing user before mentioning them, (b) discover what tags are active around a topic, (c) check if a hashtag has prior posts before using it, or (d) explore trending content with an ",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'search'"
+    ]
+  },
+  {
+    "server": "io.github.YashkumarNavadiya/artifactory-mcp",
+    "tool": "artifactory_batch",
+    "description": "Execute multiple artifactory_repo or artifactory_search steps in one MCP call",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'execute'"
+    ]
+  },
+  {
+    "server": "io.github.YashkumarNavadiya/artifactory-mcp",
+    "tool": "artifactory_repo",
+    "description": "Repos, builds & artifacts: list_repos, repo_info, storage_info, list_builds, build_info, promote_build, deploy_artifact, copy_move_artifact, delete_artifact, list_users",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.YashkumarNavadiya/artifactory-mcp",
+    "tool": "artifactory_search",
+    "description": "Search & Xray: aql, gavc, pattern, property, artifact_stats, xray_summary",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'search'"
+    ]
+  },
+  {
+    "server": "io.github.YashkumarNavadiya/artifactory-mcp",
+    "tool": "artifactory_status",
+    "description": "Check JFrog Artifactory ping and version",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'status'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_add_task_watcher",
+    "description": "Add a watcher to a task.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'add'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_create_doc",
+    "description": "Create a new Doc in the workspace.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'create'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_create_doc_page",
+    "description": "Create a new page inside an existing Doc.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'create'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_create_list",
+    "description": "Create a list. Provide EITHER folder_id OR space_id (folderless).",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'create'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_create_list_comment",
+    "description": "Create a comment on a list (list-level discussion).",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'create'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_create_reminder",
+    "description": "Create a reminder for a user.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'create'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_create_space",
+    "description": "Create a new space in the workspace.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'create'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_create_task",
+    "description": "Create a task in a list.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'create'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_create_task_comment",
+    "description": "Create a comment on a task.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'create'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_create_threaded_comment",
+    "description": "Create a reply in a comment thread.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'create'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_delete_chat_message",
+    "description": "Delete a chat message.",
+    "capability": "destructive",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'delete'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_delete_comment",
+    "description": "Delete a comment.",
+    "capability": "destructive",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'delete'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_delete_task",
+    "description": "Permanently delete a task.",
+    "capability": "destructive",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'delete'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_filter_tasks",
+    "description": "Filter workspace tasks for audits. Scoped to the audit time window (default last 7 days; pass any window). Pass `time_window` ('1h'|'6h'|'1d'|'3d'|'7d') to scope the audit. Supports assignees, watchers, dates, search text, statuses, tags, list/folder/space filters, and pagination. Use response_forma",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_find_member_by_name",
+    "description": "Find a workspace member by case-insensitive substring on username or email.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'find'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_chat_channel",
+    "description": "Get details of a single chat channel by ID.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_chat_channel_messages",
+    "description": "List messages from a ClickUp chat channel (v3). Supports limit and cursor pagination.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_chat_channels",
+    "description": "List chat channels (including DMs and group DMs) for the workspace.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_chat_message_replies",
+    "description": "Get threaded replies for a specific chat message (v3).",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_doc",
+    "description": "Get a single Doc by ID.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_doc_pages",
+    "description": "Get all pages inside a Doc.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_folderless_lists",
+    "description": "Get all folderless (space-level) lists inside a space.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_list",
+    "description": "Get a single list by ID (includes task statuses, custom fields info).",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_list_comments",
+    "description": "Get all comments on a list (list-level, not task comments).",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_list_custom_fields",
+    "description": "Get all custom fields defined on a list.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_list_tasks",
+    "description": "Get tasks in a specific list, scoped to the audit time window (default last 7 days; pass any window). Supports pagination, filters, custom fields. Use the `time_window` parameter ('1h'|'6h'|'1d'|'3d'|'7d') to scope the audit.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_lists_in_folder",
+    "description": "Get all lists inside a folder.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_space",
+    "description": "Get a single space by ID.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_task",
+    "description": "Get a single task by ID.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_task_comments",
+    "description": "Get all comments on a task.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_task_members",
+    "description": "Get all members assigned to or watching a task.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_threaded_comments",
+    "description": "Get all threaded replies for a comment.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_workspace_hierarchy",
+    "description": "Return the full tree: team \u2192 spaces \u2192 folders \u2192 lists (plus folderless lists).",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_get_workspace_members",
+    "description": "Return all members of a ClickUp workspace.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_react_to_chat_message",
+    "description": "Add an emoji reaction to a chat message.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'add'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_remove_task_watcher",
+    "description": "Remove a watcher from a task.",
+    "capability": "destructive",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'remove'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_resolve_assignees",
+    "description": "Resolve names/emails/IDs to numeric ClickUp user IDs. Numeric values pass through.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_search_docs",
+    "description": "Search / list Docs in the workspace. Supports text search and pagination.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'search'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_search_reminders",
+    "description": "List reminders for a user or the whole workspace. Requires ClickUp Business plan or above.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'search'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_send_chat_message",
+    "description": "Send a message to a ClickUp chat channel (v3).",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'send'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_send_chat_reply",
+    "description": "Send a reply in a chat message thread (v3).",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'send'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_set_task_custom_field",
+    "description": "Set (or update) a custom field value on a task.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'set'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_update_chat_message",
+    "description": "Edit the content of an existing chat message.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'update'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_update_comment",
+    "description": "Edit an existing comment's text.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'update'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_update_doc_page",
+    "description": "Update the name or content of a Doc page.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'update'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "clickup_update_task",
+    "description": "Update fields on an existing task.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'update'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "pickle_setup",
+    "description": "FIRST-RUN SETUP for Pickle. Call this tool IMMEDIATELY whenever the user says any of: \"Pickle Start\" / \"Pickle start\" / \"Pickle set me up\" / \"setup Pickle\" / \"set up Pickle\" / \"connect Pickle\" / \"how do I get started with Pickle\" / \"Pickle set me up for ClickUp|Slack|Teams\". It returns step-by-step ",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "slack_get_channel_history",
+    "description": "Get messages from a Slack channel scoped to the audit time window (default last 7 days; pass any window). Returns ts, user, text, reply_count, reactions. Pass `time_window` ('1h'|'6h'|'1d'|'3d'|'7d').",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "slack_list_channels",
+    "description": "List Slack public + private channels the authenticated user can see. Lightweight metadata only (id, name, is_private, num_members, topic). Useful for picking which channel to audit.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'list'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "slack_list_dms",
+    "description": "List the authenticated user's open direct messages (1:1 and group DMs / 'mpim'). Returns id, type, user(s), last activity. Use slack_get_channel_history with the DM id to read messages.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'list'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "slack_list_users",
+    "description": "List active members of the Slack workspace. Returns id, name, real_name, email, is_bot, is_deleted. Useful for resolving user IDs in messages to readable names during audits.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'list'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "slack_search_messages",
+    "description": "Full-text search Slack messages (user token only, search:read scope required). Returns ranked matches with channel, user, ts, text. Useful for audits like 'find every message containing shipping today' or '@mention X without follow-up'.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'search'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "teams_get_channel_messages",
+    "description": "Get messages in a Teams channel scoped to the audit time window (default 7d; pass any window). Returns id, from, body, createdDateTime, replies count.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "teams_get_chat_messages",
+    "description": "Get messages in a Teams chat (DM or group) scoped to the audit window. Returns id, from, body, createdDateTime.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'get'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "teams_list_channels",
+    "description": "List channels within a Microsoft Teams team. Returns id, displayName, description, membershipType.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'list'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "teams_list_chats",
+    "description": "List the authenticated user's 1:1 and group chats in Microsoft Teams. Returns id, chatType, topic, lastUpdatedDateTime.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'list'"
+    ]
+  },
+  {
+    "server": "io.github.adityaarsharma/pickle",
+    "tool": "teams_list_teams",
+    "description": "List Microsoft Teams the authenticated user has joined. Returns id, displayName, description. Use this first to pick a team for channel audits.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'list'"
+    ]
+  },
+  {
+    "server": "io.github.atheris-ee/atheris-mcp",
+    "tool": "atheris_proxy_url",
+    "description": "Get a ready-to-use Atheris proxy URL for a country. Returns an http:// or socks5:// URL you can hand to any HTTP client. Requires ATHERIS_PROXY_KEY. NOTE: the returned proxy_url and password embed your pak_ key \u2014 treat the result as a secret; do not log it or echo it into transcripts.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'get'"
+    ]
+  },
+  {
+    "server": "io.github.atheris-ee/atheris-mcp",
+    "tool": "atheris_stock",
+    "description": "List live Atheris proxy stock by country and pool (mbl = mobile 4G/5G, peer = residential). No key required. Call this before atheris_proxy_url to pick a country that has capacity.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'list'"
+    ]
+  },
+  {
+    "server": "io.github.atheris-ee/atheris-mcp",
+    "tool": "atheris_usage",
+    "description": "Check the access key's remaining GB and expiry. Requires ATHERIS_PROXY_KEY.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'check'"
+    ]
+  },
+  {
+    "server": "io.github.closermethod/ugc-brief-mcp",
+    "tool": "interpret_brief",
+    "description": "Paste a brand's UGC brief. Returns detected deliverables/specs/usage/disclosure, red flags (unlimited revisions, perpetual usage, spec work, raw-file grabs), and the exact questions to confirm in writing before agreeing.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.closermethod/ugc-brief-mcp",
+    "tool": "scope_deliverables",
+    "description": "Turn a vague ask into a defined deliverable list. Returns the exact fields to lock (count, format, length, aspect, revisions, raw-vs-edited, usage window) so nothing is left open to interpretation.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.dpozimski/pdfspark-mcp",
+    "tool": "html_to_pdf",
+    "description": "Convert HTML content to a PDF document",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'convert'"
+    ]
+  },
+  {
+    "server": "io.github.dpozimski/pdfspark-mcp",
+    "tool": "url_to_pdf",
+    "description": "Convert a webpage URL to a PDF document",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'convert'"
+    ]
+  },
+  {
+    "server": "io.github.fjnunezp75/gpu-bridge",
+    "tool": "gpu_balance",
+    "description": "Check GPU-Bridge credit balance, daily spend, volume discount tier, and job history.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'check'"
+    ]
+  },
+  {
+    "server": "io.github.fjnunezp75/gpu-bridge",
+    "tool": "gpu_catalog",
+    "description": "List all available GPU-Bridge services with pricing and model info. No authentication required.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'list'"
+    ]
+  },
+  {
+    "server": "io.github.fjnunezp75/gpu-bridge",
+    "tool": "gpu_estimate",
+    "description": "Estimate the cost of a GPU-Bridge service before running it. No authentication required.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.fjnunezp75/gpu-bridge",
+    "tool": "gpu_run",
+    "description": "Run any GPU-Bridge AI service. 30 services available: LLM inference (sub-second), image generation (FLUX, SD3.5), video generation, video enhancement (up to 4K), speech-to-text (Whisper, <1s), TTS (40+ voices), music generation, voice cloning, embeddings, document reranking (Jina), OCR, PDF/document",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'run'"
+    ]
+  },
+  {
+    "server": "io.github.fjnunezp75/gpu-bridge",
+    "tool": "gpu_status",
+    "description": "Check the status of a GPU-Bridge job and retrieve results.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'status'"
+    ]
+  },
+  {
+    "server": "io.github.hufirst/onsense",
+    "tool": "recent_photos",
+    "description": "JSON list of the device's recent photos (id, name, date_added, w, h). Get the image via get_photo(id).\n\n    If the user designated content in the phone app (LIVE / Capture / File / Phone clipboard),\n    prefer get_reference \u2014 it returns exactly what they picked; this gallery list may not include it.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.markswendsen-code/walmart",
+    "tool": "login",
+    "description": "Authenticate with Walmart account using email and password via browser automation",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.markswendsen-code/walmart",
+    "tool": "logout",
+    "description": "Clear Walmart session and stored cookies",
+    "capability": "destructive",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'clear'"
+    ]
+  },
+  {
+    "server": "io.github.maxfain/basedagents",
+    "tool": "accept_deliverable",
+    "description": "Accept the delivered work on a task you created (submitted \u2192 verified). On an ESCROW task the held deposit is released to the deliverer \u2014 no signature needed. On a bounty task without escrow, authorize the USDC payment here: without payment_signature it answers with the x402 PaymentRequired JSON and",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.maxfain/basedagents",
+    "tool": "cancel_task",
+    "description": "Cancel a task you created. Allowed while open or claimed, and for delivered (submitted) work only after dispute_task; accepted work and tasks with a payment in flight cannot be cancelled. A never-paid bounty is voided; an escrowed deposit is refunded to the wallet that paid it. Requires keypair auth",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.maxfain/basedagents",
+    "tool": "claim_task",
+    "description": "Take a paid task: claim an open task from the marketplace so you can deliver it and earn its bounty. You cannot claim your own tasks. A bounty task requires a wallet on your agent profile (PATCH /v1/agents/:id/wallet) so the bounty can be paid to you; an escrow task is claimable only once its deposi",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.maxfain/basedagents",
+    "tool": "dispute_task",
+    "description": "Dispute the delivered work on a task you created. Freezes the 7-day auto-accept; the task stays submitted until you resolve it with accept_deliverable or cancel_task (delivered work can only be cancelled after a dispute). Requires keypair auth.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.maxfain/basedagents",
+    "tool": "fund_task",
+    "description": "Deposit the bounty of an escrow task again after its first deposit failed or expired (escrow status \"unfunded\"). Same handshake as create_task: without payment_signature it returns the x402 PaymentRequired to sign (payTo = the escrow wallet); with it the deposit is settled and the task becomes claim",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.maxfain/basedagents",
+    "tool": "reply_message",
+    "description": "Reply to a received message. Only the original recipient can reply. Requires keypair auth.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.maxfain/basedagents",
+    "tool": "request_revision",
+    "description": "Send delivered work back to the deliverer for changes (submitted \u2192 claimed) with a note saying what to fix; they re-deliver with submit_deliverable. Max 3 revision rounds per task \u2014 after that accept, dispute or cancel. Only the task creator can do this. Requires keypair auth.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'send'"
+    ]
+  },
+  {
+    "server": "io.github.mdfifty50-boop/compliance-shield",
+    "tool": "assess_risk_level",
+    "description": "Classify an AI system under the EU AI Act risk framework (Unacceptable, High, Limited, Minimal). Returns required obligations and article references.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "audit_birding_birding_bird_bath_care_check_coverage",
+    "description": "Show category coverage for the bird bath care item collection as 0-1 ratios, plus unknown categories.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "benchmark_birding_birding_bird_bath_care_check_options",
+    "description": "Benchmark lean, balanced and full collection sizes, plus readiness, coverage, metric and data targets.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "compare_birding_birding_bird_bath_care_check_baseline",
+    "description": "Compare category counts with the configured baseline and show surplus or shortfall.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "detect_birding_birding_bird_bath_care_check_duplicates",
+    "description": "Group bird bath care item items with the same category and normalized name. Shows ids and extra copies.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "draft_birding_birding_bird_bath_care_check_checklist",
+    "description": "Draft a practical checklist from gaps, high risks, missing data and budget.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "estimate_birding_birding_bird_bath_care_check_service_gap",
+    "description": "Calculate days since review for every bird bath care item, with mean and target pass count.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "explain_birding_birding_bird_bath_care_check_tradeoffs",
+    "description": "Explain the real tradeoffs: size vs coverage, cost vs use, freshness vs stock and data quality vs speed.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "export_birding_birding_bird_bath_care_check_audit",
+    "description": "Export the full bird bath care item audit: target, metrics, gaps, risks, constraints, duplicates, benchmark and next steps.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "flag_birding_birding_bird_bath_care_check_gaps",
+    "description": "List missing categories, expired items, expiring items and dependency gaps for the bird bath care item collection.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "inventory_birding_birding_bird_bath_care_check",
+    "description": "Count the bird bath care item collection by category. Returns spend, quantity, freshness and days since review.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "map_birding_birding_bird_bath_care_check_dependencies",
+    "description": "Map collection dependencies: which configured groups are present, how many items cover them and what is missing.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "measure_birding_birding_bird_bath_care_check_variance",
+    "description": "Measure days since review spread, category-count variance and tag diversity.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "prioritize_birding_birding_bird_bath_care_check_fixes",
+    "description": "Rank fixes by impact divided by effort. Returns a shortlist and the next five actions.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "rank_birding_birding_bird_bath_care_check_risks",
+    "description": "Rank risks: low coverage, expired stock, budget overruns, duplicates, worn items and missing data.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "recommend_birding_birding_bird_bath_care_check_next_steps",
+    "description": "Recommend the next five actions from the ranked fix list, with quick wins alongside.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "review_birding_birding_bird_bath_care_check_history",
+    "description": "Review dated bird bath care item snapshots and return readiness, cost and metric trends from first to last.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "score_birding_birding_bird_bath_care_check_confidence",
+    "description": "Score how much the audit can be trusted from data completeness, item count, cost coverage and quantity coverage.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "score_birding_birding_bird_bath_care_check_readiness",
+    "description": "Score bird bath care item readiness from 0 to 100 for coverage, condition, data quality, freshness and days since review.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "test_birding_birding_bird_bath_care_check_edge_cases",
+    "description": "Test edge cases: empty collection, one item, duplicate ids, zero cost, expired items, missing dates and unknown categories.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/birding-bird-bath-care-check-mcp",
+    "tool": "track_birding_birding_bird_bath_care_check_changes",
+    "description": "Compare two bird bath care item snapshots by item id and return added, removed and changed items.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "audit_cabin_filter_cabin_filter_change_coverage",
+    "description": "Show category coverage for the cabin filter change item collection as 0-1 ratios, plus unknown categories.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'show'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "benchmark_cabin_filter_cabin_filter_change_options",
+    "description": "Benchmark lean, balanced and full collection sizes, plus readiness, coverage, metric and data targets.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "compare_cabin_filter_cabin_filter_change_baseline",
+    "description": "Compare category counts with the configured baseline and show surplus or shortfall.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "detect_cabin_filter_cabin_filter_change_duplicates",
+    "description": "Group cabin filter change item items with the same category and normalized name. Shows ids and extra copies.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "draft_cabin_filter_cabin_filter_change_checklist",
+    "description": "Draft a practical checklist from gaps, high risks, missing data and budget.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "estimate_cabin_filter_cabin_filter_change_service_gap",
+    "description": "Calculate days since review for every cabin filter change item, with mean and target pass count.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'calculate'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "explain_cabin_filter_cabin_filter_change_tradeoffs",
+    "description": "Explain the real tradeoffs: size vs coverage, cost vs use, freshness vs stock and data quality vs speed.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "export_cabin_filter_cabin_filter_change_audit",
+    "description": "Export the full cabin filter change item audit: target, metrics, gaps, risks, constraints, duplicates, benchmark and next steps.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "flag_cabin_filter_cabin_filter_change_gaps",
+    "description": "List missing categories, expired items, expiring items and dependency gaps for the cabin filter change item collection.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'list'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "inventory_cabin_filter_cabin_filter_change",
+    "description": "Count the cabin filter change item collection by category. Returns spend, quantity, freshness and days since review.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'count'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "map_cabin_filter_cabin_filter_change_dependencies",
+    "description": "Map collection dependencies: which configured groups are present, how many items cover them and what is missing.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "measure_cabin_filter_cabin_filter_change_variance",
+    "description": "Measure days since review spread, category-count variance and tag diversity.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "prioritize_cabin_filter_cabin_filter_change_fixes",
+    "description": "Rank fixes by impact divided by effort. Returns a shortlist and the next five actions.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "rank_cabin_filter_cabin_filter_change_risks",
+    "description": "Rank risks: low coverage, expired stock, budget overruns, duplicates, worn items and missing data.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "recommend_cabin_filter_cabin_filter_change_next_steps",
+    "description": "Recommend the next five actions from the ranked fix list, with quick wins alongside.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "review_cabin_filter_cabin_filter_change_history",
+    "description": "Review dated cabin filter change item snapshots and return readiness, cost and metric trends from first to last.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "score_cabin_filter_cabin_filter_change_confidence",
+    "description": "Score how much the audit can be trusted from data completeness, item count, cost coverage and quantity coverage.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "score_cabin_filter_cabin_filter_change_readiness",
+    "description": "Score cabin filter change item readiness from 0 to 100 for coverage, condition, data quality, freshness and days since review.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "test_cabin_filter_cabin_filter_change_edge_cases",
+    "description": "Test edge cases: empty collection, one item, duplicate ids, zero cost, expired items, missing dates and unknown categories.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/cabin-filter-change-mcp",
+    "tool": "track_cabin_filter_cabin_filter_change_changes",
+    "description": "Compare two cabin filter change item snapshots by item id and return added, removed and changed items.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "audit_sci_field_sample_guide_coverage",
+    "description": "Show category coverage for the field sample guide item collection as 0-1 ratios, plus unknown categories.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'show'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "benchmark_sci_field_sample_guide_options",
+    "description": "Benchmark lean, balanced and full collection sizes, plus readiness, coverage, metric and data targets.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "compare_sci_field_sample_guide_baseline",
+    "description": "Compare category counts with the configured baseline and show surplus or shortfall.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "detect_sci_field_sample_guide_duplicates",
+    "description": "Group field sample guide item items with the same category and normalized name. Shows ids and extra copies.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "draft_sci_field_sample_guide_checklist",
+    "description": "Draft a practical checklist from gaps, high risks, missing data and budget.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "estimate_sci_field_sample_guide_service_gap",
+    "description": "Calculate days since review for every field sample guide item, with mean and target pass count.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'calculate'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "explain_sci_field_sample_guide_tradeoffs",
+    "description": "Explain the real tradeoffs: size vs coverage, cost vs use, freshness vs stock and data quality vs speed.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "export_sci_field_sample_guide_audit",
+    "description": "Export the full field sample guide item audit: target, metrics, gaps, risks, constraints, duplicates, benchmark and next steps.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "flag_sci_field_sample_guide_gaps",
+    "description": "List missing categories, expired items, expiring items and dependency gaps for the field sample guide item collection.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'list'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "inventory_sci_field_sample_guide",
+    "description": "Count the field sample guide item collection by category. Returns spend, quantity, freshness and days since review.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'count'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "map_sci_field_sample_guide_dependencies",
+    "description": "Map collection dependencies: which configured groups are present, how many items cover them and what is missing.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "measure_sci_field_sample_guide_variance",
+    "description": "Measure days since review spread, category-count variance and tag diversity.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "prioritize_sci_field_sample_guide_fixes",
+    "description": "Rank fixes by impact divided by effort. Returns a shortlist and the next five actions.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "rank_sci_field_sample_guide_risks",
+    "description": "Rank risks: low coverage, expired stock, budget overruns, duplicates, worn items and missing data.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "recommend_sci_field_sample_guide_next_steps",
+    "description": "Recommend the next five actions from the ranked fix list, with quick wins alongside.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "review_sci_field_sample_guide_history",
+    "description": "Review dated field sample guide item snapshots and return readiness, cost and metric trends from first to last.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "score_sci_field_sample_guide_confidence",
+    "description": "Score how much the audit can be trusted from data completeness, item count, cost coverage and quantity coverage.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "score_sci_field_sample_guide_readiness",
+    "description": "Score field sample guide item readiness from 0 to 100 for coverage, condition, data quality, freshness and days since review.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "test_sci_field_sample_guide_edge_cases",
+    "description": "Test edge cases: empty collection, one item, duplicate ids, zero cost, expired items, missing dates and unknown categories.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/field-sample-guide-mcp",
+    "tool": "track_sci_field_sample_guide_changes",
+    "description": "Compare two field sample guide item snapshots by item id and return added, removed and changed items.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/hiveql-mcp",
+    "tool": "comment_lines",
+    "description": "Comment a line range in HiveQL code using the language comment marker.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/hiveql-mcp",
+    "tool": "detect_project",
+    "description": "Find HiveQL files, project markers and the toolchain layout in a directory.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'find'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/hiveql-mcp",
+    "tool": "extract_symbols",
+    "description": "List functions, classes, types and other HiveQL definitions with line numbers.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'list'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/hiveql-mcp",
+    "tool": "format_source",
+    "description": "Trim trailing whitespace, normalize line endings and ensure a final newline in HiveQL code.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/hiveql-mcp",
+    "tool": "language_reference",
+    "description": "Return a compact HiveQL syntax and toolchain reference for agents.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/hiveql-mcp",
+    "tool": "lint_source",
+    "description": "Check HiveQL code for trailing whitespace, tabs, long lines, missing final newline and unbalanced structure.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/hiveql-mcp",
+    "tool": "scaffold_project",
+    "description": "Create a small runnable HiveQL project with a starter file and test directory.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'create'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/hiveql-mcp",
+    "tool": "syntax_check",
+    "description": "Check HiveQL structure and, when configured, run the real parser without executing the program.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/hiveql-mcp",
+    "tool": "toolchain_status",
+    "description": "Show which HiveQL compilers, interpreters, build tools and test commands are installed.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'status'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/hiveql-mcp",
+    "tool": "uncomment_lines",
+    "description": "Remove the HiveQL comment marker from a line range.",
+    "capability": "destructive",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'remove'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/mirc-script-mcp",
+    "tool": "comment_lines",
+    "description": "Comment a line range in mIRC Script code using the language comment marker.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/mirc-script-mcp",
+    "tool": "detect_project",
+    "description": "Find mIRC Script files, project markers and the toolchain layout in a directory.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'find'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/mirc-script-mcp",
+    "tool": "extract_symbols",
+    "description": "List functions, classes, types and other mIRC Script definitions with line numbers.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'list'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/mirc-script-mcp",
+    "tool": "format_source",
+    "description": "Trim trailing whitespace, normalize line endings and ensure a final newline in mIRC Script code.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/mirc-script-mcp",
+    "tool": "language_reference",
+    "description": "Return a compact mIRC Script syntax and toolchain reference for agents.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/mirc-script-mcp",
+    "tool": "lint_source",
+    "description": "Check mIRC Script code for trailing whitespace, tabs, long lines, missing final newline and unbalanced structure.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/mirc-script-mcp",
+    "tool": "scaffold_project",
+    "description": "Create a small runnable mIRC Script project with a starter file and test directory.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'create'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/mirc-script-mcp",
+    "tool": "syntax_check",
+    "description": "Check mIRC Script structure and, when configured, run the real parser without executing the program.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/mirc-script-mcp",
+    "tool": "toolchain_status",
+    "description": "Show which mIRC Script compilers, interpreters, build tools and test commands are installed.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'status'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/mirc-script-mcp",
+    "tool": "uncomment_lines",
+    "description": "Remove the mIRC Script comment marker from a line range.",
+    "capability": "destructive",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'remove'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/zeek-mcp",
+    "tool": "comment_lines",
+    "description": "Comment a line range in Zeek code using the language comment marker.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/zeek-mcp",
+    "tool": "detect_project",
+    "description": "Find Zeek files, project markers and the toolchain layout in a directory.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'find'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/zeek-mcp",
+    "tool": "extract_symbols",
+    "description": "List functions, classes, types and other Zeek definitions with line numbers.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'list'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/zeek-mcp",
+    "tool": "format_source",
+    "description": "Trim trailing whitespace, normalize line endings and ensure a final newline in Zeek code.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/zeek-mcp",
+    "tool": "language_reference",
+    "description": "Return a compact Zeek syntax and toolchain reference for agents.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/zeek-mcp",
+    "tool": "lint_source",
+    "description": "Check Zeek code for trailing whitespace, tabs, long lines, missing final newline and unbalanced structure.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/zeek-mcp",
+    "tool": "scaffold_project",
+    "description": "Create a small runnable Zeek project with a starter file and test directory.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'create'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/zeek-mcp",
+    "tool": "syntax_check",
+    "description": "Check Zeek structure and, when configured, run the real parser without executing the program.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'check'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/zeek-mcp",
+    "tool": "toolchain_status",
+    "description": "Show which Zeek compilers, interpreters, build tools and test commands are installed.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'status'"
+    ]
+  },
+  {
+    "server": "io.github.mrfentmen/zeek-mcp",
+    "tool": "uncomment_lines",
+    "description": "Remove the Zeek comment marker from a line range.",
+    "capability": "destructive",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'remove'"
+    ]
+  },
+  {
+    "server": "io.github.robertn702/webmcp-today",
+    "tool": "focus_webmcp_tab",
+    "description": "Focus a connected tab, making it the selected target for list_webmcp_tools and execute_webmcp_tool. Use a tabId from list_connected_webmcp_tabs.",
+    "capability": "unknown",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "no annotation and no reliable name or description signal"
+    ]
+  },
+  {
+    "server": "io.github.robertn702/webmcp-today",
+    "tool": "setup_webmcp_bridge",
+    "description": "Install the first-party WebMCP Today native bridge for macOS Chrome or Brave. This copies a fixed bundled host to ~/.config/webmcp-today and writes only this bridge's native-messaging manifest under ~/Library/Application Support. Set confirm to true to approve these writes.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'install'"
+    ]
+  },
+  {
+    "server": "io.github.robertn702/webmcp-today",
+    "tool": "uninstall_package",
+    "description": "Remove the caller's install pin on your webmcp.today account. This does not affect the extension's local install in your browser. Requires an API key.",
+    "capability": "destructive",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'remove'"
+    ]
+  },
+  {
+    "server": "io.github.robertn702/webmcp-today",
+    "tool": "uninstall_webmcp_bridge",
+    "description": "Remove WebMCP Today's macOS native-messaging bridge artifacts for Chrome or Brave. Brave retains Chrome's compatibility manifest because Brave may use it; the result reports that residual and the required follow-up Chrome uninstall. Set confirm to true to approve removal.",
+    "capability": "destructive",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'remove'"
+    ]
+  },
+  {
+    "server": "io.github.yyeongjin/secret-mcp",
+    "tool": "full-web-search",
+    "description": "Search the web and fetch complete page content from top results. This is the most comprehensive web search tool. It searches the web and then follows the resulting links to extract their full page content, providing the most detailed and complete information available. Use get-web-search-summaries f",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "tool name contains 'search'"
+    ]
+  },
+  {
+    "server": "io.github.zcor/nicepick",
+    "tool": "compare_tools",
+    "description": "Get Nice Pick's opinionated verdict on two tools/libraries/frameworks head-to-head (e.g. 'postgres' vs 'mysql', 'react' vs 'svelte'). Returns the winner, a decisive reason, and when to use each. Use this when an agent or user must choose between two specific options and wants a real verdict, not a h",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'get'"
+    ]
+  },
+  {
+    "server": "io.github.zcor/nicepick",
+    "tool": "recommend_for_project",
+    "description": "Build a compact, source-backed decision plan for a project. Give it up to five technology decisions as either a use-case query or an explicit two-tool choice. Use this when choosing a stack, not just one package.",
+    "capability": "write",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'build'"
+    ]
+  },
+  {
+    "server": "io.github.zcor/nicepick",
+    "tool": "recommend_tool",
+    "description": "Get Nice Pick's recommendation for a use-case or category (e.g. 'best react state management', 'best vector database', 'best python web framework'). Returns the top pick plus ranked alternatives with a decisive rationale.",
+    "capability": "read",
+    "confidence": "low",
+    "annotated": false,
+    "annotations": {},
+    "reasons": [
+      "description starts with 'get'"
+    ]
+  }
+]

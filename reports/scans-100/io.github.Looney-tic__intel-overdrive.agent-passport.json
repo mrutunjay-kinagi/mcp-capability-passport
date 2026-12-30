@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:53:41Z",
   "server": {
     "name": "overdrive-intel",
@@ -14,6 +14,17 @@
   },
   "summary": {
     "tool_count": 1,
+    "by_effect": {
+      "read": 1,
+      "write": 0,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 0,
+      "external": 1,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 0,
       "write": 0,
@@ -22,10 +33,11 @@
       "unknown": 0
     },
     "annotated_tools": 1,
+    "annotation_coverage": 1.0,
     "open_world_tools": 1,
     "destructive_tools": 0
   },
-  "capability_hash": "285ec08d58345648d0973c15a4f1a5b1db61a148a52036e6a0565bc9a2435ea9",
+  "capability_hash": "5117a332d61b9d7d41b0dd3e54e03c9b387ba38e8931d31c9d8cf60e57f0a997",
   "tools": [
     {
       "name": "overdrive_intel",
@@ -115,6 +127,16 @@
         "idempotentHint": true,
         "openWorldHint": true
       },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": true,
@@ -123,10 +145,12 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "8ab0529dae32ac3d373f0164032db976d2f3f0bf6141125237b6590eedfc9514"
     }
   ],
-  "findings": []
+  "findings": [],
+  "reclassified_from_schema": "0.1"
 }

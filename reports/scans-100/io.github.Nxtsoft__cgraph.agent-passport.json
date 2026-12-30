@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:58:28Z",
   "server": {
     "name": "cgraph-mcp",
@@ -14,6 +14,17 @@
   },
   "summary": {
     "tool_count": 12,
+    "by_effect": {
+      "read": 9,
+      "write": 3,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 12,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 9,
       "write": 3,
@@ -22,10 +33,11 @@
       "unknown": 0
     },
     "annotated_tools": 0,
+    "annotation_coverage": 0.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "4f4878858929b538e0c05dd2206cf7400460fe09b2612350831201b45a8b1d94",
+  "capability_hash": "fa09aa217362b4539b18f81e408abc81fb96b8befea67425cec1ca050cdcc01a",
   "tools": [
     {
       "name": "graph_change_context",
@@ -74,6 +86,16 @@
         "type": "object"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'context'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -82,7 +104,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'context'"
+        "effect: tool name contains 'context'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "110459e016f9bc2294d98b9989ed8dfcd706ba67f839127d98406296fdf6b3b2"
     },
@@ -129,6 +152,16 @@
         "type": "object"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'context'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -137,7 +170,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'context'"
+        "effect: tool name contains 'context'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "82e1ed3fe9b430f58b6bd7a98ca6229ea0c570906c00344d193dc385a7f6857a"
     },
@@ -177,6 +211,16 @@
         "type": "object"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'explain'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -185,7 +229,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'explain'"
+        "effect: tool name contains 'explain'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "52f7ae6b3b21dfb70bd1ae69104c67278a7e1d4cf00ef22dc348329bdaae4b36"
     },
@@ -229,6 +274,16 @@
         "type": "object"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'impact'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -237,7 +292,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'impact'"
+        "effect: tool name contains 'impact'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "e5e68f0161ab1ed6b5e6ce6d8def42bb442732319ca2278a46dae2fdab1bb6ae"
     },
@@ -264,6 +320,16 @@
         "type": "object"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'path'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -272,7 +338,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'path'"
+        "effect: tool name contains 'path'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "5c3ca076abae26e0b31ca031313ea506e2d8458f447438595a1472b0344e0e78"
     },
@@ -307,6 +374,16 @@
         "type": "object"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'query'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -315,7 +392,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'query'"
+        "effect: tool name contains 'query'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "511164813434c71678a287dea80dc298cc30a7acdfea23ba18aeb08cd8a4dd3b"
     },
@@ -338,6 +416,16 @@
         "type": "object"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'recall'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -346,7 +434,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'recall'"
+        "effect: tool name contains 'recall'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "98aa0dd7e622e00d82df57414c62bfbf5f5e0e09153e4bc43fc4f87a300a504c"
     },
@@ -383,6 +472,16 @@
         "type": "object"
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'remember'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -391,7 +490,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'remember'"
+        "effect: tool name contains 'remember'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "2d5469a86f3d434836df8f66ae3dc94322ad24bdb8071d7e55458dc1bcaeadbe"
     },
@@ -466,6 +566,16 @@
         "type": "object"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'report'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -474,7 +584,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'report'"
+        "effect: tool name contains 'report'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "40a41df34efc75eaac589ca5b2b4edd7443061de5b286d714a0475cf110cbe8f"
     },
@@ -488,6 +599,16 @@
         "type": "object"
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'shutdown'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -496,7 +617,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'shutdown'"
+        "effect: tool name contains 'shutdown'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "83565ffed04c08059d0f158ecdc132940e68a5d4e4512631a915cf915f003ed5"
     },
@@ -510,6 +632,16 @@
         "type": "object"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'status'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -518,7 +650,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'status'"
+        "effect: tool name contains 'status'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "134360bec50e9973b8c53eb2c6974aa695336e90cf9f8bee14be1bd52bd95554"
     },
@@ -537,6 +670,16 @@
         "type": "object"
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'update'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -545,7 +688,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'update'"
+        "effect: tool name contains 'update'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "25f5c11174cc44507a792e8cce5bce7f25897158c9750a09e8a9260f9ee61b4c"
     }
@@ -557,19 +701,9 @@
       "detail": "no MCP annotations; capability class is heuristic only"
     },
     {
-      "tool": "graph_change_context",
-      "kind": "broad_free_form_params",
-      "detail": "input schema allows arbitrary additional properties"
-    },
-    {
       "tool": "graph_context",
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
-    },
-    {
-      "tool": "graph_context",
-      "kind": "broad_free_form_params",
-      "detail": "input schema allows arbitrary additional properties"
     },
     {
       "tool": "graph_explain",
@@ -577,19 +711,9 @@
       "detail": "no MCP annotations; capability class is heuristic only"
     },
     {
-      "tool": "graph_explain",
-      "kind": "broad_free_form_params",
-      "detail": "input schema allows arbitrary additional properties"
-    },
-    {
       "tool": "graph_impact",
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
-    },
-    {
-      "tool": "graph_impact",
-      "kind": "broad_free_form_params",
-      "detail": "input schema allows arbitrary additional properties"
     },
     {
       "tool": "graph_path",
@@ -597,19 +721,9 @@
       "detail": "no MCP annotations; capability class is heuristic only"
     },
     {
-      "tool": "graph_path",
-      "kind": "broad_free_form_params",
-      "detail": "input schema allows arbitrary additional properties"
-    },
-    {
       "tool": "graph_query",
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
-    },
-    {
-      "tool": "graph_query",
-      "kind": "broad_free_form_params",
-      "detail": "input schema allows arbitrary additional properties"
     },
     {
       "tool": "graph_recall",
@@ -617,29 +731,14 @@
       "detail": "no MCP annotations; capability class is heuristic only"
     },
     {
-      "tool": "graph_recall",
-      "kind": "broad_free_form_params",
-      "detail": "input schema allows arbitrary additional properties"
-    },
-    {
       "tool": "graph_remember",
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
     },
     {
-      "tool": "graph_remember",
-      "kind": "broad_free_form_params",
-      "detail": "input schema allows arbitrary additional properties"
-    },
-    {
       "tool": "graph_report",
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
-    },
-    {
-      "tool": "graph_report",
-      "kind": "broad_free_form_params",
-      "detail": "input schema allows arbitrary additional properties"
     },
     {
       "tool": "graph_shutdown",
@@ -649,7 +748,7 @@
     {
       "tool": "graph_shutdown",
       "kind": "broad_free_form_params",
-      "detail": "input schema allows arbitrary additional properties"
+      "detail": "input schema allows arbitrary additional properties with no documented typed properties"
     },
     {
       "tool": "graph_status",
@@ -659,17 +758,13 @@
     {
       "tool": "graph_status",
       "kind": "broad_free_form_params",
-      "detail": "input schema allows arbitrary additional properties"
+      "detail": "input schema allows arbitrary additional properties with no documented typed properties"
     },
     {
       "tool": "graph_update",
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
-    },
-    {
-      "tool": "graph_update",
-      "kind": "broad_free_form_params",
-      "detail": "input schema allows arbitrary additional properties"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }
