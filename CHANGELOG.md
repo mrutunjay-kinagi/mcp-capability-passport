@@ -30,8 +30,7 @@
   `code` and `expression` flag only with execution context, and
   documented flexible schemas no longer flag. Broad-parameter findings
   on the scan-100 corpus fell from 18 to 5.
-- Reclassified the 51 scan-100 passports under v0.2; originals kept in
-  `reports/scans-100-v01/`.
+- Reclassified the 51 scan-100 passports under v0.2.
 
 ## 0.1.0 (2026-12-29, private prototype)
 

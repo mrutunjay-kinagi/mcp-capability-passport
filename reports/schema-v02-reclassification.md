@@ -1,9 +1,10 @@
 # Schema v0.2 reclassification of the 100-server scan
 
 The 51 passports from `reports/scan-100-2026-12-30.md` were rebuilt from
-their saved tool payloads under schema v0.2. Originals are preserved in
-`reports/scans-100-v01/`; reclassified passports are in
-`reports/scans-100/`. Reproduce with `python3 scripts/reclassify_v02.py`.
+their saved tool payloads under schema v0.2. Reclassified passports are
+in `reports/scans-100/`. The v0.1 originals were removed before public
+launch to avoid shipping duplicate dumps, so the before/after counts
+below are the record of that one-off reclassification.
 No server was rescanned and no tool was called.
 
 ## What changed in the schema
