@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased, prepared 2026-12-30)
+## 0.2.0 (released 2026-12-30)
 
 - Schema v0.2: tools classified on two axes, effect (read, write,
   destructive, unknown) and reach (local, external, unknown), each with

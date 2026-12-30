@@ -35,7 +35,12 @@ trusts.
 Python 3.10 or newer, zero runtime dependencies.
 
 ```bash
-# PyPI release is in progress; install from source for now:
+pip install mcp-capability-passport
+```
+
+Or install from source:
+
+```bash
 pip install git+https://github.com/mrutunjay-kinagi/mcp-capability-passport
 ```
 
