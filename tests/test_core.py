@@ -109,7 +109,7 @@ def test_passport_summary_and_findings():
         tool("mystery", "Does stuff", None, {"type": "object", "additionalProperties": True}),
     ]
     passport = build_passport(tools, SERVER)
-    assert passport["schema_version"] == "0.1"
+    assert passport["schema_version"] == "0.2"
     assert passport["summary"]["tool_count"] == 3
     assert passport["summary"]["by_capability"]["read"] == 1
     assert passport["summary"]["by_capability"]["destructive"] == 1

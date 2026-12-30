@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:56:00Z",
   "server": {
     "name": "nicepick",
@@ -14,6 +14,17 @@
   },
   "summary": {
     "tool_count": 3,
+    "by_effect": {
+      "read": 3,
+      "write": 0,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 3,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 3,
       "write": 0,
@@ -22,10 +33,11 @@
       "unknown": 0
     },
     "annotated_tools": 0,
+    "annotation_coverage": 0.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "96728744baf362a0324e60189f455506b231eb614fa836d45a75d4f4788204a0",
+  "capability_hash": "cb9a60bc1bb58d9ba6756f7651508daa53d7e8ba472449b3842ba913a9b05b0d",
   "tools": [
     {
       "name": "compare_tools",
@@ -48,6 +60,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'compare'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -56,7 +78,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'compare'"
+        "effect: tool name starts with 'compare'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "ab91674dd2d24e9cfe943ad887a240f9ea66ec79174febe668d80a7ee10ef697"
     },
@@ -100,6 +123,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'recommend'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -108,7 +141,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'recommend'"
+        "effect: tool name starts with 'recommend'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "9d27c98e4d2e3f0cad68905e396c4fe918b4aca4b66605e39a47c42bfd1cbd56"
     },
@@ -128,6 +162,16 @@
         ]
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'recommend'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -136,7 +180,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'recommend'"
+        "effect: tool name starts with 'recommend'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "580f0915a3549c3db71622439b3832a6c944a937b6e157e9c6746f07a1413f9a"
     }
@@ -157,5 +202,6 @@
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

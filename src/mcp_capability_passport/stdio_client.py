@@ -63,10 +63,19 @@ class StdioMcpClient:
         self._buffer = b""
         self.stderr_tail = ""
         self._stderr_chunks: list[bytes] = []
+        # Phase timings, so a timeout says where time went. For package
+        # runners (uvx, npx) download time lands in the startup phase;
+        # we label it rather than pretending it is server startup.
+        self.spawned_at: float | None = None
+        self.first_response_at: float | None = None
+        self.initialize_done_at: float | None = None
+        self.list_done_at: float | None = None
+        self.phase = "startup"
 
     def __enter__(self):
         self._temp = tempfile.TemporaryDirectory(prefix="mcp-passport-")
         try:
+            self.spawned_at = time.monotonic()
             self._proc = subprocess.Popen(
                 self.command,
                 stdin=subprocess.PIPE,
@@ -136,7 +145,13 @@ class StdioMcpClient:
                     continue
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
-                    raise ScanError(f"timed out after {self.timeout:.0f}s waiting for the server")
+                    runner = detect_runner(self.command)
+                    hint = ""
+                    if self.phase == "initialize" and runner:
+                        hint = f" (startup phase includes {runner} package download time)"
+                    raise ScanError(
+                        f"timed out after {self.timeout:.0f}s during {self.phase}{hint}"
+                    )
                 if self._proc.poll() is not None and not self._buffer:
                     raise ScanError(f"server exited early with code {self._proc.returncode}: {self.stderr_text().strip()[-500:]}")
                 events = sel.select(timeout=min(remaining, 1.0))
@@ -155,6 +170,8 @@ class StdioMcpClient:
         deadline = time.monotonic() + self.timeout
         while True:
             msg = self._read_message(deadline)
+            if self.first_response_at is None:
+                self.first_response_at = time.monotonic()
             if msg.get("id") == req_id:
                 if "error" in msg:
                     raise ScanError(f"{method} failed: {msg['error']}")
@@ -175,12 +192,15 @@ class StdioMcpClient:
         self._send({"jsonrpc": "2.0", "method": method})
 
     def initialize_and_list_tools(self) -> tuple[dict, list[dict]]:
+        self.phase = "initialize"
         result = self.request("initialize", {
             "protocolVersion": PROTOCOL_VERSION,
             "capabilities": {},
-            "clientInfo": {"name": "mcp-capability-passport", "version": "0.1.0"},
+            "clientInfo": {"name": "mcp-capability-passport", "version": "0.2.0"},
         })
+        self.initialize_done_at = time.monotonic()
         self.notify("notifications/initialized")
+        self.phase = "tools/list"
         server_info = result.get("serverInfo") or {}
         tools: list[dict] = []
         cursor = None
@@ -191,9 +211,50 @@ class StdioMcpClient:
             cursor = page.get("nextCursor")
             if not cursor:
                 break
+        self.list_done_at = time.monotonic()
+        self.phase = "done"
         return server_info, tools
+
+    def timings(self) -> dict:
+        def ms(start, end):
+            if start is None or end is None:
+                return None
+            return round((end - start) * 1000)
+        runner = detect_runner(self.command)
+        return {
+            "transport": "stdio",
+            "runner": runner,
+            "download_time_separated": False,
+            "timings_ms": {
+                "startup_to_first_response": ms(self.spawned_at, self.first_response_at),
+                "initialize": ms(self.spawned_at, self.initialize_done_at),
+                "tools_list": ms(self.initialize_done_at, self.list_done_at),
+                "total": ms(self.spawned_at, self.list_done_at),
+            },
+            "timing_note": (
+                "startup_to_first_response includes package download time "
+                f"for {runner}; it is not pure server startup"
+                if runner else
+                "startup_to_first_response is spawn to first JSON-RPC reply"
+            ),
+        }
+
+
+def detect_runner(command: list[str]) -> str | None:
+    if not command:
+        return None
+    base = os.path.basename(str(command[0]))
+    return base if base in ("uvx", "npx", "bunx", "pipx", "pnpm", "yarn") else None
+
+
+def scan_stdio_timed(
+    command: list[str], timeout: float = 60.0, extra_env: dict | None = None
+) -> tuple[dict, list[dict], dict]:
+    with StdioMcpClient(command, timeout=timeout, extra_env=extra_env) as client:
+        server_info, tools = client.initialize_and_list_tools()
+        return server_info, tools, client.timings()
 
 
 def scan_stdio(command: list[str], timeout: float = 60.0, extra_env: dict | None = None) -> tuple[dict, list[dict]]:
-    with StdioMcpClient(command, timeout=timeout, extra_env=extra_env) as client:
-        return client.initialize_and_list_tools()
+    server_info, tools, _ = scan_stdio_timed(command, timeout=timeout, extra_env=extra_env)
+    return server_info, tools

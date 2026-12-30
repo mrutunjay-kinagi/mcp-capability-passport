@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:59:24Z",
   "server": {
     "name": "thunderbird-cli",
@@ -14,6 +14,17 @@
   },
   "summary": {
     "tool_count": 12,
+    "by_effect": {
+      "read": 0,
+      "write": 12,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 0,
+      "external": 12,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 0,
       "write": 0,
@@ -22,10 +33,11 @@
       "unknown": 0
     },
     "annotated_tools": 0,
+    "annotation_coverage": 0.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "5c4a39429efef2150a514fac0031a7182c8b9b2e5c7e5e5dafe8a352fdad6870",
+  "capability_hash": "07ec851c9f3ff25497391ff3da2ea7c8e47efb23ec0ea2caa32d2e30b3b1709d",
   "tools": [
     {
       "name": "email_archive",
@@ -69,6 +81,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "medium",
+      "effect_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "reach_reasons": [
+        "tool name starts with 'email'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -77,7 +99,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'email'"
+        "effect: tool name starts with 'email'",
+        "reach: tool name starts with 'email'"
       ],
       "tool_hash": "1da0a3d3000ea848df804bccc98e929593ac83608ffb4087e4d23ddd1f2b20d7"
     },
@@ -111,6 +134,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "medium",
+      "effect_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "reach_reasons": [
+        "tool name starts with 'email'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -119,7 +152,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'email'"
+        "effect: tool name starts with 'email'",
+        "reach: tool name starts with 'email'"
       ],
       "tool_hash": "cfbf662be3afd065e987f0d70b10f8e88d3cdb8144ebfae0867fab1074421c90"
     },
@@ -194,6 +228,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "medium",
+      "effect_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "reach_reasons": [
+        "tool name starts with 'email'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -202,7 +246,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'email'"
+        "effect: tool name starts with 'email'",
+        "reach: tool name starts with 'email'"
       ],
       "tool_hash": "054dbd03d8f481583600725fd8a1c2c7738db9b4892ebd645dad36a0e2c7b503"
     },
@@ -236,6 +281,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "medium",
+      "effect_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "reach_reasons": [
+        "tool name starts with 'email'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -244,7 +299,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'email'"
+        "effect: tool name starts with 'email'",
+        "reach: tool name starts with 'email'"
       ],
       "tool_hash": "016076b6f23a8d229a55b17b59e356c28ed462abbcabbc3cea70fc2097d4ceb5"
     },
@@ -298,6 +354,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "medium",
+      "effect_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "reach_reasons": [
+        "tool name starts with 'email'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -306,7 +372,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'email'"
+        "effect: tool name starts with 'email'",
+        "reach: tool name starts with 'email'"
       ],
       "tool_hash": "c3854d434734f2ebfc6b73bbe304110d8d91ea2b5e18ac44ea090277b76075b8"
     },
@@ -388,6 +455,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "medium",
+      "effect_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "reach_reasons": [
+        "tool name starts with 'email'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -396,7 +473,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'email'"
+        "effect: tool name starts with 'email'",
+        "reach: tool name starts with 'email'"
       ],
       "tool_hash": "3c8edc690c1a95d4d3cbddbd70c206a29125b850163714168b878674303f3633"
     },
@@ -453,6 +531,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "medium",
+      "effect_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "reach_reasons": [
+        "tool name starts with 'email'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -461,7 +549,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'email'"
+        "effect: tool name starts with 'email'",
+        "reach: tool name starts with 'email'"
       ],
       "tool_hash": "d2219e5364a45fb0595f74388124e21574fc2bcac59bd2f1b3af78680e4d8113"
     },
@@ -499,6 +588,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "medium",
+      "effect_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "reach_reasons": [
+        "tool name starts with 'email'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -507,7 +606,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'email'"
+        "effect: tool name starts with 'email'",
+        "reach: tool name starts with 'email'"
       ],
       "tool_hash": "69c948333aa5a7dfa7d436cd09e727a705cee6e0a69be35c278dc0fb0d2c8022"
     },
@@ -556,6 +656,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "medium",
+      "effect_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "reach_reasons": [
+        "tool name starts with 'email'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -564,7 +674,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'email'"
+        "effect: tool name starts with 'email'",
+        "reach: tool name starts with 'email'"
       ],
       "tool_hash": "bf5312ae4372d3e4cc252ddd2dea30f19b3ccefd88997714b411bcbc2248533a"
     },
@@ -678,6 +789,16 @@
         }
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "medium",
+      "effect_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "reach_reasons": [
+        "tool name starts with 'email'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -686,7 +807,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'email'"
+        "effect: tool name starts with 'email'",
+        "reach: tool name starts with 'email'"
       ],
       "tool_hash": "ea8afffc4c2fbc7dcc818e58b89ca2340a827de954b1b31e1869a32a7a3bec91"
     },
@@ -708,6 +830,16 @@
         }
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "medium",
+      "effect_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "reach_reasons": [
+        "tool name starts with 'email'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -716,7 +848,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'email'"
+        "effect: tool name starts with 'email'",
+        "reach: tool name starts with 'email'"
       ],
       "tool_hash": "e06604ce60c20444ef7d04daa736534dd841d7a2ef9301592c64ef02654cb373"
     },
@@ -762,6 +895,16 @@
         ]
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "external",
+      "effect_confidence": "medium",
+      "reach_confidence": "medium",
+      "effect_reasons": [
+        "tool name starts with 'email'"
+      ],
+      "reach_reasons": [
+        "tool name starts with 'email'"
+      ],
       "capability": "external",
       "flags": {
         "read_only": null,
@@ -770,7 +913,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'email'"
+        "effect: tool name starts with 'email'",
+        "reach: tool name starts with 'email'"
       ],
       "tool_hash": "8b90466589080e7ef41ac22cff98c7ec2547a3c808a0560517a719fcd1cbf9c3"
     }
@@ -836,5 +980,6 @@
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

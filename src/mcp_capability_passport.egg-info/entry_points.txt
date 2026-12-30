@@ -1,0 +1,2 @@
+[console_scripts]
+mcp-passport = mcp_capability_passport.cli:main
