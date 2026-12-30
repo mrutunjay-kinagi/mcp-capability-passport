@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:57:59Z",
   "server": {
     "name": "cabin-filter-change-mcp",
@@ -14,6 +14,17 @@
   },
   "summary": {
     "tool_count": 25,
+    "by_effect": {
+      "read": 24,
+      "write": 1,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 25,
+      "external": 0,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 24,
       "write": 1,
@@ -22,10 +33,11 @@
       "unknown": 0
     },
     "annotated_tools": 0,
+    "annotation_coverage": 0.0,
     "open_world_tools": 0,
     "destructive_tools": 0
   },
-  "capability_hash": "521bb8bbff42ec32980f2f5cd9148ab584a9bec33c787364fb6da1ca8123218e",
+  "capability_hash": "a1867c95707fa991a951bed76b922d49099e2c256b63cdcfb2adea5b84acfee7",
   "tools": [
     {
       "name": "audit_cabin_filter_cabin_filter_change_coverage",
@@ -163,6 +175,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'audit'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -171,7 +193,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'audit'"
+        "effect: tool name starts with 'audit'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "d728be9d3fe9cd1fef2a18846375845ebf3834d34f4f5da7be60f3276fda83c0"
     },
@@ -311,6 +334,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'benchmark'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -319,7 +352,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'benchmark'"
+        "effect: tool name starts with 'benchmark'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "96e4eb4386542a1c1c1f3d5acaf54d5ab24739b1784f178d4fbb686f75e6b9b6"
     },
@@ -459,6 +493,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'check'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -467,7 +511,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'check'"
+        "effect: tool name starts with 'check'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "aa5cfcb34de21ac09fd04641361e79331f6c67ebb61e449250c9403e2edc4f53"
     },
@@ -607,6 +652,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'compare'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -615,7 +670,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'compare'"
+        "effect: tool name starts with 'compare'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "395193e8e5a5886bcf4b2af5ad602dd3412bd7cc36f1e975f6e9d9463f197257"
     },
@@ -755,6 +811,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'detect'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -763,7 +829,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'detect'"
+        "effect: tool name starts with 'detect'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "5c71758e16466358e34b32ff9764bff76ec5dfa86bac3edacde52da3bd1d99c3"
     },
@@ -903,6 +970,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'draft'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -911,7 +988,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'draft'"
+        "effect: tool name starts with 'draft'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "ad1cc05ccb1d474d07203303ca94e9a74f0f1945c813ff8b7c4dff157833d876"
     },
@@ -1051,6 +1129,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'estimate'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -1059,7 +1147,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'estimate'"
+        "effect: tool name starts with 'estimate'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "2b53b1d43724840d6de3f0f0f2b8f9e5f48e9962982a90be2e3a3738fd2f726e"
     },
@@ -1199,6 +1288,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'explain'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -1207,7 +1306,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'explain'"
+        "effect: tool name starts with 'explain'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "284a1a876f2c531c44fcf5eea5179355018d67cd08bdc036807d5bc4b8ffda9c"
     },
@@ -1347,6 +1447,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "write",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'export'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "write",
       "flags": {
         "read_only": null,
@@ -1355,7 +1465,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'export'"
+        "effect: tool name starts with 'export'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "413d2841f3762f993cfb5881d33ad734812a7e2346b22c77e1d6a2e7c51e7b18"
     },
@@ -1495,6 +1606,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'find'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -1503,7 +1624,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'find'"
+        "effect: tool name starts with 'find'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "2891b44445fef32caa6815b217bbc96d18599230917ee8d9d237c29a7c24a193"
     },
@@ -1643,6 +1765,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "low",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name contains 'filter'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -1651,7 +1783,8 @@
       },
       "confidence": "low",
       "classification_reasons": [
-        "tool name contains 'filter'"
+        "effect: tool name contains 'filter'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "90060235d74fbff69e96101c7c1a004f4053b09f82bacf7e6acb67c3c5e91ab8"
     },
@@ -1791,6 +1924,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'inventory'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -1799,7 +1942,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'inventory'"
+        "effect: tool name starts with 'inventory'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "5149729e1b39b8ade1f891a526b8578c59ab72a92175fdbee06e7667fa4d5fca"
     },
@@ -1939,6 +2083,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'map'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -1947,7 +2101,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'map'"
+        "effect: tool name starts with 'map'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "f057fad05c286f33bc6fc6e244b48651d463eec79bbd7af5d7fd42e9cdab4da5"
     },
@@ -2087,6 +2242,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'measure'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -2095,7 +2260,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'measure'"
+        "effect: tool name starts with 'measure'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "07f759ada7692400f91c8b1ab41d16dfec747f8ff731d37405ac4b201b97e946"
     },
@@ -2235,6 +2401,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'open'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -2243,7 +2419,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'open'"
+        "effect: tool name starts with 'open'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "76916e8be79394e7f8bd3d6b2670d3345433d405ee27510c26d2c86f73369239"
     },
@@ -2383,6 +2560,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'prioritize'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -2391,7 +2578,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'prioritize'"
+        "effect: tool name starts with 'prioritize'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "cb57eaf560601e45f24929929e13ec27d1db35d317d77c6fb9b66a368ee9647d"
     },
@@ -2531,6 +2719,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'rank'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -2539,7 +2737,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'rank'"
+        "effect: tool name starts with 'rank'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "0b03e2fddf0ee3257c128dd4e741c0427312dbe0edfb446ab2a93890e13017c0"
     },
@@ -2679,6 +2878,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'recommend'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -2687,7 +2896,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'recommend'"
+        "effect: tool name starts with 'recommend'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "a2d5cea11c75a97a55c9df19a84135adaab7a8803844260194dd6eeaa7950608"
     },
@@ -2832,6 +3042,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'review'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -2840,7 +3060,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'review'"
+        "effect: tool name starts with 'review'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "c968d1e080f14691ff09432945523ade2be0b52e6637b3929f68e27d4fa9c4bb"
     },
@@ -2980,6 +3201,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'score'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -2988,7 +3219,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'score'"
+        "effect: tool name starts with 'score'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "bf4ff2a8bef577ef43df50378ae21831456513478cf76f8f2f5547e70a881fe4"
     },
@@ -3128,6 +3360,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'score'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -3136,7 +3378,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'score'"
+        "effect: tool name starts with 'score'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "dfcedecdc63b3424e6e65eecee578a069d85be7f24c10836928c3dc4452b69f0"
     },
@@ -3276,6 +3519,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'summarize'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -3284,7 +3537,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'summarize'"
+        "effect: tool name starts with 'summarize'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "d07b93d4ebfc2c738dfe89ec41793884c573faa9e57887b24bc3c31a7c1c1d3f"
     },
@@ -3424,6 +3678,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'test'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -3432,7 +3696,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'test'"
+        "effect: tool name starts with 'test'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "5ce4393014760a6f6c7ffaf3a040c3e803ea62c3bfdb45013b8aeb8573e82bcb"
     },
@@ -3568,6 +3833,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'track'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -3576,7 +3851,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'track'"
+        "effect: tool name starts with 'track'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "e120a75349135d44ab20378560459fa8d35be76cbdb8699076b3700f0bf192c5"
     },
@@ -3614,6 +3890,16 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {},
+      "effect": "read",
+      "reach": "local",
+      "effect_confidence": "medium",
+      "reach_confidence": "low",
+      "effect_reasons": [
+        "tool name starts with 'validate'"
+      ],
+      "reach_reasons": [
+        "no external cue in name or description"
+      ],
       "capability": "read",
       "flags": {
         "read_only": null,
@@ -3622,7 +3908,8 @@
       },
       "confidence": "medium",
       "classification_reasons": [
-        "tool name starts with 'validate'"
+        "effect: tool name starts with 'validate'",
+        "reach: no external cue in name or description"
       ],
       "tool_hash": "98749f7fd2bdc5b73d7e65bbf67ed4f30ce05567375fd06eff2c443dfeb6578a"
     }
@@ -3753,5 +4040,6 @@
       "kind": "unannotated",
       "detail": "no MCP annotations; capability class is heuristic only"
     }
-  ]
+  ],
+  "reclassified_from_schema": "0.1"
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "generated_at": "2026-12-29T18:58:46Z",
   "server": {
     "name": "mcp-metacritic",
@@ -14,6 +14,17 @@
   },
   "summary": {
     "tool_count": 4,
+    "by_effect": {
+      "read": 4,
+      "write": 0,
+      "destructive": 0,
+      "unknown": 0
+    },
+    "by_reach": {
+      "local": 0,
+      "external": 4,
+      "unknown": 0
+    },
     "by_capability": {
       "read": 0,
       "write": 0,
@@ -22,10 +33,11 @@
       "unknown": 0
     },
     "annotated_tools": 4,
+    "annotation_coverage": 1.0,
     "open_world_tools": 4,
     "destructive_tools": 0
   },
-  "capability_hash": "e0dffecc939da67f2bd56b1d64d08f7758eed5682f4c0f894021164709957e56",
+  "capability_hash": "03dabfa3bf344d7e20c23d2f2da0fcccf5065740d6354f806b811e59b8a49b9f",
   "tools": [
     {
       "name": "browse_titles",
@@ -81,6 +93,16 @@
         "idempotentHint": true,
         "openWorldHint": true
       },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": true,
@@ -89,7 +111,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "6740a31279d968f171cb555b2a74596629ab99bda16367692f2e527c4cf5c7bc"
     },
@@ -161,6 +184,16 @@
         "idempotentHint": true,
         "openWorldHint": true
       },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": true,
@@ -169,7 +202,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "264c2681b6894008a713e05465f79cdba56e2ce6c2722842c127afed61e0f6e4"
     },
@@ -240,6 +274,16 @@
         "idempotentHint": true,
         "openWorldHint": true
       },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": true,
@@ -248,7 +292,8 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "3e735473df9e1dff0305566627a63abe9a533c96b1ef54eb3d7a78528e0ef85a"
     },
@@ -294,6 +339,16 @@
         "idempotentHint": true,
         "openWorldHint": true
       },
+      "effect": "read",
+      "reach": "external",
+      "effect_confidence": "high",
+      "reach_confidence": "high",
+      "effect_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "reach_reasons": [
+        "annotation openWorldHint=true"
+      ],
       "capability": "external",
       "flags": {
         "read_only": true,
@@ -302,10 +357,12 @@
       },
       "confidence": "high",
       "classification_reasons": [
-        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+        "effect: annotation readOnlyHint=true",
+        "reach: annotation openWorldHint=true"
       ],
       "tool_hash": "8acc08e3c686389cc20b053aa60df6bec142464d083a5423b3cc0a984ae08ece"
     }
   ],
-  "findings": []
+  "findings": [],
+  "reclassified_from_schema": "0.1"
 }
