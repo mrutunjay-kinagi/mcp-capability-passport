@@ -1,0 +1,199 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:54:51Z",
+  "server": {
+    "name": "gpu-bridge",
+    "version": "2.0.0",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "@gpu-bridge/mcp-server@2.4.3"
+    ],
+    "registry_name": "io.github.fjnunezp75/gpu-bridge"
+  },
+  "summary": {
+    "tool_count": 5,
+    "by_capability": {
+      "read": 4,
+      "write": 1,
+      "destructive": 0,
+      "external": 0,
+      "unknown": 0
+    },
+    "annotated_tools": 0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "ccb9281864e3086932d63cac8d8b2407b0bb27b7ac733b60dfdfd6a9bacb7ad3",
+  "tools": [
+    {
+      "name": "gpu_balance",
+      "description": "Check GPU-Bridge credit balance, daily spend, volume discount tier, and job history.",
+      "input_schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "description starts with 'check'"
+      ],
+      "tool_hash": "630668f6b287be16a076659a3838cc24e500a58ec0064140a9f7b6b74c7b4c79"
+    },
+    {
+      "name": "gpu_catalog",
+      "description": "List all available GPU-Bridge services with pricing and model info. No authentication required.",
+      "input_schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "description starts with 'list'"
+      ],
+      "tool_hash": "703fa8003b2f167948cfcd90545f6153e8e2cf1bcefc1c76d5cf857c21606119"
+    },
+    {
+      "name": "gpu_estimate",
+      "description": "Estimate the cost of a GPU-Bridge service before running it. No authentication required.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "description": "Service key (e.g. llm-4090, image-4090)"
+          },
+          "seconds": {
+            "type": "number",
+            "description": "Estimated runtime in seconds (optional)"
+          }
+        },
+        "required": [
+          "service"
+        ]
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'estimate'"
+      ],
+      "tool_hash": "2244d8d879599854d4824a9f6714494817516b90af028c5f8d63a0f810b5131b"
+    },
+    {
+      "name": "gpu_run",
+      "description": "Run any GPU-Bridge AI service. 30 services available: LLM inference (sub-second), image generation (FLUX, SD3.5), video generation, video enhancement (up to 4K), speech-to-text (Whisper, <1s), TTS (40+ voices), music generation, voice cloning, embeddings, document reranking (Jina), OCR, PDF/document parsing, NSFW detection, image captioning, visual Q&A, background removal, face restoration, upscaling, stickers, and more. Use gpu_catalog to see all available services.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "description": "Service key. Common ones: llm-4090 (text), image-4090 (image), video (video), whisper-l4 (speech-to-text), tts-l4 (text-to-speech), embedding-l4 (embeddings), rembg-l4 (bg removal), upscale-l4 (upscale), ocr (text extraction), caption (image caption), face-restore, musicgen-l4, llava-4090 (visual Q&A), sticker, whisperx (diarized STT), bark (expressive TTS), voice-clone, photomaker, ad-inpaint, animate, image-variation, inpaint, controlnet, clip, segmentation, rerank (document reranking), nsfw-detect (content moderation), video-enhance (video upscaling), pdf-parse (document parsing)"
+          },
+          "input": {
+            "type": "object",
+            "description": "Service-specific input. Examples: LLM {\"prompt\":\"...\",\"max_tokens\":512,\"model\":\"llama-3.3-70b-versatile\"}, Image {\"prompt\":\"...\"}, Whisper {\"audio_url\":\"https://...\"}, TTS {\"text\":\"...\",\"voice\":\"af_alloy\"}, Embedding {\"text\":\"...\"}, OCR/Rembg/Upscale/Caption {\"image_url\":\"https://...\"}, Video {\"prompt\":\"...\"}"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "fast",
+              "cheap"
+            ],
+            "description": "Routing priority. \"fast\" = lowest latency (default), \"cheap\" = lowest cost."
+          }
+        },
+        "required": [
+          "service",
+          "input"
+        ]
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'run'"
+      ],
+      "tool_hash": "68ad20a0a3835ef2270e4c0314a884a58b5f0632ea449abe9299c56c978387a4"
+    },
+    {
+      "name": "gpu_status",
+      "description": "Check the status of a GPU-Bridge job and retrieve results.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "The job ID returned by gpu_run"
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'status'"
+      ],
+      "tool_hash": "314bab1449ddb8813dc84e9ddd9d57efec3249003d5bdf281ec4ca452c81905a"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "gpu_balance",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "gpu_catalog",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "gpu_estimate",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "gpu_run",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "gpu_status",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    }
+  ]
+}

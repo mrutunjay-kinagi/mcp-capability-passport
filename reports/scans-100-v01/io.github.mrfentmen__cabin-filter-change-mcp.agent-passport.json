@@ -1,0 +1,3757 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:57:59Z",
+  "server": {
+    "name": "cabin-filter-change-mcp",
+    "version": "1.0.0",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "@mrfentmen/cabin-filter-change-mcp@1.0.0"
+    ],
+    "registry_name": "io.github.mrfentmen/cabin-filter-change-mcp"
+  },
+  "summary": {
+    "tool_count": 25,
+    "by_capability": {
+      "read": 24,
+      "write": 1,
+      "destructive": 0,
+      "external": 0,
+      "unknown": 0
+    },
+    "annotated_tools": 0,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "521bb8bbff42ec32980f2f5cd9148ab584a9bec33c787364fb6da1ca8123218e",
+  "tools": [
+    {
+      "name": "audit_cabin_filter_cabin_filter_change_coverage",
+      "description": "Show category coverage for the cabin filter change item collection as 0-1 ratios, plus unknown categories.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'audit'"
+      ],
+      "tool_hash": "d728be9d3fe9cd1fef2a18846375845ebf3834d34f4f5da7be60f3276fda83c0"
+    },
+    {
+      "name": "benchmark_cabin_filter_cabin_filter_change_options",
+      "description": "Benchmark lean, balanced and full collection sizes, plus readiness, coverage, metric and data targets.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'benchmark'"
+      ],
+      "tool_hash": "96e4eb4386542a1c1c1f3d5acaf54d5ab24739b1784f178d4fbb686f75e6b9b6"
+    },
+    {
+      "name": "check_cabin_filter_cabin_filter_change_constraints",
+      "description": "Check the cabin filter change item collection against item cap, budget, coverage, expiry and metric targets.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'check'"
+      ],
+      "tool_hash": "aa5cfcb34de21ac09fd04641361e79331f6c67ebb61e449250c9403e2edc4f53"
+    },
+    {
+      "name": "compare_cabin_filter_cabin_filter_change_baseline",
+      "description": "Compare category counts with the configured baseline and show surplus or shortfall.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'compare'"
+      ],
+      "tool_hash": "395193e8e5a5886bcf4b2af5ad602dd3412bd7cc36f1e975f6e9d9463f197257"
+    },
+    {
+      "name": "detect_cabin_filter_cabin_filter_change_duplicates",
+      "description": "Group cabin filter change item items with the same category and normalized name. Shows ids and extra copies.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'detect'"
+      ],
+      "tool_hash": "5c71758e16466358e34b32ff9764bff76ec5dfa86bac3edacde52da3bd1d99c3"
+    },
+    {
+      "name": "draft_cabin_filter_cabin_filter_change_checklist",
+      "description": "Draft a practical checklist from gaps, high risks, missing data and budget.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'draft'"
+      ],
+      "tool_hash": "ad1cc05ccb1d474d07203303ca94e9a74f0f1945c813ff8b7c4dff157833d876"
+    },
+    {
+      "name": "estimate_cabin_filter_cabin_filter_change_service_gap",
+      "description": "Calculate days since review for every cabin filter change item, with mean and target pass count.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'estimate'"
+      ],
+      "tool_hash": "2b53b1d43724840d6de3f0f0f2b8f9e5f48e9962982a90be2e3a3738fd2f726e"
+    },
+    {
+      "name": "explain_cabin_filter_cabin_filter_change_tradeoffs",
+      "description": "Explain the real tradeoffs: size vs coverage, cost vs use, freshness vs stock and data quality vs speed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'explain'"
+      ],
+      "tool_hash": "284a1a876f2c531c44fcf5eea5179355018d67cd08bdc036807d5bc4b8ffda9c"
+    },
+    {
+      "name": "export_cabin_filter_cabin_filter_change_audit",
+      "description": "Export the full cabin filter change item audit: target, metrics, gaps, risks, constraints, duplicates, benchmark and next steps.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "write",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'export'"
+      ],
+      "tool_hash": "413d2841f3762f993cfb5881d33ad734812a7e2346b22c77e1d6a2e7c51e7b18"
+    },
+    {
+      "name": "find_cabin_filter_cabin_filter_change_quick_wins",
+      "description": "Find low-effort fixes: small category gaps, missing data, expired items and duplicates.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'find'"
+      ],
+      "tool_hash": "2891b44445fef32caa6815b217bbc96d18599230917ee8d9d237c29a7c24a193"
+    },
+    {
+      "name": "flag_cabin_filter_cabin_filter_change_gaps",
+      "description": "List missing categories, expired items, expiring items and dependency gaps for the cabin filter change item collection.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "low",
+      "classification_reasons": [
+        "tool name contains 'filter'"
+      ],
+      "tool_hash": "90060235d74fbff69e96101c7c1a004f4053b09f82bacf7e6acb67c3c5e91ab8"
+    },
+    {
+      "name": "inventory_cabin_filter_cabin_filter_change",
+      "description": "Count the cabin filter change item collection by category. Returns spend, quantity, freshness and days since review.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'inventory'"
+      ],
+      "tool_hash": "5149729e1b39b8ade1f891a526b8578c59ab72a92175fdbee06e7667fa4d5fca"
+    },
+    {
+      "name": "map_cabin_filter_cabin_filter_change_dependencies",
+      "description": "Map collection dependencies: which configured groups are present, how many items cover them and what is missing.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'map'"
+      ],
+      "tool_hash": "f057fad05c286f33bc6fc6e244b48651d463eec79bbd7af5d7fd42e9cdab4da5"
+    },
+    {
+      "name": "measure_cabin_filter_cabin_filter_change_variance",
+      "description": "Measure days since review spread, category-count variance and tag diversity.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'measure'"
+      ],
+      "tool_hash": "07f759ada7692400f91c8b1ab41d16dfec747f8ff731d37405ac4b201b97e946"
+    },
+    {
+      "name": "open_cabin_filter_cabin_filter_change_questions",
+      "description": "List open questions that block a better audit: budget, data, expiry, duplicates and unknown categories.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'open'"
+      ],
+      "tool_hash": "76916e8be79394e7f8bd3d6b2670d3345433d405ee27510c26d2c86f73369239"
+    },
+    {
+      "name": "prioritize_cabin_filter_cabin_filter_change_fixes",
+      "description": "Rank fixes by impact divided by effort. Returns a shortlist and the next five actions.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'prioritize'"
+      ],
+      "tool_hash": "cb57eaf560601e45f24929929e13ec27d1db35d317d77c6fb9b66a368ee9647d"
+    },
+    {
+      "name": "rank_cabin_filter_cabin_filter_change_risks",
+      "description": "Rank risks: low coverage, expired stock, budget overruns, duplicates, worn items and missing data.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'rank'"
+      ],
+      "tool_hash": "0b03e2fddf0ee3257c128dd4e741c0427312dbe0edfb446ab2a93890e13017c0"
+    },
+    {
+      "name": "recommend_cabin_filter_cabin_filter_change_next_steps",
+      "description": "Recommend the next five actions from the ranked fix list, with quick wins alongside.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'recommend'"
+      ],
+      "tool_hash": "a2d5cea11c75a97a55c9df19a84135adaab7a8803844260194dd6eeaa7950608"
+    },
+    {
+      "name": "review_cabin_filter_cabin_filter_change_history",
+      "description": "Review dated cabin filter change item snapshots and return readiness, cost and metric trends from first to last.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "category": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "tags": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "maxItems": 20
+                      },
+                      "cost": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "quantity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "acquired": {
+                        "type": "string",
+                        "maxLength": 10
+                      },
+                      "expires": {
+                        "type": "string",
+                        "maxLength": 10
+                      },
+                      "lastUsed": {
+                        "type": "string",
+                        "maxLength": 10
+                      },
+                      "condition": {
+                        "type": "string",
+                        "enum": [
+                          "new",
+                          "good",
+                          "fair",
+                          "worn"
+                        ]
+                      },
+                      "notes": {
+                        "type": "string",
+                        "maxLength": 1000
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "category"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 500
+                }
+              },
+              "required": [
+                "date",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 60
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "required": [
+          "history"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'review'"
+      ],
+      "tool_hash": "c968d1e080f14691ff09432945523ade2be0b52e6637b3929f68e27d4fa9c4bb"
+    },
+    {
+      "name": "score_cabin_filter_cabin_filter_change_confidence",
+      "description": "Score how much the audit can be trusted from data completeness, item count, cost coverage and quantity coverage.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'score'"
+      ],
+      "tool_hash": "bf4ff2a8bef577ef43df50378ae21831456513478cf76f8f2f5547e70a881fe4"
+    },
+    {
+      "name": "score_cabin_filter_cabin_filter_change_readiness",
+      "description": "Score cabin filter change item readiness from 0 to 100 for coverage, condition, data quality, freshness and days since review.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'score'"
+      ],
+      "tool_hash": "dfcedecdc63b3424e6e65eecee578a069d85be7f24c10836928c3dc4452b69f0"
+    },
+    {
+      "name": "summarize_cabin_filter_cabin_filter_change_findings",
+      "description": "Summarize the cabin filter change item audit: counts, top gaps, top risks and data issues.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'summarize'"
+      ],
+      "tool_hash": "d07b93d4ebfc2c738dfe89ec41793884c573faa9e57887b24bc3c31a7c1c1d3f"
+    },
+    {
+      "name": "test_cabin_filter_cabin_filter_change_edge_cases",
+      "description": "Test edge cases: empty collection, one item, duplicate ids, zero cost, expired items, missing dates and unknown categories.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "maxItems": 20
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "quantity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "acquired": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "expires": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "lastUsed": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "good",
+                    "fair",
+                    "worn"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "name",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "maxItems": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "budget": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "expiryDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              }
+            },
+            "additionalProperties": false,
+            "description": "Target overrides for item cap, budget, coverage and expiry window."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'test'"
+      ],
+      "tool_hash": "5ce4393014760a6f6c7ffaf3a040c3e803ea62c3bfdb45013b8aeb8573e82bcb"
+    },
+    {
+      "name": "track_cabin_filter_cabin_filter_change_changes",
+      "description": "Compare two cabin filter change item snapshots by item id and return added, removed and changed items.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "before": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "category": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "maxItems": 20
+                    },
+                    "cost": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000
+                    },
+                    "quantity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000
+                    },
+                    "acquired": {
+                      "type": "string",
+                      "maxLength": 10
+                    },
+                    "expires": {
+                      "type": "string",
+                      "maxLength": 10
+                    },
+                    "lastUsed": {
+                      "type": "string",
+                      "maxLength": 10
+                    },
+                    "condition": {
+                      "type": "string",
+                      "enum": [
+                        "new",
+                        "good",
+                        "fair",
+                        "worn"
+                      ]
+                    },
+                    "notes": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "category"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 500,
+                "description": "Items to audit as JSON objects. Use this, content, or path, not more than one."
+              },
+              "content": {
+                "type": "string",
+                "maxLength": 2000000,
+                "description": "Collection JSON as text. Must be an array or an object with an items array."
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+              },
+              "cwd": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "description": "Base directory for path."
+              }
+            },
+            "additionalProperties": false,
+            "description": "The earlier collection snapshot."
+          },
+          "after": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "$ref": "#/properties/before/properties/items"
+              },
+              "content": {
+                "$ref": "#/properties/before/properties/content"
+              },
+              "path": {
+                "$ref": "#/properties/before/properties/path"
+              },
+              "cwd": {
+                "$ref": "#/properties/before/properties/cwd"
+              }
+            },
+            "additionalProperties": false,
+            "description": "The newer collection snapshot."
+          }
+        },
+        "required": [
+          "before",
+          "after"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'track'"
+      ],
+      "tool_hash": "e120a75349135d44ab20378560459fa8d35be76cbdb8699076b3700f0bf192c5"
+    },
+    {
+      "name": "validate_cabin_filter_cabin_filter_change_inputs",
+      "description": "Validate arbitrary cabin filter change item JSON, report schema errors and warnings, and count valid items.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {},
+            "maxItems": 500,
+            "description": "Arbitrary collection JSON to validate. Invalid items are accepted so they can be reported."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000000,
+            "description": "Collection JSON as text. Must be an array or an object with an items array."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Path to a collection JSON file. Must be an array or an object with an items array."
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Base directory for path."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {},
+      "capability": "read",
+      "flags": {
+        "read_only": null,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "tool name starts with 'validate'"
+      ],
+      "tool_hash": "98749f7fd2bdc5b73d7e65bbf67ed4f30ce05567375fd06eff2c443dfeb6578a"
+    }
+  ],
+  "findings": [
+    {
+      "tool": "audit_cabin_filter_cabin_filter_change_coverage",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "benchmark_cabin_filter_cabin_filter_change_options",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "check_cabin_filter_cabin_filter_change_constraints",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "compare_cabin_filter_cabin_filter_change_baseline",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "detect_cabin_filter_cabin_filter_change_duplicates",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "draft_cabin_filter_cabin_filter_change_checklist",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "estimate_cabin_filter_cabin_filter_change_service_gap",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "explain_cabin_filter_cabin_filter_change_tradeoffs",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "export_cabin_filter_cabin_filter_change_audit",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "find_cabin_filter_cabin_filter_change_quick_wins",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "flag_cabin_filter_cabin_filter_change_gaps",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "inventory_cabin_filter_cabin_filter_change",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "map_cabin_filter_cabin_filter_change_dependencies",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "measure_cabin_filter_cabin_filter_change_variance",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "open_cabin_filter_cabin_filter_change_questions",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "prioritize_cabin_filter_cabin_filter_change_fixes",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "rank_cabin_filter_cabin_filter_change_risks",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "recommend_cabin_filter_cabin_filter_change_next_steps",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "review_cabin_filter_cabin_filter_change_history",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "score_cabin_filter_cabin_filter_change_confidence",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "score_cabin_filter_cabin_filter_change_readiness",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "summarize_cabin_filter_cabin_filter_change_findings",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "test_cabin_filter_cabin_filter_change_edge_cases",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "track_cabin_filter_cabin_filter_change_changes",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    },
+    {
+      "tool": "validate_cabin_filter_cabin_filter_change_inputs",
+      "kind": "unannotated",
+      "detail": "no MCP annotations; capability class is heuristic only"
+    }
+  ]
+}

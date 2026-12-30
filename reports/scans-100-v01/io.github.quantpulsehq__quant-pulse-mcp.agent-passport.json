@@ -1,0 +1,200 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T19:00:03Z",
+  "server": {
+    "name": "quant-pulse-x402-mcp",
+    "version": "0.2.0",
+    "transport": "stdio",
+    "command": [
+      "npx",
+      "-y",
+      "quant-pulse-x402-mcp@0.2.0"
+    ],
+    "registry_name": "io.github.quantpulsehq/quant-pulse-mcp"
+  },
+  "summary": {
+    "tool_count": 4,
+    "by_capability": {
+      "read": 0,
+      "write": 0,
+      "destructive": 0,
+      "external": 4,
+      "unknown": 0
+    },
+    "annotated_tools": 4,
+    "open_world_tools": 4,
+    "destructive_tools": 0
+  },
+  "capability_hash": "1816c149f47cb7823056c80fd0b899aa3d841e505df3699ba1603b1c4b2f08ed",
+  "tools": [
+    {
+      "name": "call_paid_route",
+      "description": "Fetch the live paid verdict for a route. With QUANT_PULSE_API_KEY set (a prepaid USDC key you already own) it returns the live JSON and spends that key's balance at the route price. Without a key it spends nothing and returns the exact x402 payment requirement plus how to pay. Use when you want the actual live signal and accept the route price. Do not use just to check a price (use quote_route) or to preview the format (use get_free_sample).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "route": {
+            "type": "string",
+            "enum": [
+              "trade-verdict",
+              "base-token-verdict",
+              "regime",
+              "kalman",
+              "basis",
+              "vpin",
+              "microstructure"
+            ],
+            "description": "Which route. trade-verdict needs symbol, base-token-verdict needs address; the others take no parameter."
+          },
+          "symbol": {
+            "type": "string",
+            "enum": [
+              "BTC",
+              "ETH",
+              "SOL"
+            ],
+            "default": "BTC",
+            "description": "Asset for trade-verdict only: BTC, ETH or SOL. Ignored by other routes."
+          },
+          "address": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "Base mainnet ERC-20 contract address (0x + 40 hex characters) for base-token-verdict only. Ignored by other routes."
+          }
+        },
+        "required": [
+          "route"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "faf15a2915b731d99cd69138eb2607e0fe00367933559bdc113eed0675189ff2"
+    },
+    {
+      "name": "get_free_sample",
+      "description": "Fetch the free, delayed BTC/ETH/SOL regime sample (about 5 free calls per day per caller). Use when you want to see the response format at no cost. Do not use for trading decisions: it is delayed sample data, not the live paid signal.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "0107348889d890bcf949e3656a20b7c69972b12f8f68a29ba477bf6f4c2767bd"
+    },
+    {
+      "name": "list_paid_routes",
+      "description": "List the 7 paid Quant Pulse routes with USD price, parameters, what each returns and the payment methods (x402 USDC on Base, or a prepaid key). Use when you need to choose a route or see prices. Do not use to get live data: it makes no network call.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "8ff5adb83e618a74b81a4ee415f708b4c4c39b81a8b0ca1faf2c6960225bba3c"
+    },
+    {
+      "name": "quote_route",
+      "description": "Fetch the live x402 payment quote (HTTP 402) for one route: exact price, network, asset and pay-to address. Use when you must confirm the price before paying. Do not use to get the verdict or any market data (use call_paid_route); it never pays.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "route": {
+            "type": "string",
+            "enum": [
+              "trade-verdict",
+              "base-token-verdict",
+              "regime",
+              "kalman",
+              "basis",
+              "vpin",
+              "microstructure"
+            ],
+            "description": "Which route. trade-verdict needs symbol, base-token-verdict needs address; the others take no parameter."
+          },
+          "symbol": {
+            "type": "string",
+            "enum": [
+              "BTC",
+              "ETH",
+              "SOL"
+            ],
+            "default": "BTC",
+            "description": "Asset for trade-verdict only: BTC, ETH or SOL. Ignored by other routes."
+          },
+          "address": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "Base mainnet ERC-20 contract address (0x + 40 hex characters) for base-token-verdict only. Ignored by other routes."
+          }
+        },
+        "required": [
+          "route"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "capability": "external",
+      "flags": {
+        "read_only": true,
+        "destructive": false,
+        "open_world": true
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true and openWorldHint=true: reads from outside the local environment"
+      ],
+      "tool_hash": "14736dc63af4c65ef269a2b6f8f8888a85f6742ccf553a48445be0426cd9af19"
+    }
+  ],
+  "findings": []
+}

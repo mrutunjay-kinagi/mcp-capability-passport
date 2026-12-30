@@ -1,0 +1,117 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-29T18:59:08Z",
+  "server": {
+    "name": "koschei",
+    "version": "0.14.0",
+    "transport": "stdio",
+    "command": [
+      "uvx",
+      "koschei-lang==0.14.0"
+    ],
+    "registry_name": "io.github.bugsbuny243/koschei"
+  },
+  "summary": {
+    "tool_count": 3,
+    "by_capability": {
+      "read": 2,
+      "write": 1,
+      "destructive": 0,
+      "external": 0,
+      "unknown": 0
+    },
+    "annotated_tools": 3,
+    "open_world_tools": 0,
+    "destructive_tools": 0
+  },
+  "capability_hash": "1e71b7788b3dcc1b00e3c6035e58f826cf8dfa10a6288b7cfcb2b3bced8ee0bd",
+  "tools": [
+    {
+      "name": "koschei_check",
+      "description": "Compiles a Koschei program without running it and reports its capability manifest: every disk path, network origin and other authority it asks for, and whether this server's policy would allow it. Nothing executes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Complete Koschei source with a `main` function. Call koschei_guide first if you have not written Koschei before."
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "capability": "read",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "tool_hash": "d09cc05005428ad2fc57babcc142f304f147428a93039220892f5d378f9f6e13"
+    },
+    {
+      "name": "koschei_guide",
+      "description": "Returns a reference for writing Koschei, a capability-secure language. Read it before writing a program.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "capability": "read",
+      "flags": {
+        "read_only": true,
+        "destructive": null,
+        "open_world": null
+      },
+      "confidence": "high",
+      "classification_reasons": [
+        "annotation readOnlyHint=true"
+      ],
+      "tool_hash": "a301eeec7a7c24f50d22a5a1b150989cc37912a332544f405186db31f4d5a9fb"
+    },
+    {
+      "name": "koschei_run",
+      "description": "Compiles and runs a Koschei program under this server's policy. Allowed: clock; random. A program that asks for anything else is rejected before a single line executes. The result includes the capability manifest and the output.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Complete Koschei source with a `main` function. Call koschei_guide first if you have not written Koschei before."
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      },
+      "capability": "write",
+      "flags": {
+        "read_only": false,
+        "destructive": null,
+        "open_world": false
+      },
+      "confidence": "medium",
+      "classification_reasons": [
+        "annotation readOnlyHint=false"
+      ],
+      "tool_hash": "ce04946d178374724b368de3926d420b9c130c2a005f6473faf009c81a9fa251"
+    }
+  ],
+  "findings": []
+}
