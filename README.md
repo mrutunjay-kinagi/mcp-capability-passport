@@ -1,36 +1,45 @@
 # MCP Capability Passport
 
-Know Your Agent for MCP servers.
+**You approved that MCP server last month. It is not the same server anymore.**
 
 ![MCP passport badge example](examples/ragsearch-badge.svg)
 
-Your agent is about to use an MCP server someone else wrote. What can its
-tools actually do? Read local files, write to a SaaS workspace, delete
-records, send email? And if the maintainer ships an update next month
-that quietly adds a destructive tool or rewrites a tool description to
-steer your model, would you notice?
+Here is how it happens. Your team reviews an MCP server, likes what it
+does, and wires it into your agent. Three weeks later the maintainer
+ships an update. A new `delete_all` tool appears. Or the `search` tool
+you trusted quietly starts sending queries to a third-party API. Or a
+tool description gets rewritten in a way that steers your model, because
+to an agent, a tool description reads like an instruction.
 
-`mcp-passport` scans an MCP server, records what it says it can do,
-classifies every tool on two axes (effect: read, write, destructive;
-reach: local, external), and hashes the result. Approve the passport
-once, then let CI fail when capabilities drift.
+Nothing in your stack notices. Your approval was a moment in time. The
+server is a moving target.
 
-A passport is evidence about declared capability, not a safety proof. A
-server can lie in its descriptions and annotations. What you get is a
-reviewable record, with reasons and confidence per tool, and a diff that
-fails loudly when the record changes.
+This tool turns that one-time approval into a record that CI can check.
+`mcp-passport` scans an MCP server, writes down what every tool claims
+it can do, classifies each one (read, write or destructive; local or
+external), and hashes the result. You approve the passport once. From
+then on, drift fails loudly:
+
+```
+Passport diff: approved-passport.json -> fresh.json
+ADDED    delete_all
+CHANGED  search  read/local -> read/external  REACH ESCALATION
+Approved by platform-team at 2026-12-30T00:00:00Z, expires 2027-03-30T00:00:00Z, scope: internal agents
+```
+
+That is the whole idea. Know Your Agent, for the servers your agent
+trusts.
 
 ## Quickstart
 
-Requires Python 3.10 or newer. No runtime dependencies.
+Python 3.10 or newer, zero runtime dependencies.
 
 ```bash
-pip install mcp-capability-passport
-# or from source:
+# PyPI release is in progress; install from source for now:
 pip install git+https://github.com/mrutunjay-kinagi/mcp-capability-passport
 ```
 
-Scan a stdio server (everything after `--` is the server command):
+Scan a server. Everything after `--` is the server command:
 
 ```bash
 mcp-passport scan -o agent-passport.json -- \
@@ -40,15 +49,15 @@ mcp-passport scan -o agent-passport.json -- \
   npx -y @modelcontextprotocol/server-filesystem /absolute/path/to/allowed/dir
 ```
 
-Scan a remote streamable HTTP server:
+Remote servers work too. The token stays in your environment and is
+never recorded in the passport:
 
 ```bash
-mcp-passport scan --url https://example.com/mcp -o agent-passport.json
-# With auth, the token stays in your environment and is never recorded:
-MCP_TOKEN=... mcp-passport scan --url https://example.com/mcp --auth-env MCP_TOKEN
+MCP_TOKEN=... mcp-passport scan --url https://example.com/mcp \
+  --auth-env MCP_TOKEN -o agent-passport.json
 ```
 
-Approve it, enforce a policy, and diff future scans against the approval:
+Then approve it, set a policy, and let CI watch for drift:
 
 ```bash
 mcp-passport approve agent-passport.json --approver platform-team \
@@ -62,130 +71,91 @@ mcp-passport scan -o fresh.json -- <server command>
 mcp-passport diff approved-passport.json fresh.json   # exit 1 on drift
 ```
 
-```
-Passport diff: approved-passport.json -> fresh.json
-ADDED    delete_all
-CHANGED  search  read/local -> read/external  REACH ESCALATION
-Approved by platform-team at 2026-12-30T00:00:00Z, expires 2027-03-30T00:00:00Z, scope: internal agents
-```
+## What you get
 
-Maintainers: generate a badge and annotation suggestions.
+- **Scan.** Lists a server's tools over stdio or streamable HTTP. It
+  never calls a tool. Every tool is classified on two axes, effect
+  (read, write, destructive, unknown) and reach (local, external,
+  unknown), each with confidence and reasons. `list_github_issues` is
+  read + external; `delete_file` is destructive + local. One label
+  cannot say both, so the passport does not pretend it can.
+- **Approve.** Records who approved which capability hash, for what
+  scope, until when (90 days by default). Expired approvals fail the
+  diff instead of silently living forever.
+- **Policy.** `check` enforces a profile before a server gets near
+  your agent: `read-only-local`, `no-destructive`, `no-external-write`,
+  `annotated-only`, or your own policy JSON.
+- **Diff in CI.** The GitHub Action rescans and fails the job when
+  capabilities drift from the approved passport. Run it on a weekly
+  schedule and it catches upstream rug-pulls even when your code has
+  not changed. Full example: `examples/passport-workflow.yml`.
 
-```bash
-mcp-passport badge agent-passport.json -o passport-badge.svg
-mcp-passport suggest-annotations agent-passport.json --only-unannotated
-```
+  ```yaml
+  - uses: actions/checkout@v4
+  - uses: mrutunjay-kinagi/mcp-capability-passport@v0.2.0
+    with:
+      command: npx -y @modelcontextprotocol/server-filesystem ${{ github.workspace }}
+      approved-passport: approved-passport.json
+      policy: no-destructive
+  ```
 
-The badge shows capability counts, annotation coverage and a short hash.
-It never shows a safety score or grade, on purpose.
+- **Badge and fix-its for maintainers.** `mcp-passport badge` renders
+  capability counts, annotation coverage and a short hash as an SVG.
+  Never a safety score, on purpose. `suggest-annotations` generates
+  patch-ready annotation hints for tools that have none.
 
-`mcp-passport summary agent-passport.json` prints the same counts as a
-Markdown table, which is what the GitHub Action writes to the job
-summary. `mcp-passport scan --tools-json payload.json` builds a passport
-from a saved `tools/list` payload, for offline and CI use.
+Findings flag what a reviewer should look at first: unannotated or
+destructive tools, broad parameters, instruction-like phrases in
+descriptions.
 
-## GitHub Action
+## We scanned 100 real servers first
 
-Fail CI when an MCP server's capabilities drift from the approved
-passport. Full example in `examples/passport-workflow.yml`.
+We pulled a seeded sample of 100 keyless-runnable stdio servers from
+the official MCP Registry and tried to scan every one. The ecosystem
+is rougher than the demos suggest:
 
-```yaml
-- uses: actions/checkout@v4
-- uses: mrutunjay-kinagi/mcp-capability-passport@v0.2.0
-  with:
-    command: npx -y @modelcontextprotocol/server-filesystem ${{ github.workspace }}
-    approved-passport: approved-passport.json
-    policy: no-destructive
-```
+- Only 51 of 100 servers started. 28 crashed on launch, 21 timed out
+  including download. The 51 that ran exposed 899 tools.
+- Annotation is all or nothing. 21 of 51 servers annotate every tool,
+  30 annotate none, and none annotate partially. Excluding one
+  295-tool server, only 31% of tools carry annotations, so for most
+  servers you are trusting names and descriptions.
+- We hand-reviewed 300 hard-case tools. Our classifier disagreed with
+  the human call 62% of the time before heuristic fixes and 18% after,
+  with every disagreement recorded in the report.
+- Remote servers are not cleaner: 10 of 18 scanned, and 7 returned 401
+  even though registry metadata declared no required headers.
 
-Inputs: `command`, `url`, `tools-json`, `approved-passport`, `output`,
-`policy`, `timeout`, `fail-on-drift`, `auth-env`, `python-version`. The
-action writes a summary table to the job summary and uploads the fresh
-passport as an artifact. A weekly scheduled run catches upstream
-rug-pulls even when your code does not change.
-
-## How classification works
-
-Every tool gets two axes, each with confidence and reasons:
-
-| Axis | Values | Question |
-|---|---|---|
-| Effect | read, write, destructive, unknown | Does it mutate state? |
-| Reach | local, external, unknown | Does it leave the local environment? |
-
-`list_github_issues` is read + external. `delete_file` is destructive +
-local. One headline class cannot say both, which is why schema v0.2
-split them (see `docs/schema.md`). MCP annotations
-(`readOnlyHint`, `destructiveHint`, `openWorldHint`) are trusted first;
-without them, conservative name and description heuristics apply at
-lower confidence. Unknown stays unknown. Tools on a remote HTTP server
-are always external reach, because arguments and results travel to a
-third-party machine.
-
-Findings flag what a reviewer should look at: missing descriptions,
-unannotated tools, destructive tools without a `destructiveHint`,
-unknown effect, broad free-form parameters (with description context, so
-a measure `code` does not flag like executable `code`), duplicate tool
-names, and instruction-like phrases inside descriptions.
-
-Policy profiles for `check`: `read-only-local`, `no-destructive`,
-`no-external-write`, `annotated-only`, or a custom policy JSON file with
-deny effects, reaches, combinations and tool lists.
-
-## Evidence from real servers
-
-We scanned real registry servers before building the launch surface, and
-published the denominators:
-
-- Seeded stratified sample of 100 keyless-runnable stdio servers from
-  the official MCP Registry: 51 scanned, 49 failed to start (28 crashed,
-  21 timed out including download), 899 tools.
-- Annotation is bimodal: 21 of 51 scanned servers annotate every tool,
-  30 annotate none, none annotate partially. Excluding one 295-tool
-  server, 31% of tools carry annotations.
-- Manual review of 300 hard-case tools: classification disagreement
-  62% before heuristic fixes, 18% after, every disagreement recorded.
-- HTTP smoke test: 10 of 18 remote servers scanned; 7 returned 401
-  despite registry metadata declaring no required headers.
-
-Full reports: `reports/scan-100-2026-12-30.md`,
+Full reports with denominators and the claims we deliberately do not
+make: `reports/scan-100-2026-12-30.md`,
 `reports/schema-v02-reclassification.md`, `reports/http-validation.md`.
-Claims we deliberately do not make are listed in the scan report. A
-passport does not prove a server is safe, passports are not signed yet
-(see `docs/signing.md`), and classification of unannotated tools is
-heuristic with a measured error rate.
 
-## How scanning works
+## Honest limits
 
-The scanner sends `initialize`, then `tools/list` with pagination. It
-never calls a tool. Stdio servers run with a cleaned environment: no
-credentials inherited, temporary HOME and working directory, explicit
-`--env NAME=VALUE` only for config you choose to pass. Phase timings are
-recorded in the passport; for package runners like `uvx` and `npx`,
-startup time includes download time and is labelled as such.
+A passport is evidence about declared capability, not a safety proof.
+A server can lie in its descriptions and annotations; what you get is
+a reviewable record and a diff that fails when the record changes.
+Classification of unannotated tools is heuristic, with the measured
+error rate above. Passports are not signed yet; the design is in
+`docs/signing.md`, and until it ships we do not use the word.
 
-## Security note
-
-Scanning a stdio server executes its code on your machine, with your
-user privileges. Only scan servers you would be willing to run. The
-cleaned environment reduces accidental credential exposure; it is not a
+One more, plainly: scanning a stdio server executes its code on your
+machine, with your user privileges. Only scan servers you would be
+willing to run. The scanner uses a cleaned environment with no
+inherited credentials and a temporary HOME, but that is hygiene, not a
 sandbox. For untrusted servers, scan inside a container or VM. HTTP
-scanning executes nothing locally, but sends your auth token to the
-server if you supply one, so scope tokens accordingly.
+scanning runs nothing locally, but it does send your auth token to the
+server, so scope tokens accordingly.
 
-## Passport format
+## Docs
 
-Schema v0.2, documented in `docs/schema.md`, including migration from
-v0.1. A real example: `examples/ragsearch.agent-passport.json`
-(4 tools, read + local, fully annotated, 0 findings).
-
-## Roadmap
-
-Hosted monitor with team allowlists, registry change alerts and audit
-evidence export, after adoption signals from the CLI and Action.
-Signing design is documented in `docs/signing.md`. Validation plan and
-kill criteria: `docs/validation.md`.
-
-## License
+- Passport format, schema v0.2: `docs/schema.md`. A real example is
+  `examples/ragsearch.agent-passport.json` (4 tools, read + local,
+  fully annotated, 0 findings).
+- Signing design: `docs/signing.md`
+- Validation plan and kill criteria: `docs/validation.md`
+- Roadmap: hosted monitor with team allowlists and registry change
+  alerts, after adoption signals from the CLI and Action.
+- Contributing: `CONTRIBUTING.md`. Security reports: `SECURITY.md`.
 
 MIT. See `LICENSE`.
